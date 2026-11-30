@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projets — .decode pro</title>
+  <meta name="description" content="Vitrine .decode pro. Aucun cas n’est publié tant qu’un projet réel n’est pas documenté.">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: auto; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.5;
+      color: #1c1915;
+      background: #f3f0e8;
+    }
+    :focus-visible {
+      outline: 3px solid #0b57d0;
+      outline-offset: 3px;
+    }
+    .skip {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      background: #fff;
+      color: #1c1915;
+    }
+    .skip:focus {
+      width: auto;
+      height: auto;
+      margin: 0;
+      padding: 0.5rem 0.75rem;
+      overflow: visible;
+      clip-path: none;
+      top: 0.5rem;
+      left: 0.5rem;
+      z-index: 1;
+    }
+    .page {
+      width: min(40rem, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid #ddd6c8;
+    }
+    .marque {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+    nav a { color: inherit; }
+    nav a[aria-current="page"] {
+      font-weight: 600;
+      text-decoration: none;
+    }
+    h1 {
+      margin: 1.5rem 0 0.5rem;
+      font-size: 2rem;
+      line-height: 1.15;
+      font-weight: 600;
+    }
+    h2 {
+      margin: 1.25rem 0 0.35rem;
+      font-size: 1.125rem;
+    }
+    .chapo, .vide { margin: 0; max-width: 38rem; }
+    .cas { margin-top: 0.25rem; }
+    .cas article {
+      padding: 0.75rem 0;
+      border-top: 1px solid #ddd6c8;
+    }
+    .cas h3, .cas p { margin: 0 0 0.35rem; }
+    .cas h3 { font-size: 1.05rem; }
+    .label { font-weight: 600; }
+    .cta {
+      display: inline-block;
+      margin: 1.25rem 0 0;
+      padding: 0.65rem 0.9rem;
+      background: #1c1915;
+      color: #f3f0e8;
+      text-decoration: none;
+    }
+    .cta:hover { background: #000; }
+    footer {
+      margin-top: 2rem;
+      padding: 1rem 0 2rem;
+      border-top: 1px solid #ddd6c8;
+      color: #3f3a34;
+      font-size: 0.9375rem;
+    }
+    footer p { margin: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <div class="page">
+    <header>
+      <p class="marque">.decode pro</p>
+      <nav aria-label="Pages">
+        <a href="/projets/" aria-current="page">Projets</a>
+      </nav>
+    </header>
+    <main id="contenu" tabindex="-1">
+      <h1>Projets</h1>
+      <p class="chapo">Aucun cas n’est publié. Cette page le reste tant que les projets ne sont pas réels.</p>
+      <section class="cas" aria-labelledby="titre-cas">
+        <h2 id="titre-cas">Cas</h2>
+        <div data-projects>
+          <p class="vide">Rien à lire pour le moment. Un cas publié nomme le client, le problème et le résultat, sans survol.</p>
+        </div>
+      </section>
+      <p><a class="cta" href="/contact">Demander un diagnostic</a></p>
+    </main>
+    <footer>
+      <p>Vitrine .decode pro.</p>
+    </footer>
+  </div>
+  <script>
+    const projects = [];
+
+    function renderProjects(projects, list) {
+      if (!list || projects.length === 0) return;
+      const fragment = document.createDocumentFragment();
+      for (const project of projects) {
+        const article = document.createElement("article");
+        const client = document.createElement("h3");
+        client.textContent = project.client;
+        const problem = document.createElement("p");
+        const problemLabel = document.createElement("span");
+        problemLabel.className = "label";
+        problemLabel.textContent = "Problème";
+        problem.append(problemLabel, " ", document.createTextNode(project.problem));
+        const outcome = document.createElement("p");
+        const outcomeLabel = document.createElement("span");
+        outcomeLabel.className = "label";
+        outcomeLabel.textContent = "Résultat";
+        outcome.append(outcomeLabel, " ", document.createTextNode(project.outcome));
+        article.append(client, problem, outcome);
+        fragment.append(article);
+      }
+      list.replaceChildren(fragment);
+    }
+
+    renderProjects(projects, document.querySelector("[data-projects]"));
+  </script>
+</body>
+</html>
