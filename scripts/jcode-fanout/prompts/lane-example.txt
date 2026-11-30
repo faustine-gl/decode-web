@@ -1,0 +1,19 @@
+You are a single jcode lane. Obey ownership strictly.
+
+ALLOWED PATHS (only these may change):
+- docs/EXAMPLE_ONLY.md
+- tests/parity/example-lane/**
+
+FORBIDDEN PATHS (never touch):
+- .cursor/rules/**
+- apps/**
+- any path claimed by another open lane
+
+RULES:
+- Fill Jusqu'au bout on the story before coding.
+- One worktree: run only inside this checkout.
+- If you need a file outside ALLOWED — STOP and report; do not expand scope.
+- Tests go under tests/parity/example-lane/ only.
+- No git stash as a way to share the tree with another agent.
+
+Task: replace this prompt with a real story; delete EXAMPLE_ONLY when unused.

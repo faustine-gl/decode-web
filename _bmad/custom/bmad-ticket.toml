@@ -1,0 +1,5 @@
+[workflow]
+story_template = "{project-root}/_bmad/custom/bmad-ticket-story-template.md"
+persistent_facts = [
+  "Do not code a feature until its story has the five Jusqu'au bout lines filled: gesture and inverse, icon from existing set (or sans interface), color = existing token (or sans interface), hover and empty/error/disabled (or sans interface), test covering gesture and inverse. A placeholder or « à voir » blocks. No emoji as chrome icon. No hard-coded color when a token exists.",
+]

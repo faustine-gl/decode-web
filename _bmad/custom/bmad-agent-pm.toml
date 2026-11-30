@@ -1,0 +1,5 @@
+[agent]
+persistent_facts = [
+  "Every story is thought through to the end before code. Five lines are mandatory: gesture and inverse, icon from existing set or sans interface, color = existing token or sans interface, hover and empty/error/disabled or sans interface, test of gesture and inverse. A placeholder is not a fill.",
+  "When a plan/story has a UI surface: the DoD names Playwright (gesture/inverse) and the anti-slop gate (.agents/skills/unslop + avoid-ai-design), the same way jcode is named as soon as there are ≥2 lanes.",
+]

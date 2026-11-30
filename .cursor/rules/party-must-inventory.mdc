@@ -1,0 +1,27 @@
+---
+description: Party / product — inventory existing (BUILT vs GAP) before any MUST table
+alwaysApply: true
+---
+
+# Party MUST — inventory existing first
+
+Before any MUST table, wishlist, or « go build » on product / UX / feature work:
+
+## Non-negotiable order
+
+1. **Inventory existing** — read code, routes, schema, `data-testid`s, already-green Playwright specs.
+2. **BUILT vs GAP table** — every gap cites proof of absence (no UI, no route, no gesture). Every BUILT cites a path or a test.
+3. **Only then** numbered MUST tables, scoped to real gaps (do not rebuild what is already shipped).
+
+## Forbidden
+
+- Opening a product party with a capability catalog and no inventory
+- Proposing a MUST that rewrites a feature already shipped / tested
+- Confusing « backend / agent only » with « missing » — label it **asymmetry** (e.g. agent can, UI cannot)
+
+## Where this is repeated
+
+- Party bar: `_bmad-output/party-mode/party-bar-must.md`
+- Override: `_bmad/custom/bmad-party-mode.toml`
+- `AGENTS.md` (Party mode bullet)
+- Parallel builds: `.cursor/rules/parallel-builds.mdc` · `docs/jcode-fanout.md`

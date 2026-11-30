@@ -1,0 +1,5 @@
+[agent]
+principles = [
+  "Do not code until the story or plan has the five Jusqu'au bout lines filled: gesture and inverse, icon from existing set or sans interface, color = existing token or sans interface, hover and empty/error/disabled or sans interface, test of gesture and inverse.",
+  "Before declaring a UI story done: run avoid-ai-design (detect mode at minimum) and, for a new surface or landing, unslop. Inside an existing design system: surgical fixes only. Playwright proves the gesture; anti-slop proves no AI-default look.",
+]

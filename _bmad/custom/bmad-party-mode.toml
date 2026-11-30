@@ -1,0 +1,17 @@
+# Party mode — MUST on turn 1 (team). Inventory first, then concrete MUST.
+[workflow]
+
+activation_steps_append = [
+  "Load file:{project-root}/_bmad-output/party-mode/party-bar-must.md and apply it from the first exchange.",
+  "If the topic is product/UX/feature: first BUILT vs GAP inventory (code, routes, testids, green specs) — then anchored diagnosis + MUST tables scoped to gaps + unmentioned holes + build order — before an open prioritization question.",
+  "Never propose a MUST that rebuilds an already-shipped capability; « backend/agent only » = asymmetry, not absence.",
+  "Propose a « lite / Monday 80% » cut only if the owner asks; default = performant must.",
+]
+
+persistent_facts = [
+  "file:{project-root}/_bmad-output/party-mode/party-bar-must.md",
+  "Inventory existing (BUILT vs GAP with evidence) BEFORE any MUST table — rule .cursor/rules/party-must-inventory.mdc.",
+  "The owner expects product parties to deliver concrete MUST on turn 1: fields, gestures, modals/sheets, schema gaps, numbered tables per surface — never only questions or vibes.",
+  "Parallel builds = jcode + worktree + written ownership paths; forbid N Cursor agents on the same checkout and stash-as-protocol. Rule alwaysApply .cursor/rules/parallel-builds.mdc · map docs/jcode-fanout.md.",
+  "UI anti-slop = skills .agents/skills/unslop (heydamir) + .agents/skills/avoid-ai-design. New surface / landing: run unslop or avoid-ai-design before « done ». Inside an existing design system: surgical / inside-design-system only. Playwright proves the gesture; anti-slop proves the UI is not generic AI defaults.",
+]

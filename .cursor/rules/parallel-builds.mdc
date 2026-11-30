@@ -1,0 +1,43 @@
+---
+description: Parallel builds via jcode + ownership — never N Cursor agents on the same checkout
+alwaysApply: true
+---
+
+# Parallel builds — jcode + ownership
+
+## Contract (non-negotiable)
+
+1. **≥2 features / stories in parallel** → **jcode**, not N Cursor/Composer chats on the same tree.
+2. **One lane = one ownership path** written before launch (see `docs/jcode-fanout.md`). Do not modify a path listed for another open lane.
+3. **Git isolation**: default **one worktree per lane** (`jcode run -C <worktree>`). Same-checkout only if paths are proven disjoint.
+4. **Pool** ≤ 3 (`JCODE_MAX_WORKERS=3`) unless the owner explicitly raises it.
+5. **Hot-spots (sequential only)** — never parallelize these against each other:
+
+   ```
+   HOTSPOTS=
+   # Example (replace with your app):
+   # apps/web/src/app/globals.css
+   # apps/web/src/components/shell/**
+   ```
+
+   Also any file already claimed by an open lane.
+
+6. **Tests**: specs under `tests/parity/<slug>/` — do not overwrite another lane's spec.
+7. **Merge gate**: a diff outside ownership = refuse / split. No cross-ownership PRs.
+8. **`git stash` is not a multi-agent protocol.** If you need to stash concurrent WIP, the contract was already broken — stop, split lanes (worktrees), resume.
+
+## Before coding in parallel
+
+- Written table: `epic/story → allowed paths → forbidden paths`.
+- If the table is missing for a multi-lane epic, add it to `docs/jcode-fanout.md` **before** fan-out.
+- Launchers: `scripts/jcode-fanout/` · ownership-hard prompts.
+
+## Cursor solo
+
+One Cursor agent on the main checkout is OK for a single lane. As soon as a second agent would touch the same tree → switch to jcode + worktree.
+
+## Anti-patterns
+
+- Two Cursor agents on `feat/*` stomping each other then stash/restore
+- Verbal ownership without written paths
+- Touching shared hot-spots « in passing » from another lane

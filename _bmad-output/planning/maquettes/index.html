@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ligne — prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f3f1ec;
+      --card: #ffffff;
+      --ink: #1c1b19;
+      --muted: #5e5a54;
+      --line: #e3dfd6;
+      --cobalt: #3d48ff;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid var(--cobalt);
+      outline-offset: 3px;
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      height: 64px;
+      padding: 0 20px;
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+    }
+    .mark {
+      border: 0;
+      background: none;
+      padding: 0;
+      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .nav { display: flex; gap: 4px; flex: 1; flex-wrap: wrap; }
+    .nav button, .coulisses-btn {
+      border: 0;
+      background: transparent;
+      height: 40px;
+      padding: 0 8px;
+      color: var(--muted);
+    }
+    .nav button[aria-current="page"], .coulisses-btn[aria-pressed="true"] {
+      color: var(--ink);
+      box-shadow: inset 0 -2px 0 var(--ink);
+    }
+    .quiet, .primary {
+      height: 48px;
+      padding: 0 16px;
+      border-radius: 4px;
+    }
+    .quiet {
+      border: 1px solid var(--ink);
+      background: transparent;
+    }
+    .quiet:hover { background: rgba(28, 27, 25, 0.04); }
+    .primary {
+      border: 1px solid var(--cobalt);
+      background: var(--cobalt);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .primary:hover { background: #2f39db; }
+    .primary:disabled, .quiet:disabled { opacity: 0.4; cursor: default; }
+    #voile {
+      padding: 12px 20px;
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    #voile p { margin: 0; max-width: 40rem; }
+    #voile strong { color: var(--ink); font-weight: 600; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.9fr) 1.2fr;
+      background: var(--card);
+    }
+    .hero-copy { padding: 48px 32px; display: flex; flex-direction: column; justify-content: center; }
+    .hero img { width: 100%; height: 100%; min-height: 360px; object-fit: cover; object-position: center 30%; display: block; }
+    h1, .price, .when, .appbar strong {
+      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      line-height: 0.92;
+    }
+    h1 { margin: 0 0 16px; font-size: clamp(40px, 5vw, 64px); max-width: 12ch; }
+    .lead { margin: 0 0 24px; max-width: 36rem; font-size: 18px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .steps { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 12px; }
+    .steps li { display: flex; gap: 12px; align-items: baseline; }
+    .steps b {
+      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+    }
+    .phone {
+      width: min(420px, 100%);
+      margin: 24px auto 48px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      min-height: 640px;
+    }
+    .appbar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      height: 56px;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .appbar span { color: var(--muted); font-size: 13px; }
+    .appbar strong { font-size: 28px; text-transform: none; }
+    .banner { margin: 0; padding: 12px 16px; background: var(--paper); font-size: 14px; }
+    .slot, .buy-row {
+      display: flex;
+      width: 100%;
+      gap: 12px;
+      align-items: center;
+      min-height: 76px;
+      padding: 12px 16px;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      text-align: left;
+    }
+    .slot:hover { background: rgba(28, 27, 25, 0.03); }
+    .slot.is-full { color: var(--muted); }
+    .when { font-size: 28px; width: 92px; flex: none; }
+    .slot strong, .buy-row strong { display: block; font-size: 16px; }
+    .meta { color: var(--muted); font-size: 14px; }
+    .fee {
+      margin-left: auto;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .pad { padding: 20px 16px 28px; display: grid; gap: 16px; }
+    label { display: grid; gap: 8px; font-size: 14px; font-weight: 600; }
+    input, select {
+      height: 48px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--card);
+      padding: 0 12px;
+    }
+    .page { padding: 28px 20px 48px; }
+    .page h1 { max-width: none; }
+    .shop {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .tile {
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      border: 1px solid var(--line);
+      background: var(--card);
+      text-align: left;
+    }
+    .tile:hover { border-color: var(--ink); }
+    .tile img, .sheet img { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--paper); display: block; }
+    .tile div, .sheet-copy { padding: 12px; display: grid; gap: 4px; }
+    .price { font-size: 32px; }
+    .price.is-used { color: var(--cobalt); }
+    .was {
+      color: var(--muted);
+      text-decoration: line-through;
+      font-size: 18px;
+      font-weight: 600;
+      margin-right: 8px;
+    }
+    .sheet { display: grid; grid-template-columns: minmax(240px, 420px) 1fr; gap: 24px; align-items: start; }
+    .kept { color: var(--cobalt); font-size: 56px; font-family: "Barlow Condensed", sans-serif; font-weight: 800; line-height: 1; }
+    .strike { text-decoration: line-through; color: var(--muted); }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-copy { order: -1; padding: 28px 20px; }
+      .hero img { min-height: 220px; height: 240px; }
+      .sheet { grid-template-columns: 1fr; }
+      .phone { width: 100%; margin: 0; border: 0; min-height: 0; }
+    }
+    @media (min-width: 900px) {
+      .shop { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <button class="mark" type="button" data-go="arrivee">Ligne</button>
+    <nav class="nav">
+      <button type="button" data-go="cours">Cours</button>
+      <button type="button" data-go="boutique">Boutique</button>
+      <button type="button" data-go="moi">Mon espace</button>
+    </nav>
+    <button class="coulisses-btn" id="toggle" type="button" aria-pressed="false" aria-controls="voile">Coulisses</button>
+  </header>
+  <aside id="voile" hidden></aside>
+  <main id="main"></main>
+  <script>
+    const sessions = [
+      { id: "sortie", when: "Sam 7 h", name: "Sortie longue", meta: "Course · 6 places" },
+      { id: "force", when: "Mar 18 h 30", name: "Force", meta: "CrossFit · 4 places" },
+      { id: "simu", when: "Dim 10 h", name: "Simulation", meta: "Hyrox · complet", full: true }
+    ]
+    const pairs = [
+      { id: "route-42", name: "Route", pointure: "42", used: false, price: 160, img: "ligne-route.jpg", fit: "sortie" },
+      { id: "route-42-essai", name: "Route", pointure: "42", used: true, list: 160, price: 128, img: "ligne-route-portee.jpg", fit: "sortie" },
+      { id: "force-42", name: "Force", pointure: "42", used: false, price: 180, img: "ligne-force.jpg", fit: "force" },
+      { id: "route-43", name: "Route", pointure: "43", used: false, price: 160, img: "ligne-route.jpg", fit: "sortie" }
+    ]
+    const views = {
+      arrivee: { module: "Le club", tool: "Next.js", why: "La page explique le geste avant l’app.", alt: "Webflow, pour une page sans réservation." },
+      cours: { module: "Réservation", tool: "Next.js, React, TypeScript", why: "Léa réserve depuis son téléphone.", alt: "Squarespace, si le club n’avait pas de places ni de prêt." },
+      fiche: { module: "Réservation", tool: "Next.js", why: "Le même formulaire pour l’essai et le membre.", alt: "Un tableur, si l’accueil notait les noms à la main." },
+      boutique: { module: "Vente", tool: "Medusa.js", why: "Chaque paire a son prix selon son état.", alt: "Shopify, pour une boutique sans essai en cours." },
+      produit: { module: "Vente", tool: "Medusa.js", why: "Essayer l’attache à un cours. Acheter la prend en l’état.", alt: "Shopify, si l’achat était le seul geste." },
+      moi: { module: "Vente", tool: "Medusa.js sur Node.js", why: "Garder déduit le prêt. Une caisse classique s’arrête à l’encaissement.", alt: "Shopify, si la paire était à elle dès le départ." },
+      achat: { module: "Vente", tool: "Medusa.js", why: "L’achat en l’état ne passe pas par une séance.", alt: "Le prêt, si elle veut d’abord courir avec." },
+      accueil: { module: "Accueil", tool: "Le même statut que dans mon espace", why: "L’accueil note rendre ou garder. Il n’annule pas à sa place.", alt: "Pennylane, le jour où garder devient une facture." }
+    }
+    const state = {
+      view: "arrivee",
+      open: false,
+      past: "loan",
+      booked: false,
+      bought: null,
+      pair: null,
+      session: "force",
+      form: { prenom: "Léa", email: "lea@ligne.club", pointure: "42" }
+    }
+    const main = document.getElementById("main")
+    const voile = document.getElementById("voile")
+    const toggle = document.getElementById("toggle")
+
+    function member() { return state.form.email.trim().toLowerCase() === "lea@ligne.club" }
+    function pairById(id) { return pairs.find((item) => item.id === id) || null }
+    function sessionById(id) { return sessions.find((item) => item.id === id) || sessions[1] }
+    function sessionPrice() { return member() ? "15 €, membre" : "25 €, essai" }
+    function money(item) {
+      if (!item) return ""
+      if (item.used) return `<span class="price is-used"><span class="was">${item.list} €</span>${item.price} €</span>`
+      return `<span class="price">${item.price} €</span>`
+    }
+
+    function draw() {
+      document.querySelectorAll(".nav button").forEach((button) => {
+        const current = button.dataset.go === state.view
+          || (state.view === "fiche" && button.dataset.go === "cours")
+          || (state.view === "produit" && button.dataset.go === "boutique")
+          || (state.view === "achat" && button.dataset.go === "boutique")
+        if (current) button.setAttribute("aria-current", "page")
+        else button.removeAttribute("aria-current")
+      })
+      toggle.setAttribute("aria-pressed", String(state.open))
+      const info = views[state.view]
+      const suite = state.view === "moi" || state.view === "accueil"
+        ? " n8n envoie le message avec Resend quand le statut change."
+        : ""
+      voile.hidden = !state.open
+      voile.innerHTML = state.open ? `<p><strong>${info.module}.</strong> ${info.tool}. ${info.why} ${info.alt}${suite}</p>` : ""
+      main.innerHTML = screens[state.view]()
+      bind()
+    }
+
+    function phone(title, body) {
+      return `<section class="phone">
+        <div class="appbar"><span>Ligne</span><strong>${title}</strong><span>${state.form.prenom}</span></div>
+        ${body}
+      </section>`
+    }
+
+    const screens = {
+      arrivee() {
+        return `<section class="hero">
+          <div class="hero-copy">
+            <h1>Réserve un cours. Essaie une paire.</h1>
+            <p class="lead">Après le cours, tu la rends ou tu la gardes. Le prêt est déduit si tu la gardes. Tu peux aussi l’acheter tout de suite, neuve ou déjà portée.</p>
+            <div class="actions">
+              <button class="primary" type="button" data-go="cours">Voir les cours</button>
+              <button class="quiet" type="button" data-go="boutique">Voir la boutique</button>
+            </div>
+            <ol class="steps">
+              <li><b>1</b><span>Tu choisis un cours, sur ton téléphone.</span></li>
+              <li><b>2</b><span>Une paire du rayon part avec toi, ou tu viens avec les tiennes.</span></li>
+              <li><b>3</b><span>Après le cours, tu rends ou tu gardes.</span></li>
+            </ol>
+          </div>
+          <img src="ligne-cours.jpg" alt="La salle Ligne, en fin de journée, après le cours." />
+        </section>`
+      },
+      cours() {
+        const chosen = pairById(state.pair)
+        const banner = chosen
+          ? `<p class="banner">La ${chosen.name} ${chosen.pointure}${chosen.used ? ", déjà portée," : ""} part avec toi. <button type="button" id="clear-pair">Venir avec les miennes</button></p>`
+          : ""
+        const rows = sessions.map((item) => item.full
+          ? `<div class="slot is-full"><span class="when">${item.when}</span><span><strong>${item.name}</strong><span class="meta">${item.meta}</span></span></div>`
+          : `<button class="slot" type="button" data-session="${item.id}"><span class="when">${item.when}</span><span><strong>${item.name}</strong><span class="meta">${item.meta}</span></span><span class="fee">${member() ? "15 €" : "25 €"}</span></button>`
+        ).join("")
+        return phone("Cours", `${banner}<div>${rows}</div>`)
+      },
+      fiche() {
+        const slot = sessionById(state.session)
+        const chosen = pairById(state.pair)
+        const options = [`<option value="">Mes chaussures</option>`].concat(pairs.filter((item) => item.pointure === state.form.pointure).map((item) =>
+          `<option value="${item.id}" ${state.pair === item.id ? "selected" : ""}>${item.name} ${item.pointure}${item.used ? " · déjà portée" : " · neuve"} · ${item.price} €</option>`
+        )).join("")
+        const keep = chosen ? `<p class="meta">Prêt 12 €. Si tu la gardes après le cours : ${chosen.price - 12} €.</p>` : `<p class="meta">Tu viens avec tes chaussures. Tu pourras en choisir une plus tard.</p>`
+        return phone(slot.name, `<form class="pad" id="book">
+          <p class="meta">${slot.when} · ${sessionPrice()}</p>
+          <label>Prénom <input name="prenom" value="${state.form.prenom}" /></label>
+          <label>E-mail <input name="email" type="email" value="${state.form.email}" /></label>
+          <label>Pointure
+            <select name="pointure">
+              <option ${state.form.pointure === "42" ? "selected" : ""}>42</option>
+              <option ${state.form.pointure === "43" ? "selected" : ""}>43</option>
+            </select>
+          </label>
+          <label>Paire <select name="pair">${options}</select></label>
+          ${keep}
+          <button class="primary" type="submit">Réserver</button>
+        </form>`)
+      },
+      boutique() {
+        const shown = pairs.filter((item) => item.pointure === state.form.pointure)
+        const tiles = shown.map((item) => `<button class="tile" type="button" data-pair="${item.id}">
+          <img src="${item.img}" alt="${item.name}, pointure ${item.pointure}${item.used ? ", déjà portée" : ", neuve"}." />
+          <div>
+            <strong>${item.name} · ${item.pointure}</strong>
+            <span class="meta">${item.used ? "Déjà portée au club" : "Neuve"}</span>
+            ${money(item)}
+          </div>
+        </button>`).join("")
+        return `<section class="page">
+          <h1>Boutique</h1>
+          <p class="lead">Les paires du club. Tu les essaies à un cours, ou tu les achètes dans l’état où elles sont.</p>
+          <form id="size">
+            <label>Pointure
+              <select name="pointure">
+                <option ${state.form.pointure === "42" ? "selected" : ""}>42</option>
+                <option ${state.form.pointure === "43" ? "selected" : ""}>43</option>
+              </select>
+            </label>
+          </form>
+          <div class="shop">${tiles || `<p class="meta">Aucune paire en ${state.form.pointure}.</p>`}</div>
+        </section>`
+      },
+      produit() {
+        const item = pairById(state.pair) || pairs[0]
+        const slot = sessions.find((entry) => entry.id === item.fit)
+        return `<section class="page">
+          <div class="sheet">
+            <img src="${item.img}" alt="${item.name}, pointure ${item.pointure}." />
+            <div class="sheet-copy">
+              <h1>${item.name}</h1>
+              <p class="meta">Pointure ${item.pointure} · ${item.used ? "déjà portée au club" : "neuve"}</p>
+              ${money(item)}
+              <p class="lead">${item.used ? "Elle a déjà fait un cours. Le prix est plus bas, et tu peux encore l’essayer." : "Elle n’a pas encore été portée. Tu peux l’essayer au cours, ou l’acheter maintenant."}</p>
+              <div class="actions">
+                <button class="primary" type="button" id="try">Essayer ${slot.when.toLowerCase()}</button>
+                <button class="quiet" type="button" id="buy">Acheter en l’état · ${item.price} €</button>
+              </div>
+              <p class="meta">Pas de paiement par carte dans cette démo. L’achat est noté, tu récupères la paire à l’accueil.</p>
+            </div>
+          </div>
+        </section>`
+      },
+      moi() {
+        const chosen = pairById(state.pair)
+        const slot = sessionById(state.session)
+        const future = state.booked ? `<article class="buy-row"><span><strong>${slot.name}</strong><span class="meta">${slot.when} · ${chosen ? chosen.name + " " + chosen.pointure : "tes chaussures"}</span></span><button class="quiet" type="button" id="cancel">Annuler</button></article>` : ""
+        const owned = state.bought ? (() => {
+          const item = pairById(state.bought)
+          return `<article class="buy-row"><span><strong>${item.name} ${item.pointure}</strong><span class="meta">Achetée en l’état · ${item.price} €</span></span></article>`
+        })() : ""
+        let past = ""
+        if (state.past === "kept") {
+          past = `<article class="pad"><p class="meta">Course · hier</p><strong>Sortie longue · Route 42</strong><p><span class="strike">12 €</span></p><p class="kept">148 €</p><p>La paire est à toi. Le prêt est déduit.</p></article>`
+        } else if (state.past === "returned") {
+          past = `<article class="pad"><p class="meta">Course · hier</p><strong>Sortie longue</strong><p>Route 42 rendue à l’accueil.</p></article>`
+        } else {
+          past = `<article class="pad"><p class="meta">Course · hier · encore en prêt</p><strong>Sortie longue · Route 42</strong><p class="meta">Séance ${member() ? "15" : "25"} € · prêt 12 €. Si tu la gardes : 148 €.</p><div class="actions"><button class="quiet" type="button" id="return">Je rends</button><button class="primary" type="button" id="keep">Je garde</button></div></article>`
+        }
+        return phone("Mon espace", `${future}${owned}${past}<div class="pad"><button class="quiet" type="button" data-go="accueil">Vu de l’accueil</button></div>`)
+      },
+      achat() {
+        const item = pairById(state.bought) || pairs[0]
+        return `<section class="page">
+          <h1>C’est noté.</h1>
+          <p class="lead">${item.name} ${item.pointure}, ${item.price} €. Tu la récupères à l’accueil. ${item.used ? "Le prix est celui d’une paire déjà portée." : "Elle est neuve."}</p>
+          <div class="actions"><button class="primary" type="button" data-go="boutique">Retour à la boutique</button></div>
+        </section>`
+      },
+      accueil() {
+        if (state.past !== "loan") {
+          return `<section class="page"><h1>Accueil</h1><p class="lead">Rien n’attend. Les décisions déjà prises restent dans mon espace.</p></section>`
+        }
+        return `<section class="page">
+          <h1>Accueil</h1>
+          <p class="lead">Léa a fini son cours. La Route 42 est encore en prêt. On note le retour ou l’achat. On n’annule pas à sa place.</p>
+          <div class="actions">
+            <button class="quiet" type="button" id="return">Elle rend</button>
+            <button class="primary" type="button" id="keep">Elle garde</button>
+          </div>
+        </section>`
+      }
+    }
+
+    function readForm() {
+      const form = document.getElementById("book")
+      if (!form) return
+      state.form.prenom = form.prenom.value
+      state.form.email = form.email.value
+      state.form.pointure = form.pointure.value
+      const next = form.pair.value
+      if (next && !pairs.some((item) => item.id === next && item.pointure === state.form.pointure)) {
+        state.pair = null
+      } else {
+        state.pair = next || null
+      }
+    }
+
+    function bind() {
+      main.querySelectorAll("[data-go]").forEach((node) => {
+        node.addEventListener("click", () => { state.view = node.dataset.go; draw() })
+      })
+      main.querySelectorAll("[data-session]").forEach((node) => {
+        node.addEventListener("click", () => { state.session = node.dataset.session; state.view = "fiche"; draw() })
+      })
+      main.querySelectorAll(".tile[data-pair]").forEach((node) => {
+        node.addEventListener("click", () => { state.pair = node.dataset.pair; state.view = "produit"; draw() })
+      })
+      const clearPair = document.getElementById("clear-pair")
+      if (clearPair) clearPair.addEventListener("click", () => { state.pair = null; draw() })
+      const tryBtn = document.getElementById("try")
+      if (tryBtn) tryBtn.addEventListener("click", () => {
+        const item = pairById(state.pair)
+        state.session = item ? item.fit : "force"
+        state.view = "fiche"
+        draw()
+      })
+      const buy = document.getElementById("buy")
+      if (buy) buy.addEventListener("click", () => { state.bought = state.pair; state.view = "achat"; draw() })
+      const size = document.getElementById("size")
+      if (size) size.addEventListener("change", () => { state.form.pointure = size.pointure.value; draw() })
+      const book = document.getElementById("book")
+      if (book) {
+        book.addEventListener("change", () => { readForm(); draw() })
+        book.addEventListener("submit", (event) => {
+          event.preventDefault()
+          readForm()
+          state.booked = true
+          state.view = "moi"
+          draw()
+        })
+      }
+      const keep = document.getElementById("keep")
+      if (keep) keep.addEventListener("click", () => { state.past = "kept"; state.view = "moi"; draw() })
+      const back = document.getElementById("return")
+      if (back) back.addEventListener("click", () => { state.past = "returned"; state.view = "moi"; draw() })
+      const cancel = document.getElementById("cancel")
+      if (cancel) cancel.addEventListener("click", () => { state.booked = false; draw() })
+    }
+
+    toggle.addEventListener("click", () => { state.open = !state.open; draw() })
+    document.querySelectorAll(".top [data-go]").forEach((node) => {
+      node.addEventListener("click", () => { state.view = node.dataset.go; draw() })
+    })
+    draw()
+  </script>
+</body>
+</html>

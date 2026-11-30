@@ -1,0 +1,16 @@
+---
+description: Block coding until Jusqu'au bout (5 lines) is filled on the story/plan
+alwaysApply: true
+---
+
+# Story gate — Jusqu'au bout
+
+Do not implement a feature until the story or plan fills these five lines. An empty line, a placeholder, or « à voir » blocks coding.
+
+1. **Geste et inverse** — the action and the visible return path (or « sans interface »).
+2. **Icône** — icon from the project's existing set; never emoji chrome; or « sans interface ».
+3. **Couleur** — existing design token; never a hard-coded color; or « sans interface ».
+4. **Hover et états** — hover, empty, error, disabled; or « sans interface ».
+5. **Test** — unit and/or Playwright covering the gesture and the inverse.
+
+Half-defined features do not ship. A pushpin instead of a set icon, or a hard-coded blue instead of a token, are definition holes — not polish later.

@@ -1,0 +1,5 @@
+[workflow]
+persistent_facts = [
+  "Do not implement until the plan or story has the five Jusqu'au bout lines filled: gesture and inverse, icon from existing set (or sans interface), color = existing token (or sans interface), hover and empty/error/disabled (or sans interface), test covering gesture and inverse. A placeholder blocks. No emoji as chrome icon. No hard-coded color when a token exists.",
+  "UI DoD = tests (unit + Playwright gesture/inverse) + anti-slop gate (.agents/skills/avoid-ai-design detect, and unslop for new surface/landing). No « done » on a screen that still shows AI defaults (purple/Inter/3 cards or cream+terracotta).",
+]

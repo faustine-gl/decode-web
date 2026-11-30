@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "decode-work": {
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/to/decode-work-mcp/run.mjs"],
+      "env": {
+        "DECODE_WORK_URL": "https://decode-work.fr",
+        "DECODE_MCP_TOKEN": "${env:DECODE_MCP_TOKEN}",
+        "DECODE_WORK_WRITE": "0"
+      }
+    }
+  }
+}

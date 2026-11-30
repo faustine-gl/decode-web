@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e7e8e7; }
+    .ecran {
+      width: 1280px;
+      min-height: 800px;
+      background: #f4f5f4;
+      color: #1c1e1d;
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+      display: flex;
+      flex-direction: column;
+      margin: 0 0 48px;
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      height: 56px;
+      padding: 0 24px;
+      background: #ffffff;
+      border-bottom: 1px solid rgba(28, 30, 29, 0.1);
+    }
+    .mark { font-weight: 500; display: flex; align-items: center; gap: 8px; }
+    .lane { width: 16px; height: 3px; background: #1d4ed8; display: inline-block; }
+    .nav { display: flex; gap: 4px; flex: 1; }
+    .nav span { height: 36px; padding: 8px 12px; }
+    .nav .on { box-shadow: inset 0 -2px 0 #1d4ed8; }
+    .coulisses {
+      height: 36px;
+      padding: 6px 12px;
+      border: 1px solid rgba(28, 30, 29, 0.1);
+      border-radius: 4px;
+      background: #ffffff;
+    }
+    .coulisses.on { color: #1e3a8a; border-color: #1d4ed8; }
+    .body { display: flex; align-items: flex-start; flex: 1; }
+    main { flex: 1; padding: 32px 24px 48px; max-width: 880px; }
+    h1 { font-size: 32px; font-weight: 500; margin: 0 0 8px; }
+    .lead { margin: 0 0 24px; color: #3e4441; }
+    .hint {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      background: #ffffff;
+      border: 1px solid rgba(28, 30, 29, 0.1);
+      border-radius: 4px;
+    }
+    .hint p { margin: 0; }
+    .actions { display: flex; gap: 8px; }
+    .primary, .quiet {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 4px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+    }
+    .primary { background: #1c1e1d; color: #ffffff; }
+    .quiet { border: 1px solid rgba(28, 30, 29, 0.1); background: #ffffff; }
+    .list { border-bottom: 1px solid rgba(28, 30, 29, 0.1); }
+    .row {
+      display: grid;
+      grid-template-columns: 112px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      min-height: 56px;
+      padding: 8px;
+      border-top: 1px solid rgba(28, 30, 29, 0.1);
+    }
+    .meta { color: #6a706d; font-size: 14px; }
+    .price { font-variant-numeric: tabular-nums; }
+    .stack { display: grid; gap: 16px; max-width: 448px; margin-top: 8px; }
+    label { display: grid; gap: 8px; font-size: 14px; color: #3e4441; }
+    .field {
+      height: 40px;
+      border: 1px solid rgba(28, 30, 29, 0.1);
+      border-radius: 4px;
+      background: #ffffff;
+      padding: 8px 12px;
+    }
+    .choice {
+      display: flex;
+      gap: 12px;
+      align-items: baseline;
+      padding: 12px;
+      border: 1px solid rgba(28, 30, 29, 0.1);
+      border-radius: 4px;
+      background: #ffffff;
+    }
+    .card { padding: 20px 0; border-top: 1px solid rgba(28, 30, 29, 0.1); display: grid; gap: 8px; }
+    .strike { text-decoration: line-through; color: #6a706d; }
+    .kept { box-shadow: inset 0 -2px 0 #1d4ed8; }
+    .voile {
+      width: 300px;
+      padding: 24px;
+      background: #ffffff;
+      border-left: 1px solid rgba(28, 30, 29, 0.1);
+      min-height: 744px;
+    }
+    .voile h2 { font-size: 16px; font-weight: 500; margin: 0 0 8px; }
+    .voile p { margin: 0 0 16px; color: #3e4441; }
+    .k { color: #6a706d; font-size: 14px; margin: 0 0 4px; }
+  </style>
+</head>
+<body>
+  <article class="ecran" id="arrivee">
+    <header class="top">
+      <span class="mark">Ligne <span class="lane"></span></span>
+      <nav class="nav"><span>Séances</span><span>Mes séances</span><span>Accueil</span></nav>
+      <span class="coulisses">Coulisses</span>
+    </header>
+    <div class="body">
+      <main>
+        <h1>Ligne</h1>
+        <p class="lead">Réserve une séance, teste une paire, rends-la ou garde-la.</p>
+        <div class="hint">
+          <p>Tu peux entrer dans le club, ou voir comment ce site est construit.</p>
+          <span class="actions">
+            <span class="primary">Entrer dans le club</span>
+            <span class="quiet">Voir comment c’est fait</span>
+          </span>
+        </div>
+        <div class="list">
+          <div class="row">
+            <span>Club</span>
+            <span>Course, CrossFit, Hyrox<br /><span class="meta">Le décor qu’on peut vivre</span></span>
+            <span>Entrer</span>
+          </div>
+        </div>
+      </main>
+    </div>
+  </article>
+
+  <article class="ecran" id="seances">
+    <header class="top">
+      <span class="mark">Ligne <span class="lane"></span></span>
+      <nav class="nav"><span class="on">Séances</span><span>Mes séances</span><span>Accueil</span></nav>
+      <span class="coulisses">Coulisses</span>
+    </header>
+    <div class="body">
+      <main>
+        <h1>Séances</h1>
+        <p class="lead">Trois pratiques, une seule façon de réserver.</p>
+        <div class="list">
+          <div class="row"><span>Course</span><span>Sortie longue<br /><span class="meta">samedi 7 h</span></span><span class="price">25 € · 6 places</span></div>
+          <div class="row"><span>CrossFit</span><span>Force<br /><span class="meta">mardi 18 h 30</span></span><span class="price">25 € · 4 places</span></div>
+          <div class="row"><span>Hyrox</span><span>Simulation<br /><span class="meta">dimanche 10 h</span></span><span>Complet</span></div>
+        </div>
+      </main>
+    </div>
+  </article>
+
+  <article class="ecran" id="fiche">
+    <header class="top">
+      <span class="mark">Ligne <span class="lane"></span></span>
+      <nav class="nav"><span class="on">Séances</span><span>Mes séances</span><span>Accueil</span></nav>
+      <span class="coulisses">Coulisses</span>
+    </header>
+    <div class="body">
+      <main>
+        <h1>Force</h1>
+        <p class="lead">Mardi 18 h 30 · essai 25 € · membre 15 €</p>
+        <div class="stack">
+          <label>Prénom <span class="field">Léa</span></label>
+          <label>E-mail <span class="field">lea@ligne.club</span></label>
+          <label>Pointure <span class="field">42</span></label>
+          <div class="choice">Route · prêt 12 € · à garder 148 €</div>
+          <span class="actions"><span class="primary">Réserver</span></span>
+        </div>
+      </main>
+    </div>
+  </article>
+
+  <article class="ecran" id="mes-seances">
+    <header class="top">
+      <span class="mark">Ligne <span class="lane"></span></span>
+      <nav class="nav"><span>Séances</span><span class="on">Mes séances</span><span>Accueil</span></nav>
+      <span class="coulisses">Coulisses</span>
+    </header>
+    <div class="body">
+      <main>
+        <h1>Mes séances</h1>
+        <p class="lead">lea@ligne.club · tarif membre</p>
+        <article class="card">
+          <span class="meta">Course · hier</span>
+          <strong>Sortie longue</strong>
+          <span>Route 42</span>
+          <span class="price">Séance 15 € · prêt 12 €</span>
+          <span>Réservée · la séance est passée</span>
+          <span class="actions"><span class="quiet">Je rends</span><span class="primary">Je garde</span></span>
+          <span class="meta">Si tu gardes, 160 € moins 12 €.</span>
+        </article>
+      </main>
+    </div>
+  </article>
+
+  <article class="ecran" id="gardee">
+    <header class="top">
+      <span class="mark">Ligne <span class="lane"></span></span>
+      <nav class="nav"><span>Séances</span><span class="on">Mes séances</span><span>Accueil</span></nav>
+      <span class="coulisses">Coulisses</span>
+    </header>
+    <div class="body">
+      <main>
+        <h1>Mes séances</h1>
+        <p class="lead">lea@ligne.club · tarif membre</p>
+        <article class="card">
+          <span class="meta">Course · hier</span>
+          <strong>Sortie longue</strong>
+          <span>Route 42</span>
+          <span class="price">Séance 15 € · <span class="strike">12 €</span> <span class="kept">148 €</span></span>
+          <span>Gardée</span>
+        </article>
+      </main>
+    </div>
+  </article>
+
+  <article class="ecran" id="accueil">
+    <header class="top">
+      <span class="mark">Ligne <span class="lane"></span></span>
+      <nav class="nav"><span>Séances</span><span>Mes séances</span><span class="on">Accueil</span></nav>
+      <span class="coulisses">Coulisses</span>
+    </header>
+    <div class="body">
+      <main>
+        <h1>Accueil</h1>
+        <p class="lead">Les séances finies qui attendent une décision.</p>
+        <article class="card">
+          <strong>Léa · Sortie longue · Route 42</strong>
+          <span class="meta">Finie, encore en prêt</span>
+          <span class="actions"><span class="quiet">Je rends</span><span class="primary">Je garde</span></span>
+        </article>
+      </main>
+    </div>
+  </article>
+
+  <article class="ecran" id="coulisses">
+    <header class="top">
+      <span class="mark">Ligne <span class="lane"></span></span>
+      <nav class="nav"><span class="on">Séances</span><span>Mes séances</span><span>Accueil</span></nav>
+      <span class="coulisses on">Coulisses</span>
+    </header>
+    <div class="body">
+      <main>
+        <h1>Séances</h1>
+        <p class="lead">Trois pratiques, une seule façon de réserver.</p>
+        <div class="list">
+          <div class="row"><span>Course</span><span>Sortie longue<br /><span class="meta">samedi 7 h</span></span><span class="price">25 € · 6 places</span></div>
+          <div class="row"><span>CrossFit</span><span>Force<br /><span class="meta">mardi 18 h 30</span></span><span class="price">25 € · 4 places</span></div>
+          <div class="row"><span>Hyrox</span><span>Simulation<br /><span class="meta">dimanche 10 h</span></span><span>Complet</span></div>
+        </div>
+      </main>
+      <aside class="voile">
+        <p class="k">Module</p>
+        <h2>Application</h2>
+        <p class="k">Outil</p>
+        <p>Next.js, React, TypeScript</p>
+        <p class="k">Pourquoi</p>
+        <p>Léa parcourt les séances dans une interface à nous.</p>
+        <p class="k">Sinon</p>
+        <p>Webflow si une équipe dessinait les pages sans développement.</p>
+        <p class="k">Après le cours</p>
+        <p>n8n envoie le message avec Resend quand le statut change. Le scénario est dans Docker, à côté de Medusa.</p>
+      </aside>
+    </div>
+  </article>
+</body>
+</html>
