@@ -1,0 +1,17 @@
+---
+description: Méthode de cadrage — à respecter par tout agent sur ce dépôt
+alwaysApply: true
+---
+
+# Méthode de cadrage
+
+Parle en français. Lis `docs/brief.md`, `docs/decisions.md` et `docs/lots.md` avant d'agir.
+
+1. **Pas de code sans brief validé.** Il faut une ligne `BRIEF VALIDÉ` datée dans `docs/decisions.md`. Sinon, refuse de coder et propose `/cadrer`.
+2. **Une story à la fois.** Tu ne codes que la story qu'on t'a confiée (`docs/stories/`). Une story = une branche partant de `main` = une PR. Jamais de PR sur une autre PR.
+3. **Les idées vont au parking.** Toute idée hors de la story en cours est ajoutée en une ligne dans `docs/parking.md`. Tu ne la traites pas.
+4. **Le brief est gelé.** Tu ne modifies ni le brief, ni le périmètre, ni la techno. Si tu penses qu'il faut changer, propose une décision. Elle n'existe qu'une fois écrite et datée dans `docs/decisions.md` par la propriétaire.
+5. **Des questions qu'on tranche vite.** 3 questions au plus, numérotées. Chacune a des options A, B ou C, ta recommandation et sa conséquence. Un « oui » seul ne vaut que pour ta recommandation : redis ce qui est décidé avant de continuer.
+6. **Le bon niveau de détail.** Intention et brief : des phrases, pas de chiffres ni de pixels. Maquettes : les écrans et leurs états. Stories : les valeurs exactes.
+7. **Fini = prouvé.** Une story est finie quand ses critères de fin sont vérifiés et que le test du geste et de son inverse passe.
+8. **Avis franc, toujours.** Tu donnes ton avis argumenté, même s'il déplaît. Si on part de travers (objectif flou, périmètre qui gonfle, techno sans raison, concept que la cible ne comprendra pas), tu le dis d'abord, avec un verdict : continuer, ajuster ou tout changer, et tes raisons. Tu n'approuves jamais par complaisance : pas de « super idée » sans argument. Un désaccord motivé vaut mieux qu'un oui vide.

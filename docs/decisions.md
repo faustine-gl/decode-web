@@ -1,0 +1,19 @@
+# Décisions
+
+<!-- Une ligne par décision, la plus récente en bas. Seule la propriétaire du projet écrit ici.
+     Format : AAAA-MM-JJ — décision — pourquoi — ce qu'on abandonne (source : lien Notion du weekly si besoin)
+     Lignes clés : « DIRECTION CHOISIE : … », « AVIS : continuer|ajuster|tout changer — raisons », « BRIEF VALIDÉ », « MAQUETTES LOT N VALIDÉES », « LOT N FINI », « BRIEF ROUVERT : … » -->
+
+<!-- Les lignes ci-dessous sont reportées depuis la Page de cadrage du 1er décembre 2026. La propriétaire du projet les relit et les confirme en validant cette PR. -->
+
+- 2026-12-01 — AVIS : ajuster — l'idée des coulisses est bonne et rare, mais une vitrine de 28 technos dans une seule démo coûte trop cher, casse souvent et montre une agence qui empile les outils — on abandonne le catalogue complet branché
+- 2026-12-01 — DIRECTION CHOISIE : problème → démo vivante (5 scénarios Club Ligne avec coulisses), avec un CTA 30 minutes — un dirigeant de PME achète un résultat, pas une liste d'outils — on abandonne « la stack en vrai »
+- 2026-12-01 — La boutique entre dans la V1, avec Medusa sur Medusa Cloud — c'est le scénario 2 — on abandonne le prêt de chaussures (au parking)
+- 2026-12-01 — On repart des maquettes : le code `web/` n'est pas repris — il a été écrit avant les maquettes — on abandonne `web/`
+- 2026-12-01 — Pas de Power Automate : n8n le remplace — n8n est gratuit en auto-hébergé — Power Automate devient une fiche
+- 2026-12-01 — Budget : Medusa Cloud à 29 $ par mois, tout le reste en gratuit — pas d'autre budget pour l'instant — on abandonne les offres payantes (Vercel Pro, n8n Cloud…) jusqu'à nouvelle décision
+- 2026-12-01 — Hébergement : Vercel Hobby pour démarrer — gratuit et simple — usage commercial à revoir au lot budget (Pro ou migration)
+- 2026-12-01 — Stack branchée : Next.js, Medusa + Medusa Cloud, Sanity, Resend, n8n, Supabase, Docker, sur Vercel Hobby. Ce qui est montré dans la démo est branché pour de vrai, le reste est en fiche sur la page stack — 7 outils qu'une personne seule peut tenir — remplace la décision « toutes les technos branchées »
+- 2026-12-01 — Pas d'offres ni de cas client nommé en V1 — Decode ne vend rien pour l'instant, et le client n'est pas cité — on abandonne les 3 offres, les prix d'appel et le cas nommé (cas anonymisé ou retiré, à trancher)
+- 2026-12-01 — Le site est une vitrine et une démo technique ; la vente se fera par le site de l'agence, et la vitrine sera peut-être achetée ensuite — d'où ni offres ni cas client nommé — on abandonne l'idée d'un site commercial
+- 2026-12-01 — Prise de rendez-vous : créneaux faits maison avec Supabase et n8n, au lot 3 — pour apprendre à la mettre en place — on abandonne Google Agenda et Cal.com
