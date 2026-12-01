@@ -16,3 +16,5 @@
 - 2026-12-01 — Un écran pour ajouter des créneaux de rendez-vous, à la place du jeu de données déposé au lot 3 — à trier
 - 2026-12-01 — La maquette du 27 novembre et son DESIGN.md montrent encore le prêt et des prix — à trier
 - 2026-12-01 — Aligner la phrase coulisses du scénario 3 dans textes.md sur l’architecture : l’accusé part de Next.js, l’alerte part de n8n — à trier
+- 2026-12-01 — Aligner le survol du bouton principal : la démo passe le fond à l'encre, l'agence utilise `--cobalt-hover` — à trier
+- 2026-12-01 — `AGENTS.md` lance encore `web/`, abandonné par la décision du 2026-12-01 — à trier
