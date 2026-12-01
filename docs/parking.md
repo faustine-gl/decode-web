@@ -1,0 +1,13 @@
+# Parking
+
+<!-- Une idée = une ligne, ajoutée par /parking. On ne la traite jamais le jour même.
+     Après chaque weekly, trier : → lot N (et décision datée), → plus tard (brief), → jetée.
+     Format : - AAAA-MM-JJ — l'idée — à trier -->
+
+- 2026-12-01 — Le prêt de chaussures dans la démo Club Ligne — plus tard (la boutique vend en V1)
+- 2026-12-01 — Le calculateur de temps perdu (diagnostic interactif) — plus tard, après la V1
+- 2026-12-01 — Un vrai paiement dans la boutique — plus tard
+- 2026-12-01 — Cloudflare Turnstile contre le spam — à trier (en attendant : champ piège et limite par IP)
+- 2026-12-01 — Passage à Vercel Pro ou migration pour l'usage commercial — lot budget
+- 2026-12-01 — Les 3 offres avec un prix d'appel — plus tard, quand Decode vendra
+- 2026-12-01 — Un cas client nommé, avec chiffres — plus tard, si un client accepte
