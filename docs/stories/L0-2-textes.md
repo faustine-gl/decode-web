@@ -8,15 +8,15 @@
 La propriétaire du projet lit et valide les textes qui iront dans les maquettes.
 
 ## Critères de fin
-- [ ] La promesse de l'accueil est écrite
-- [ ] Les 5 scénarios ont chacun : douleur, ce que vit le prospect, ce qu'on voit dans les coulisses
-- [ ] La méthode en 4 étapes est écrite
+- [x] La promesse de l'accueil est écrite (`docs/textes.md`)
+- [x] Les 5 scénarios ont chacun : douleur, ce que vit le prospect, ce qu'on voit dans les coulisses (`docs/textes.md`)
+- [x] La méthode en 4 étapes est écrite (`docs/textes.md`)
 - [ ] la propriétaire du projet a validé les textes (ligne dans `decisions.md`)
 
 ## Jusqu'au bout
 1. **Geste et inverse** — proposer un texte / le refuser avec la raison
 2. **États** — un scénario sans texte validé bloque sa maquette
-3. **Données** — aucun prix, aucune offre
+3. **Données** — textes exacts dans `docs/textes.md`. Aucun prix, aucune offre
 4. **Test** — relecture par la propriétaire du projet
 
 ## Hors de cette story

@@ -11,3 +11,4 @@
 - 2026-12-01 — Passage à Vercel Pro ou migration pour l'usage commercial — lot budget
 - 2026-12-01 — Les 3 offres avec un prix d'appel — plus tard, quand Decode vendra
 - 2026-12-01 — Un cas client nommé, avec chiffres — plus tard, si un client accepte
+- 2026-12-01 — Les 3 étapes montrées après le bouton « Réserver 30 minutes » — à trier
