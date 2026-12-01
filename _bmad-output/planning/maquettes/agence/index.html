@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Decode — pages agence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f3f1ec;
+      --card: #ffffff;
+      --ink: #1c1b19;
+      --muted: #5e5a54;
+      --line: #e3dfd6;
+      --cobalt: #3d48ff;
+      --cobalt-hover: #2f39db;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, system-ui, sans-serif; /* avoid-ai-design-ignore: T1 — même caractère que la maquette Club Ligne */
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    button, input, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible {
+      outline: 3px solid var(--cobalt);
+      outline-offset: 3px;
+    }
+    .sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .rail {
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 16px 16px;
+      display: grid;
+      gap: 8px;
+    }
+    .rail p { margin: 0; }
+    .rail-title {
+      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: 0;
+      line-height: 1;
+    }
+    .rail-row { display: flex; flex-wrap: wrap; gap: 4px; }
+    .rail button {
+      min-height: 32px;
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--card);
+      color: var(--ink);
+    }
+    .rail button:hover { border-color: var(--ink); }
+    .rail button[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--card);
+    }
+    .rail .note { color: var(--muted); font-size: 14px; max-width: 46rem; }
+    .stage { flex: 1; overflow: auto; }
+    .device {
+      container-type: inline-size;
+      container-name: page;
+      position: relative;
+      width: 100%;
+      min-height: 100%;
+      background: var(--paper);
+    }
+    .device.is-phone {
+      width: 390px;
+      min-height: 780px;
+      margin: 24px auto 48px;
+      border: 1px solid var(--ink);
+    }
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      padding: 12px 16px;
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+    }
+    .mark {
+      border: 0;
+      background: none;
+      padding: 0;
+      margin-right: auto;
+      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+    .mark { order: 1; }
+    .mark:hover { color: var(--cobalt); }
+    .book { order: 2; }
+    .nav { order: 3; display: flex; flex-wrap: wrap; gap: 4px; width: 100%; }
+    .nav button {
+      border: 0;
+      background: transparent;
+      min-height: 40px;
+      padding: 0 8px;
+      color: var(--muted);
+    }
+    .nav button:hover { color: var(--ink); }
+    .nav button[aria-current="page"] {
+      color: var(--ink);
+      box-shadow: inset 0 -2px 0 var(--ink);
+    }
+    .quiet, .primary {
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 4px;
+    }
+    .quiet {
+      border: 1px solid var(--ink);
+      background: transparent;
+    }
+    .quiet:hover { background: rgba(28, 27, 25, 0.04); }
+    .primary {
+      border: 1px solid var(--cobalt);
+      background: var(--cobalt);
+      color: var(--card);
+      font-weight: 600;
+    }
+    .primary:hover { background: var(--cobalt-hover); }
+    .primary:disabled, .quiet:disabled { opacity: 0.4; cursor: default; }
+    .primary:disabled:hover { background: var(--cobalt); }
+    .page { padding: 32px 20px 64px; }
+    .wrap { max-width: 960px; }
+    h1, h2, h3, .time {
+      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+      font-weight: 800;
+      letter-spacing: 0;
+      line-height: 0.95;
+    }
+    h1 { margin: 0 0 16px; font-size: clamp(32px, 8cqi, 60px); max-width: 16ch; }
+    h1.when { max-width: none; font-size: clamp(32px, 7cqi, 48px); }
+    .hours {
+      margin: 0 0 16px;
+      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .panel h3 { margin: 8px 0 4px; }
+    h2 { margin: 0 0 8px; font-size: 32px; }
+    h3 { margin: 0; font-size: 28px; line-height: 1.05; }
+    .lead { margin: 0 0 24px; max-width: 36rem; font-size: 18px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .actions.after { margin-top: 24px; }
+    .beats {
+      list-style: none;
+      margin: 28px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 16px;
+    }
+    .beats li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: baseline; }
+    .beats b, .n {
+      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      line-height: 1;
+    }
+    .block { margin-top: 48px; }
+    .scenario {
+      display: grid;
+      gap: 12px;
+      padding: 24px 0;
+      border-top: 1px solid var(--line);
+    }
+    .scenario p { margin: 0; max-width: 40rem; }
+    .scenario div { display: grid; gap: 12px; }
+    .backstage { color: var(--muted); }
+    .steps { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 0; }
+    .steps li {
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 12px;
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+    }
+    .steps h2 { font-size: 32px; }
+    .steps p { margin: 8px 0 0; max-width: 36rem; }
+    .tools, .fiches { list-style: none; margin: 8px 0 0; padding: 0; }
+    .tools li {
+      display: grid;
+      gap: 4px;
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+    }
+    .tools strong { font-size: 18px; }
+    .fiches { display: grid; }
+    .fiches button {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 0;
+      border: 0;
+      border-top: 1px solid var(--line);
+      background: transparent;
+      text-align: left;
+    }
+    .fiches button:hover { background: rgba(28, 27, 25, 0.03); }
+    .host { margin: 24px 0 0; color: var(--muted); }
+    label { display: grid; gap: 8px; font-size: 14px; font-weight: 600; }
+    input, textarea {
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--card);
+      padding: 12px;
+    }
+    input { height: 48px; }
+    textarea { min-height: 144px; resize: vertical; }
+    form { display: grid; gap: 16px; max-width: 480px; }
+    .trap {
+      position: absolute;
+      left: -10000px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .notice { display: grid; gap: 16px; max-width: 36rem; border-left: 2px solid var(--ink); padding-left: 16px; }
+    .notice p { margin: 0; }
+    .skel span { display: block; height: 14px; margin: 0 0 12px; background: var(--line); }
+    .skel span.t { height: 36px; width: 66%; margin-bottom: 20px; }
+    .skel span.s { width: 40%; }
+    .day { margin: 24px 0 0; font-size: 24px; }
+    .slot {
+      display: flex;
+      width: 100%;
+      gap: 12px;
+      align-items: baseline;
+      min-height: 48px;
+      padding: 12px 0;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      text-align: left;
+    }
+    .slot:hover { background: rgba(28, 27, 25, 0.03); }
+    .time { font-size: 26px; width: 88px; flex: none; }
+    .meta { color: var(--muted); font-size: 14px; }
+    .backdrop {
+      position: fixed;
+      background: rgba(28, 27, 25, 0.28);
+      z-index: 4;
+    }
+    .panel {
+      position: fixed;
+      z-index: 5;
+      overflow: auto;
+      background: var(--card);
+      padding: 16px 16px 32px;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 48px;
+    }
+    .panel-head h2 { margin: 0; font-size: 32px; }
+    .panel form .primary,
+    .panel form .quiet,
+    .panel > .quiet { width: 100%; }
+    .panel-head .quiet { width: auto; }
+    @container page (min-width: 800px) {
+      .top { flex-wrap: nowrap; height: 64px; padding: 0 32px; }
+      .nav { order: 2; width: auto; flex: 1; }
+      .book { order: 3; }
+      .page { padding: 48px 40px 80px; }
+      .beats { grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+      .scenario { grid-template-columns: minmax(200px, 300px) 1fr; gap: 32px; align-items: start; }
+      .steps li { grid-template-columns: 56px 1fr; gap: 20px; padding: 24px 0; }
+      .tools li { grid-template-columns: 180px 1fr; gap: 24px; align-items: baseline; }
+      .fiches { grid-template-columns: 1fr 1fr; column-gap: 32px; }
+      .panel { border-left: 1px solid var(--line); padding: 20px 24px 40px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="rail" id="rail" data-testid="rail"></div>
+  <div class="stage" id="stage">
+    <div class="device" id="device" data-testid="device"></div>
+  </div>
+  <script>
+    const TEXTS = {
+      titre: "Votre problème, réglé sous vos yeux.",
+      sousTitre: "Puis les coulisses : les outils que nous utilisons vraiment.",
+      cta: "Réserver 30 minutes",
+      demo: "Voir la démo",
+      beats: [
+        "Vous choisissez un créneau de 30 minutes.",
+        "Vous recevez la confirmation.",
+        "On regarde votre problème, pas une liste d’outils."
+      ],
+      scenarios: [
+        {
+          douleur: "Je gère mes réservations à la main.",
+          vecu: "Dans Club Ligne, il réserve une séance. Il reçoit l’e-mail de confirmation. La veille, un rappel part.",
+          coulisses: "Next.js montre la séance. Supabase garde la réservation. Resend envoie la confirmation. n8n envoie le rappel."
+        },
+        {
+          douleur: "Je veux vendre en ligne sans passer par une place de marché.",
+          vecu: "Il choisit une paire et une pointure, puis il commande. Il reçoit la confirmation. Le paiement est fictif : c’est une démo.",
+          coulisses: "Medusa tient la chaussure, la pointure et le stock. Resend envoie la confirmation. n8n prévient quand le stock baisse."
+        },
+        {
+          douleur: "Je perds des contacts.",
+          vecu: "Il écrit à Decode. Il reçoit un accusé tout de suite. Decode reçoit l’alerte.",
+          coulisses: "Next.js prend le message. n8n le range dans Supabase et demande à Resend d’envoyer l’accusé et l’alerte."
+        },
+        {
+          douleur: "Je ne vois pas mes chiffres.",
+          vecu: "Le lundi à 8 h, il reçoit les réservations, les ventes et les messages de la semaine.",
+          coulisses: "n8n tourne sur Docker. Il lit Supabase et Medusa, puis Resend porte le message."
+        },
+        {
+          douleur: "Je dépends de quelqu’un pour changer une phrase.",
+          vecu: "Il change un texte ou une photo du club. Le site suit, sans développeur.",
+          coulisses: "Sanity tient les mots et les photos. Next.js les affiche."
+        }
+      ],
+      methode: [
+        ["Le problème.", "On le dit avec vos mots, pas avec une liste d’outils."],
+        ["La démo.", "Vous le voyez réglé, sur un métier concret."],
+        ["Les coulisses.", "Vous voyez les outils vraiment branchés, et pourquoi ceux-là."],
+        ["30 minutes.", "On regarde ce que ça donnerait chez vous."]
+      ]
+    }
+
+    const BRANCHED = [
+      ["Next.js", "Les pages de l’agence, la démo Club Ligne et les coulisses."],
+      ["Supabase", "Les comptes, les séances, les réservations, les messages et les créneaux."],
+      ["Medusa", "La boutique de la démo : chaussures, pointures, stock et commande. Le paiement est fictif."],
+      ["Sanity", "Les textes et les photos. On change le site sans développeur."],
+      ["Resend", "Les e-mails."],
+      ["n8n", "Le rappel, les alertes, le rapport du lundi et le rendez-vous."],
+      ["Docker", "Fait tourner n8n."]
+    ]
+
+    const FICHES = [
+      ["webflow", "Webflow", "Sert à publier un site sans code. Ici, les pages sont en Next.js."],
+      ["payload", "Payload", "Sert à tenir les textes. Ici, c’est Sanity."],
+      ["strapi", "Strapi", "Sert à tenir les textes. Ici, c’est Sanity."],
+      ["shopify", "Shopify", "Sert à tenir une boutique. Ici, c’est Medusa."],
+      ["squarespace", "Squarespace", "Sert à publier un site sans code. Ici, les pages sont en Next.js."],
+      ["vendure", "Vendure", "Sert à tenir une boutique. Ici, c’est Medusa."],
+      ["make", "Make", "Sert à enchaîner des actions. Ici, c’est n8n."],
+      ["zapier", "Zapier", "Sert à enchaîner des actions. Ici, c’est n8n."],
+      ["power-automate", "Power Automate", "Sert à enchaîner des actions dans Microsoft. Ici, c’est n8n."],
+      ["hubspot", "HubSpot", "Sert à ranger les contacts. Ici, les messages sont dans Supabase."],
+      ["twenty", "Twenty", "Sert à ranger les contacts. Ici, les messages sont dans Supabase."],
+      ["airtable", "Airtable", "Sert à ranger des lignes. Ici, les données sont dans Supabase."],
+      ["pennylane", "Pennylane", "Sert aux factures. Ce site n’en envoie pas."],
+      ["neon", "Neon", "Sert de base de données. Ici, c’est Supabase."],
+      ["metabase", "Metabase", "Sert à lire des chiffres. Ici, le rapport du lundi part par n8n."],
+      ["cloudflare", "Cloudflare", "Sert à se placer devant un site. Ici, l’hébergement est Vercel."]
+    ]
+
+    const HOURS = ["9 h 00", "9 h 30", "10 h 00", "10 h 30", "11 h 00", "11 h 30", "14 h 00", "14 h 30", "15 h 00", "15 h 30", "16 h 00", "16 h 30"]
+    const ENDS = {
+      "9 h 00": "9 h 30",
+      "9 h 30": "10 h 00",
+      "10 h 00": "10 h 30",
+      "10 h 30": "11 h 00",
+      "11 h 00": "11 h 30",
+      "11 h 30": "12 h 00",
+      "14 h 00": "14 h 30",
+      "14 h 30": "15 h 00",
+      "15 h 00": "15 h 30",
+      "15 h 30": "16 h 00",
+      "16 h 00": "16 h 30",
+      "16 h 30": "17 h 00"
+    }
+    const DAYS = [
+      ["lun-7", "Lundi 7 décembre"],
+      ["mar-8", "Mardi 8 décembre"]
+    ]
+
+    const RAILS = [
+      ["accueil", "Accueil"],
+      ["methode", "Méthode"],
+      ["stack", "Outils"],
+      ["fiche", "Fiche"],
+      ["contact", "Contact"],
+      ["creneau", "Choix d’un créneau"],
+      ["confirmation", "Confirmation"],
+      ["annulation", "Annulation"]
+    ]
+    const ETATS = [
+      ["rempli", "Rempli"],
+      ["vide", "Vide"],
+      ["chargement", "Chargement"],
+      ["erreur", "Erreur"],
+      ["pause-sb", "Supabase en pause"],
+      ["pause-n8n", "n8n en pause"]
+    ]
+
+    const state = {
+      vp: "desk",
+      etat: "rempli",
+      rail: "accueil",
+      ecran: "accueil",
+      panel: false,
+      panelMode: "creneau",
+      focusPanel: false,
+      fiche: "make",
+      slot: null,
+      held: null,
+      cancelled: false,
+      cancelledLabel: "",
+      shown: null,
+      trap: false
+    }
+
+    const rail = document.getElementById("rail")
+    const stage = document.getElementById("stage")
+    const device = document.getElementById("device")
+
+    function esc(value) {
+      return String(value).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]))
+    }
+
+    function ficheBySlug(slug) {
+      return FICHES.find((item) => item[0] === slug) || FICHES[6]
+    }
+
+    function sampleHeld() {
+      return { id: "mar-8-10 h 00", day: "Mardi 8 décembre", hour: "10 h 00", label: "Mardi 8 décembre, 10 h 00 – 10 h 30" }
+    }
+
+    function heldOrSample() {
+      return state.held || sampleHeld()
+    }
+
+    function slotTaken(id) {
+      return Boolean(state.held && state.held.id === id)
+    }
+
+    function skel(lines) {
+      const bars = ['<span class="t"></span>']
+      for (let i = 0; i < lines; i += 1) bars.push(`<span class="${i === lines - 1 ? "s" : ""}"></span>`)
+      return `<div class="skel" role="status" aria-label="Chargement">${bars.join("")}</div>`
+    }
+
+    function notice(text, extra, action) {
+      return `<div class="notice" role="alert"><p>${esc(text)}</p>${extra ? `<p>${esc(extra)}</p>` : ""}${action || ""}</div>`
+    }
+
+    function retryButton() {
+      return `<button class="primary" type="button" data-act="retry">Réessayer</button>`
+    }
+
+    function pauseCopy(where) {
+      const base = "Supabase est en pause. Le projet gratuit s’arrête après 7 jours sans activité."
+      const suite = {
+        contact: "Rien n’est écrit.",
+        creneau: "Les créneaux ne s’affichent pas. Rien n’est écrit.",
+        confirmation: "Le rendez-vous ne s’affiche pas.",
+        annulation: "Le créneau ne change pas."
+      }
+      return notice(base, suite[where] || "Rien n’est écrit.")
+    }
+
+    function confirmSentence() {
+      if (state.etat === "pause-n8n") return "Créneau tenu, e-mail en attente."
+      return "Le créneau est tenu. L’e-mail partira au prochain passage de n8n."
+    }
+
+    function pageShowsEtat() {
+      return !state.panel
+    }
+
+    function navCurrent(id) {
+      if (state.panel) return ""
+      if (state.ecran === "fiche" && id === "stack") return "page"
+      if (state.ecran === "accuse" && id === "contact") return "page"
+      if (state.ecran === "demo" && id === "accueil") return "page"
+      if (state.ecran === id) return "page"
+      return ""
+    }
+
+    function header() {
+      const item = (id, label) => {
+        const current = navCurrent(id)
+        return `<button type="button" data-act="go" data-screen="${id}" ${current ? 'aria-current="page"' : ""}>${label}</button>`
+      }
+      return `<header class="top">
+        <button class="mark" type="button" data-act="go" data-screen="accueil">Decode</button>
+        <button class="primary book" type="button" data-act="open-panel" data-testid="cta-reserver">${esc(TEXTS.cta)}</button>
+        <nav class="nav" aria-label="Pages">
+          ${item("accueil", "Accueil")}
+          ${item("methode", "Méthode")}
+          ${item("stack", "Outils")}
+          ${item("contact", "Contact")}
+        </nav>
+      </header>`
+    }
+
+    function beats() {
+      return `<ol class="beats">${TEXTS.beats.map((line, index) => `<li><b>${index + 1}</b><span>${esc(line)}</span></li>`).join("")}</ol>`
+    }
+
+    function homeFilled() {
+      const rows = TEXTS.scenarios.map((item, index) => `<article class="scenario" data-testid="scenario-${index + 1}">
+        <h3>« ${esc(item.douleur)} »</h3>
+        <div>
+          <p>${esc(item.vecu)}</p>
+          <p class="backstage">Coulisses. ${esc(item.coulisses)}</p>
+        </div>
+      </article>`).join("")
+      return `<div class="wrap">
+        <h1>${esc(TEXTS.titre)}</h1>
+        <p class="lead">${esc(TEXTS.sousTitre)}</p>
+        <div class="actions">
+          <button class="primary" type="button" data-act="open-panel" data-testid="cta-hero">${esc(TEXTS.cta)}</button>
+          <button class="quiet" type="button" data-act="go" data-screen="demo" data-testid="cta-demo">${esc(TEXTS.demo)}</button>
+        </div>
+        ${beats()}
+        <section class="block">
+          <h2>Les scénarios</h2>
+          ${rows}
+        </section>
+      </div>`
+    }
+
+    function homeEmpty() {
+      return `<div class="wrap">
+        <div class="notice" role="status"><p>La promesse n’est pas encore publiée.</p></div>
+        <div class="actions after">
+          <button class="primary" type="button" data-act="open-panel" data-testid="cta-hero">${esc(TEXTS.cta)}</button>
+          <button class="quiet" type="button" data-act="go" data-screen="demo">${esc(TEXTS.demo)}</button>
+        </div>
+        ${beats()}
+      </div>`
+    }
+
+    function methodeFilled() {
+      const rows = TEXTS.methode.map((step, index) => `<li>
+        <span class="n">${index + 1}</span>
+        <div><h2>${esc(step[0])}</h2><p>${esc(step[1])}</p></div>
+      </li>`).join("")
+      return `<div class="wrap"><h1>La méthode</h1><ol class="steps">${rows}</ol></div>`
+    }
+
+    function toolsFilled(fiches) {
+      const branched = BRANCHED.map((item) => `<li><strong>${esc(item[0])}</strong><span>${esc(item[1])}</span></li>`).join("")
+      const links = fiches
+        ? FICHES.map((item) => `<li><button type="button" data-act="fiche" data-slug="${esc(item[0])}">${esc(item[1])}</button></li>`).join("")
+        : ""
+      const ficheBlock = fiches
+        ? `<ul class="fiches">${links}</ul>`
+        : `<p class="lead">Aucune fiche publiée.</p>`
+      return `<div class="wrap">
+        <h1>Les outils</h1>
+        <p class="lead">Sept outils sont branchés. Les autres ont une fiche.</p>
+        <h2>Branchés</h2>
+        <ul class="tools">${branched}</ul>
+        <p class="host">Le site est hébergé sur Vercel.</p>
+        <section class="block">
+          <h2>En fiche</h2>
+          ${ficheBlock}
+        </section>
+      </div>`
+    }
+
+    function ficheFilled() {
+      const item = ficheBySlug(state.fiche)
+      return `<div class="wrap">
+        <h1>${esc(item[1])}</h1>
+        <p class="lead">Pas branché dans la démo.</p>
+        <p>${esc(item[2])}</p>
+        <div class="actions"><button class="quiet" type="button" data-act="go" data-screen="stack">Retour aux outils</button></div>
+      </div>`
+    }
+
+    function contactForm() {
+      return `<div class="wrap">
+        <h1>Contact</h1>
+        <p class="lead">Vous écrivez. Vous recevez un accusé tout de suite.</p>
+        <form id="contact">
+          <label>Nom <input name="nom" autocomplete="name" required /></label>
+          <label>E-mail <input name="email" type="email" autocomplete="email" required /></label>
+          <label>Message <textarea name="message" required></textarea></label>
+          <label class="trap">Site web <input name="site_web" tabindex="-1" autocomplete="off" /></label>
+          <button class="primary" type="submit">Envoyer</button>
+        </form>
+      </div>`
+    }
+
+    function accuse() {
+      return `<div class="wrap">
+        <h1>C’est reçu.</h1>
+        <p class="lead">Votre message est enregistré. Vous recevez l’accusé par e-mail.</p>
+        <div class="actions"><button class="quiet" type="button" data-act="go" data-screen="accueil">Retour à l’accueil</button></div>
+      </div>`
+    }
+
+    function demoDoor() {
+      return `<div class="wrap">
+        <h1>Club Ligne</h1>
+        <p class="lead">Vous le voyez réglé, sur un métier concret.</p>
+        <div class="actions"><button class="quiet" type="button" data-act="go" data-screen="accueil">Retour à l’accueil</button></div>
+      </div>`
+    }
+
+    function daysHtml() {
+      return DAYS.map((day) => {
+        const buttons = HOURS.map((hour) => {
+          const id = `${day[0]}-${hour}`
+          if (slotTaken(id)) return ""
+          return `<button class="slot" type="button" data-act="slot" data-id="${esc(id)}" data-day="${esc(day[1])}" data-hour="${esc(hour)}">
+            <span class="time">${esc(hour)}</span>
+            <span class="meta">30 minutes</span>
+          </button>`
+        }).join("")
+        return `<h3 class="day">${esc(day[1])}</h3><div>${buttons}</div>`
+      }).join("")
+    }
+
+    function slotForm() {
+      const hour = state.slot.hour
+      return `<form id="tenir">
+        <h3>${esc(state.slot.day)}</h3>
+        <p class="hours">${esc(hour)} – ${esc(ENDS[hour])}</p>
+        <label>Nom <input name="nom" autocomplete="name" required /></label>
+        <label>E-mail <input name="email" type="email" autocomplete="email" required /></label>
+        <label class="trap">Site web <input name="site_web" tabindex="-1" autocomplete="off" /></label>
+        <button class="primary" type="submit">Tenir ce créneau</button>
+        <button class="quiet" type="button" data-act="clear-slot">Choisir un autre créneau</button>
+      </form>`
+    }
+
+    function creneauBody() {
+      if (state.etat === "chargement") return skel(6)
+      if (state.etat === "erreur") return notice("Le créneau n’a pas été retenu. Rien n’a été enregistré.", "", retryButton())
+      if (state.etat === "pause-sb") return pauseCopy("creneau")
+      if (state.etat === "vide") return notice("Aucun créneau libre.", "Les 10 prochains jours ouvrés sont pris.")
+      if (state.slot) return slotForm()
+      return `<p class="lead">Vous choisissez un créneau de 30 minutes.</p>
+        <p class="meta">Du lundi au vendredi, de 9 h à 12 h et de 14 h à 17 h. Deux jours sont déroulés. Les 10 prochains jours ouvrés suivent le même horaire.</p>
+        ${daysHtml()}`
+    }
+
+    function confirmationBody() {
+      if (state.etat === "chargement") return skel(4)
+      if (state.etat === "erreur") return notice("Le rendez-vous ne s’affiche pas.", "", retryButton())
+      if (state.etat === "pause-sb") return pauseCopy("confirmation")
+      const item = state.shown || state.held || sampleHeld()
+      const parts = item.label.split(", ")
+      return `<h3>${esc(parts[0])}</h3><p class="hours">${esc(parts[1] || "")}</p>
+        <p class="lead">${esc(confirmSentence())}</p>
+        <button class="quiet" type="button" data-act="go-annulation">Annuler ce rendez-vous</button>`
+    }
+
+    function panelHtml() {
+      if (!state.panel) return ""
+      const body = state.panelMode === "confirmation" ? confirmationBody() : creneauBody()
+      return `<button class="backdrop" type="button" data-act="close-panel" aria-label="Fermer le rendez-vous"></button>
+        <aside class="panel" id="panel" data-testid="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+          <div class="panel-head">
+            <h2 id="panel-title">30 minutes</h2>
+            <button class="quiet" type="button" data-act="close-panel" data-testid="panel-close">Fermer</button>
+          </div>
+          ${body}
+        </aside>`
+    }
+
+    function annulationBody() {
+      if (state.etat === "chargement") return skel(4)
+      if (state.etat === "erreur") return notice("Ce lien n’est plus valable.", "", `<button class="quiet" type="button" data-act="go" data-screen="accueil">Retour à l’accueil</button>`)
+      if (state.etat === "pause-sb") return pauseCopy("annulation")
+      if (state.cancelled) {
+        return `<h1>C’est annulé.</h1><p class="lead">${esc(state.cancelledLabel)}. Le créneau est de nouveau libre.</p>
+          <div class="actions"><button class="quiet" type="button" data-act="go" data-screen="accueil">Retour à l’accueil</button></div>`
+      }
+      const item = heldOrSample()
+      const parts = item.label.split(", ")
+      return `<h1 class="when">${esc(parts[0])}</h1>
+        <p class="hours">${esc(parts[1] || "")}</p>
+        <p class="lead">30 minutes.</p>
+        <button class="quiet" type="button" data-act="cancel-rdv" data-testid="cancel-rdv">Annuler le rendez-vous</button>`
+    }
+
+    function mainHtml() {
+      const etat = pageShowsEtat() ? state.etat : "rempli"
+      const ecran = state.ecran
+      if (ecran === "annulation") return `<main class="page" data-testid="screen-annulation">${annulationSwitch(etat)}</main>`
+      if (etat === "chargement" && ecran !== "demo") return `<main class="page" data-testid="screen-${esc(ecran)}">${skel(5)}</main>`
+      if (etat === "erreur" && ecran !== "demo" && ecran !== "annulation") {
+        const copy = ecran === "fiche" ? "Cette fiche n’existe pas." : "La page ne s’affiche pas. Rien n’a été changé."
+        const back = ecran === "fiche"
+          ? `<button class="quiet" type="button" data-act="go" data-screen="stack">Retour aux outils</button>`
+          : retryButton()
+        return `<main class="page" data-testid="screen-${esc(ecran)}">${notice(copy, "", back)}</main>`
+      }
+      if (etat === "pause-sb" && (ecran === "contact" || ecran === "accuse")) {
+        return `<main class="page" data-testid="screen-contact">${pauseCopy("contact")}</main>`
+      }
+      let body = ""
+      if (ecran === "accueil") body = etat === "vide" ? homeEmpty() : homeFilled()
+      else if (ecran === "methode") body = etat === "vide" ? `<div class="wrap">${notice("Les 4 étapes ne sont pas encore publiées.")}</div>` : methodeFilled()
+      else if (ecran === "stack") body = toolsFilled(etat !== "vide")
+      else if (ecran === "fiche") body = etat === "vide" ? `<div class="wrap">${notice("Aucune fiche publiée.")}</div>` : ficheFilled()
+      else if (ecran === "contact") body = contactForm()
+      else if (ecran === "accuse") body = accuse()
+      else if (ecran === "demo") body = demoDoor()
+      return `<main class="page" data-testid="screen-${esc(ecran)}">${body}</main>`
+    }
+
+    function annulationSwitch(etat) {
+      state.etat = state.etat
+      if (etat === "chargement" || etat === "erreur" || etat === "pause-sb") {
+        const previous = state.etat
+        state.etat = etat
+        const html = annulationBody()
+        state.etat = previous
+        return html
+      }
+      if (etat === "vide") return annulationBody()
+      return annulationBody()
+    }
+
+    function note() {
+      const key = state.panel ? state.panelMode : (state.ecran === "accuse" ? "contact" : state.ecran)
+      const etat = state.etat
+      if (state.ecran === "demo" && !state.panel) {
+        return "Voir la démo s’arrête à la porte. Les écrans Club Ligne sont une autre série de maquettes."
+      }
+      if (state.trap && state.panelMode === "confirmation") {
+        return "Champ piège rempli : l’écran montre la confirmation, rien n’est écrit."
+      }
+      const table = {
+        accueil: {
+          rempli: "Promesse, cinq scénarios, réserver 30 minutes.",
+          vide: "Le titre et la promesse ne sont pas publiés. Le bouton et les trois étapes restent.",
+          chargement: "Squelette, sans texte inventé.",
+          erreur: "La page ne s’affiche pas. Rien n’a été changé.",
+          "pause-sb": "La page reste. Réserver 30 minutes ouvre l’écran en pause.",
+          "pause-n8n": "La page reste."
+        },
+        methode: {
+          rempli: "Les quatre étapes validées.",
+          vide: "Les quatre étapes manquent.",
+          chargement: "Squelette, sans texte inventé.",
+          erreur: "La page ne s’affiche pas. Rien n’a été changé.",
+          "pause-sb": "La page reste.",
+          "pause-n8n": "La page reste."
+        },
+        stack: {
+          rempli: "Sept outils branchés, seize fiches. Les phrases des fiches montrent l’écran : ce ne sont pas les textes validés.",
+          vide: "La liste des fiches est vide. Les sept branchés restent.",
+          chargement: "Squelette, sans texte inventé.",
+          erreur: "La page ne s’affiche pas. Rien n’a été changé.",
+          "pause-sb": "La page reste.",
+          "pause-n8n": "La page reste. Un lien d’exécution n8n, dans les coulisses, mènerait à la pause."
+        },
+        fiche: {
+          rempli: "Fiche d’un outil non branché. Phrase de maquette, pas un texte validé.",
+          vide: "Aucune fiche publiée.",
+          chargement: "Squelette, sans texte inventé.",
+          erreur: "Slug inconnu : cette fiche n’existe pas.",
+          "pause-sb": "La page reste.",
+          "pause-n8n": "La page reste."
+        },
+        contact: {
+          rempli: "Formulaire vide, prêt à écrire. Champ piège présent, hors de l’écran.",
+          vide: "Formulaire vide, prêt à écrire.",
+          chargement: "Squelette, sans texte inventé.",
+          erreur: "L’envoi n’aboutit pas. Rien n’est écrit.",
+          "pause-sb": "Message de pause. Rien n’est écrit.",
+          "pause-n8n": "L’accusé part quand même. L’alerte Decode attend n8n."
+        },
+        creneau: {
+          rempli: "Créneaux libres, 30 minutes, jours ouvrés. Le panneau se ferme avec Fermer, le fond, ou Échap.",
+          vide: "Aucun créneau libre.",
+          chargement: "Squelette, sans créneau inventé.",
+          erreur: "Rien n’est enregistré.",
+          "pause-sb": "Message de pause. Rien n’est écrit.",
+          "pause-n8n": "Le choix et l’enregistrement marchent. L’e-mail attend n8n."
+        },
+        confirmation: {
+          rempli: "Le créneau est tenu. L’e-mail part au prochain passage de n8n.",
+          vide: "Pas d’état vide : l’écran n’existe qu’une fois le créneau tenu. L’exemple reste affiché.",
+          chargement: "Squelette, sans heure inventée.",
+          erreur: "Le rendez-vous ne s’affiche pas.",
+          "pause-sb": "Message de pause.",
+          "pause-n8n": "Créneau tenu, e-mail en attente."
+        },
+        annulation: {
+          rempli: "Le lien du jeton. Annuler remet le créneau libre.",
+          vide: "Pas d’état vide : l’écran n’existe qu’avec un lien. L’exemple reste affiché.",
+          chargement: "Squelette.",
+          erreur: "Ce lien n’est plus valable.",
+          "pause-sb": "Message de pause. Le créneau ne change pas.",
+          "pause-n8n": "L’annulation s’enregistre. Le compteur des annulations attend n8n."
+        }
+      }
+      const block = table[key] || table.accueil
+      return block[etat] || ""
+    }
+
+    function railHtml() {
+      const vp = (id, label) => `<button type="button" data-act="vp" data-vp="${id}" aria-pressed="${state.vp === id}">${label}</button>`
+      const screens = RAILS.map((item) => `<button type="button" data-act="rail" data-rail="${item[0]}" aria-pressed="${state.rail === item[0]}">${item[1]}</button>`).join("")
+      const etats = ETATS.map((item) => `<button type="button" data-act="etat" data-etat="${item[0]}" aria-pressed="${state.etat === item[0]}">${item[1]}</button>`).join("")
+      return `<p class="rail-title">Parcours agence</p>
+        <div class="rail-row" role="group" aria-label="Format">${vp("desk", "Ordinateur")}${vp("phone", "Téléphone")}</div>
+        <div class="rail-row" role="group" aria-label="Écran">${screens}</div>
+        <div class="rail-row" role="group" aria-label="État">${etats}</div>
+        <p class="note" data-testid="rail-note">${esc(note())}</p>`
+    }
+
+    function render() {
+      device.classList.toggle("is-phone", state.vp === "phone")
+      device.dataset.panel = state.panel ? "open" : "closed"
+      device.dataset.etat = state.etat
+      device.innerHTML = `${header()}${mainHtml()}${panelHtml()}`
+      rail.innerHTML = railHtml()
+      placePanel()
+      if (state.panel && state.focusPanel) {
+        const close = device.querySelector('[data-testid="panel-close"]')
+        if (close) close.focus()
+        state.focusPanel = false
+      }
+    }
+
+    function placePanel() {
+      const panel = device.querySelector(".panel")
+      const backdrop = device.querySelector(".backdrop")
+      if (!panel || !backdrop) return
+      const rect = device.getBoundingClientRect()
+      const top = Math.max(rect.top, 0)
+      const bottom = Math.min(rect.bottom, window.innerHeight)
+      const height = Math.max(bottom - top, 0)
+      const wide = rect.width >= 800
+      backdrop.style.top = `${top}px`
+      backdrop.style.left = `${rect.left}px`
+      backdrop.style.width = `${rect.width}px`
+      backdrop.style.height = `${height}px`
+      panel.style.top = `${top}px`
+      panel.style.height = `${height}px`
+      panel.style.width = wide ? "420px" : `${rect.width}px`
+      panel.style.left = wide ? `${rect.right - 420}px` : `${rect.left}px`
+    }
+
+    function openPanel() {
+      state.panel = true
+      state.focusPanel = true
+      state.slot = null
+      state.trap = false
+      state.shown = null
+      if (state.held) {
+        state.panelMode = "confirmation"
+        state.rail = "confirmation"
+      } else {
+        state.panelMode = "creneau"
+        state.rail = "creneau"
+      }
+      render()
+    }
+
+    function closePanel() {
+      state.panel = false
+      state.slot = null
+      if (state.rail === "creneau" || state.rail === "confirmation") state.rail = state.ecran === "annulation" ? "annulation" : state.ecran
+      render()
+      const cta = device.querySelector('[data-testid="cta-reserver"]')
+      if (cta) cta.focus()
+    }
+
+    function setRail(id) {
+      state.rail = id
+      state.trap = false
+      state.slot = null
+      if (id === "creneau") {
+        state.ecran = "accueil"
+        state.panel = true
+        state.panelMode = "creneau"
+        state.focusPanel = true
+      } else if (id === "confirmation") {
+        state.ecran = "accueil"
+        state.panel = true
+        state.panelMode = "confirmation"
+        state.focusPanel = true
+        if (!state.held) state.held = sampleHeld()
+      } else if (id === "annulation") {
+        state.panel = false
+        state.ecran = "annulation"
+        state.cancelled = false
+        if (!state.held) state.held = sampleHeld()
+      } else {
+        state.panel = false
+        state.ecran = id
+      }
+      render()
+    }
+
+    document.addEventListener("click", (event) => {
+      const target = event.target.closest("[data-act]")
+      if (!target) return
+      const act = target.dataset.act
+      if (act === "vp") {
+        state.vp = target.dataset.vp
+        render()
+        stage.scrollTop = 0
+        placePanel()
+        return
+      }
+      if (act === "etat") {
+        state.etat = target.dataset.etat
+        if (state.ecran === "accuse") state.ecran = "contact"
+        render()
+        return
+      }
+      if (act === "rail") {
+        setRail(target.dataset.rail)
+        return
+      }
+      if (act === "go") {
+        state.panel = false
+        state.ecran = target.dataset.screen
+        state.rail = target.dataset.screen === "demo" ? "accueil" : target.dataset.screen
+        if (target.dataset.screen === "accueil") state.rail = "accueil"
+        render()
+        return
+      }
+      if (act === "open-panel") {
+        openPanel()
+        return
+      }
+      if (act === "close-panel") {
+        closePanel()
+        return
+      }
+      if (act === "retry") {
+        state.etat = "rempli"
+        render()
+        return
+      }
+      if (act === "fiche") {
+        state.fiche = target.dataset.slug
+        state.ecran = "fiche"
+        state.rail = "fiche"
+        state.panel = false
+        render()
+        return
+      }
+      if (act === "slot") {
+        state.slot = { id: target.dataset.id, day: target.dataset.day, hour: target.dataset.hour }
+        render()
+        const input = device.querySelector('#tenir input[name="nom"]')
+        if (input) input.focus()
+        return
+      }
+      if (act === "clear-slot") {
+        state.slot = null
+        render()
+        return
+      }
+      if (act === "go-annulation") {
+        if (!state.held) state.held = sampleHeld()
+        state.panel = false
+        state.ecran = "annulation"
+        state.rail = "annulation"
+        state.cancelled = false
+        render()
+        return
+      }
+      if (act === "cancel-rdv") {
+        if (state.etat === "pause-sb") return
+        const item = state.held || sampleHeld()
+        state.cancelledLabel = item.label
+        state.held = null
+        state.cancelled = true
+        render()
+      }
+    })
+
+    document.addEventListener("submit", (event) => {
+      const form = event.target
+      if (!(form instanceof HTMLFormElement) || !device.contains(form)) return
+      event.preventDefault()
+      const data = new FormData(form)
+      const trap = String(data.get("site_web") || "").trim()
+      if (form.id === "contact") {
+        state.ecran = "accuse"
+        state.rail = "contact"
+        state.trap = Boolean(trap)
+        render()
+        return
+      }
+      if (form.id === "tenir" && state.slot) {
+        const hour = state.slot.hour
+        const label = `${state.slot.day}, ${hour} – ${ENDS[hour]}`
+        state.trap = Boolean(trap)
+        state.panelMode = "confirmation"
+        state.rail = "confirmation"
+        state.cancelled = false
+        const picked = { id: state.slot.id, day: state.slot.day, hour, label }
+        if (trap) {
+          state.held = null
+          state.shown = picked
+        } else {
+          state.held = picked
+          state.shown = picked
+        }
+        state.slot = null
+        render()
+      }
+    })
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && state.panel) closePanel()
+    })
+
+    stage.addEventListener("scroll", placePanel)
+    window.addEventListener("resize", placePanel)
+    render()
+  </script>
+</body>
+</html>
