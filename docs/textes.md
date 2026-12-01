@@ -1,6 +1,6 @@
 # Textes — lot 0
 
-Brouillon du 1er décembre 2026. Ils vont dans les maquettes quand une ligne `TEXTES VALIDÉS` est dans `docs/decisions.md`. Aucun prix, aucune offre, aucun client nommé.
+Validés le 2026-12-01, parce que la ligne `TEXTES VALIDÉS` est dans `docs/decisions.md`. Aucun prix, aucune offre, aucun client nommé.
 
 ## Promesse
 
