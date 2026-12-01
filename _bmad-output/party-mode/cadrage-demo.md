@@ -1,5 +1,7 @@
 # Cadrage démo — 27 nov 2026, soir
 
+Historique. Depuis le 1er décembre 2026, le cadre en cours est `docs/brief.md`, et les décisions datées sont dans `docs/decisions.md`. Ce texte décrit le film Club Ligne tel qu’il était le 27 novembre.
+
 Démo pour Decode Pro. Un client doit comprendre quelle techno tourne, dans quel module, pourquoi celle-là, et dans quel autre cas on prendrait autre chose.
 
 Un seul moteur, plusieurs habits. Cette version ne construit qu’un habit. La forme des données prévoit les autres.
