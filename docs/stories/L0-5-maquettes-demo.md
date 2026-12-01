@@ -2,17 +2,17 @@
 
 <!-- 1 à 2 jours de travail. Un sous-agent, une branche story/L0-5-maquettes-demo partant de main, une PR. -->
 
-**Lot :** 0  **Dépend de :** L0-3  **Maquette :** à produire
+**Lot :** 0  **Dépend de :** L0-3  **Maquette :** `_bmad-output/planning/maquettes/demo/index.html`
 
 ## Le geste
 La propriétaire du projet joue la démo sur les maquettes : réserver, acheter, modifier le site.
 
 ## Critères de fin
-- [ ] Entrée et choix du scénario
-- [ ] Planning, réservation, mes séances et annulation
-- [ ] Boutique, fiche chaussure et pointure, panier, confirmation de commande
-- [ ] Avant et après Sanity
-- [ ] Chaque écran en mobile et en ordinateur
+- [x] Entrée et choix du scénario
+- [x] Planning, réservation, mes séances et annulation
+- [x] Boutique, fiche chaussure et pointure, panier, confirmation de commande
+- [x] Avant et après Sanity
+- [x] Chaque écran en mobile et en ordinateur
 
 ## Jusqu'au bout
 1. **Geste et inverse** — réserver / annuler, commander / annuler
