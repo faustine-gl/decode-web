@@ -16,3 +16,5 @@
 - 2026-12-01 — Un écran pour ajouter des créneaux de rendez-vous, à la place du jeu de données déposé au lot 3 — à trier
 - 2026-12-01 — La maquette du 27 novembre et son DESIGN.md montrent encore le prêt et des prix — à trier
 - 2026-12-01 — Aligner la phrase coulisses du scénario 3 dans textes.md sur l’architecture : l’accusé part de Next.js, l’alerte part de n8n — à trier
+
+- 2026-12-01 — Le voile des coulisses et le design des maquettes ne correspondent pas à la propriétaire — à trier
