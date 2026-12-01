@@ -20,4 +20,4 @@ Le scénario 1 : réserver une séance, recevoir l'e-mail, et voir la réservati
 - Des offres avec des prix, un cas client nommé.
 
 ## Prochain pas
-Les textes sont validés. Prochain pas : les maquettes du lot 0 (L0-3 architecture et L0-4 maquettes agence ; L0-4 dépend de ces textes).
+Les maquettes du lot 0 sont validées pour le fonctionnement. Le voile et le design sont repris au lot 2. Prochain pas : L0-7, les six comptes et les stories des lots 1 et 2.
