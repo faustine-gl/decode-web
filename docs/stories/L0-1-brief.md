@@ -8,7 +8,7 @@
 La propriétaire du projet relit `docs/brief.md` et écrit `BRIEF VALIDÉ`.
 
 ## Critères de fin
-- [ ] La ligne `AAAA-MM-JJ — BRIEF VALIDÉ` est écrite dans `decisions.md`
+- [x] La ligne `AAAA-MM-JJ — BRIEF VALIDÉ` est écrite dans `decisions.md`
 
 ## Jusqu'au bout
 1. **Geste et inverse** — valider le brief / le rouvrir par une ligne `BRIEF ROUVERT : …`

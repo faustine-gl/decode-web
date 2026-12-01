@@ -18,3 +18,5 @@
 - 2026-12-01 — Le site est une vitrine et une démo technique ; la vente se fera par le site de l'agence, et la vitrine sera peut-être achetée ensuite — d'où ni offres ni cas client nommé — on abandonne l'idée d'un site commercial
 - 2026-12-01 — Prise de rendez-vous : créneaux faits maison avec Supabase et n8n, au lot 3 — pour apprendre à la mettre en place — on abandonne Google Agenda et Cal.com
 - 2026-12-01 — Pas de cas client sur le site, retiré.
+- 2026-12-01 — Jusqu'au 11 décembre, personne ne fournit de prix. Les maquettes de cette vitrine n'ont pas de montant : les offres restent au parking, pour le site de l'agence le jour où Decode vendra — Faustine ne les fixe pas — on n'ajoute pas trois offres au lot 0
+- 2026-12-01 — BRIEF VALIDÉ — la propriétaire confirme le brief du 1er décembre — on ne revient pas au cadrage du 27 novembre pour le périmètre

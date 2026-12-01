@@ -1,7 +1,7 @@
 # Brief
 
 <!-- 1 page. Reporté depuis la Page de cadrage du 1er décembre 2026 (onglet Vitrine Decode).
-     Pas encore gelé : il le sera quand « BRIEF VALIDÉ » sera écrit et daté dans decisions.md. -->
+     Gelé le 2026-12-01 : « BRIEF VALIDÉ » est dans decisions.md. Pour le rouvrir : une ligne « BRIEF ROUVERT ». -->
 
 | | |
 |---|---|
