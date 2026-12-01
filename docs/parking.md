@@ -14,3 +14,4 @@
 - 2026-12-01 — Prévoir dans les maquettes l'e-mail d'annulation de séance exigé par L1-4, absent des 9 e-mails de L0-6 — à trier
 - 2026-12-01 — Prévoir les écrans d'inscription et de connexion, absents de la liste d'écrans du lot 0 et exigés par L1-2 — à trier
 - 2026-12-01 — Un écran pour ajouter des créneaux de rendez-vous, à la place du jeu de données déposé au lot 3 — à trier
+- 2026-12-01 — La maquette du 27 novembre et son DESIGN.md montrent encore le prêt et des prix — à trier

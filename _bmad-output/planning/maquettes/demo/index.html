@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Club Ligne — démo</title>
+  <!-- Maquette L0-5, pas le produit. Jetons du dessin du 27 novembre : papier, carte, encre, filet, cobalt.
+       Inter et Barlow Condensed viennent de ce dessin.
+       avoid-ai-design-ignore-file: T1 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f3f1ec;
+      --card: #ffffff;
+      --ink: #1c1b19;
+      --muted: #5e5a54;
+      --line: #e3dfd6;
+      --cobalt: #3d48ff;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, select:focus-visible {
+      outline: 3px solid var(--cobalt);
+      outline-offset: 3px;
+    }
+    button:disabled { opacity: 0.4; cursor: default; }
+    h1, .when, .mark {
+      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      line-height: 0.92;
+    }
+    h1 { margin: 0 0 12px; font-size: clamp(40px, 5vw, 64px); }
+    #relecture {
+      display: grid;
+      gap: 12px;
+      padding: 16px 20px;
+      background: var(--ink);
+      color: var(--card);
+    }
+    #relecture p { margin: 0; max-width: 46rem; }
+    #relecture strong { font-weight: 600; }
+    .reglages { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; }
+    #relecture label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+    #relecture select {
+      height: 40px;
+      min-width: 12rem;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--card);
+      color: var(--ink);
+      padding: 0 8px;
+    }
+    #scene { padding: 24px 16px 48px; }
+    #appareil {
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+    #scene[data-format="telephone"] #appareil { width: min(390px, 100%); }
+    #scene[data-format="ordinateur"] #appareil { width: min(1120px, 100%); }
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 16px;
+      min-height: 64px;
+      padding: 12px 16px;
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+    }
+    .mark {
+      border: 0;
+      background: none;
+      padding: 0;
+      font-size: 28px;
+      letter-spacing: 0.04em;
+    }
+    .nav { display: flex; flex-wrap: wrap; gap: 4px 8px; flex: 1; }
+    .nav button {
+      border: 0;
+      background: transparent;
+      min-height: 40px;
+      padding: 0 8px;
+      color: var(--muted);
+    }
+    .nav button:hover { color: var(--ink); }
+    .nav button[aria-current="page"] {
+      color: var(--ink);
+      box-shadow: inset 0 -2px 0 var(--ink);
+    }
+    .qui { color: var(--muted); font-size: 14px; }
+    .corps { padding: 28px 20px 40px; }
+    .lead { margin: 0 0 20px; max-width: 38rem; font-size: 18px; }
+    .meta { color: var(--muted); font-size: 14px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .quiet, .primary {
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 4px;
+    }
+    .quiet { border: 1px solid var(--ink); background: transparent; }
+    .quiet:hover:not(:disabled) { background: var(--paper); }
+    .primary {
+      border: 1px solid var(--cobalt);
+      background: var(--cobalt);
+      color: var(--card);
+      font-weight: 600;
+    }
+    .primary:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); }
+    .banner, .pause {
+      margin: 0;
+      padding: 12px 20px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+    .pause p, .banner { margin: 0; }
+    .slot, .ligne {
+      display: flex;
+      width: 100%;
+      gap: 12px;
+      align-items: center;
+      min-height: 76px;
+      padding: 12px 16px;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      text-align: left;
+    }
+    button.slot:hover, button.ligne:hover { background: var(--paper); }
+    .slot.is-full, .ligne.is-off { color: var(--muted); }
+    .ligne { justify-content: space-between; }
+    .when { font-size: 32px; min-width: 6.5rem; flex: none; white-space: nowrap; }
+    .slot strong, .ligne strong, .tile strong { display: block; font-size: 16px; font-weight: 600; }
+    .suite { padding: 8px 16px 20px; display: grid; gap: 8px; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr minmax(240px, 0.9fr);
+    }
+    .hero img, .photo, .tile img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      background: var(--paper);
+    }
+    .hero img { height: 100%; min-height: 320px; object-position: center 30%; }
+    .photo, .tile img { aspect-ratio: 1; }
+    .salle { aspect-ratio: 3 / 2; }
+    .shop {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .tile {
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      border: 1px solid var(--line);
+      background: var(--card);
+      text-align: left;
+    }
+    .tile:hover { border-color: var(--ink); }
+    .tile div, .fiche-copy { padding: 12px; display: grid; gap: 8px; }
+    .fiche {
+      display: grid;
+      grid-template-columns: minmax(240px, 420px) 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .pointures { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pointures button {
+      min-height: 48px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--card);
+    }
+    .pointures button:hover:not(:disabled) { border-color: var(--ink); }
+    .pointures button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+    .squelette { display: grid; gap: 12px; }
+    .squelette span { display: block; height: 56px; background: var(--line); }
+    .bandeau {
+      min-height: 96px;
+      display: flex;
+      align-items: center;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .bandeau strong {
+      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+      font-size: 48px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      line-height: 0.9;
+    }
+    .jeton-paper { background: var(--paper); }
+    .jeton-card { background: var(--card); }
+    .jeton-ink { background: var(--ink); }
+    .jeton-muted { background: var(--muted); }
+    .jeton-line { background: var(--line); }
+    .jeton-cobalt { background: var(--cobalt); }
+    .encre-card { color: var(--card); }
+    .encre-ink { color: var(--ink); }
+    .studio { display: grid; gap: 16px; max-width: 28rem; }
+    #scene[data-format="telephone"] .hero,
+    #scene[data-format="telephone"] .fiche { grid-template-columns: 1fr; }
+    #scene[data-format="telephone"] .hero img { order: -1; min-height: 200px; height: 220px; }
+    #scene[data-format="telephone"] .shop { grid-template-columns: 1fr 1fr; gap: 12px; }
+    #scene[data-format="telephone"] .corps { padding: 20px 16px 32px; }
+    #scene[data-format="telephone"] .when { min-width: 5.4rem; font-size: 26px; }
+    #scene[data-format="telephone"] .top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-areas: "mark qui" "nav nav";
+      align-items: center;
+    }
+    #scene[data-format="telephone"] .mark { grid-area: mark; justify-self: start; }
+    #scene[data-format="telephone"] .qui { grid-area: qui; }
+    #scene[data-format="telephone"] .nav { grid-area: nav; }
+  </style>
+</head>
+<body>
+  <div id="relecture" data-testid="relecture">
+    <p><strong>Relecture.</strong> Le cadre choisit l’écran, le format et l’état. Le rectangle blanc est la démo.</p>
+    <div class="reglages">
+      <label>Écran
+        <select id="choix-ecran" data-testid="choix-ecran">
+          <option value="entree">Entrée</option>
+          <option value="planning">Planning</option>
+          <option value="reservation">Réservation</option>
+          <option value="seances">Mes séances</option>
+          <option value="annulation">Annulation</option>
+          <option value="boutique">Boutique</option>
+          <option value="fiche">Fiche chaussure</option>
+          <option value="panier">Panier</option>
+          <option value="confirmation">Confirmation</option>
+          <option value="avant">Avant Sanity</option>
+          <option value="studio">Studio Sanity</option>
+          <option value="apres">Après Sanity</option>
+        </select>
+      </label>
+      <label>Format
+        <select id="choix-format" data-testid="choix-format">
+          <option value="ordinateur">Ordinateur</option>
+          <option value="telephone">Téléphone</option>
+        </select>
+      </label>
+      <label>État
+        <select id="choix-etat" data-testid="choix-etat">
+          <option value="normal">Normal</option>
+          <option value="vide">Vide</option>
+          <option value="chargement">Chargement</option>
+          <option value="erreur">Erreur</option>
+          <option value="pause-supabase">Supabase en pause</option>
+          <option value="pause-n8n">n8n en pause</option>
+        </select>
+      </label>
+    </div>
+    <p id="relecture-effet" data-testid="relecture-effet"></p>
+    <p id="relecture-source" data-testid="relecture-source"></p>
+  </div>
+  <div id="scene" data-testid="scene">
+    <div id="appareil" data-testid="appareil"></div>
+  </div>
+  <script>
+    const MAINTENANT = Date.parse("2026-12-01T15:00:00+01:00");
+    const SEANCES = [
+      { id: "footing", titre: "Footing", jour: "Mardi 1 décembre", heure: "6 h 30", finHeure: "7 h 15", debut: "2026-12-01T06:30:00+01:00", capacite: 20, autres: 4 },
+      { id: "force", titre: "Force", jour: "Mardi 1 décembre", heure: "18 h 30", finHeure: "19 h 30", debut: "2026-12-01T18:30:00+01:00", capacite: 12, autres: 12 },
+      { id: "sortie", titre: "Sortie longue", jour: "Mercredi 2 décembre", heure: "7 h", finHeure: "8 h 30", debut: "2026-12-02T07:00:00+01:00", capacite: 8, autres: 6 },
+      { id: "renfo", titre: "Renfo", jour: "Jeudi 3 décembre", heure: "12 h 15", finHeure: "13 h", debut: "2026-12-03T12:15:00+01:00", capacite: 10, autres: 2 },
+      { id: "simulation", titre: "Simulation", jour: "Dimanche 6 décembre", heure: "10 h", finHeure: "11 h 30", debut: "2026-12-06T10:00:00+01:00", capacite: 10, autres: 3 }
+    ];
+    const SCENARIOS = [
+      { cle: "reserver", ordre: "1", titre: "Réserver une séance", douleur: "Je gère mes réservations à la main.", vecu: "Dans Club Ligne, il réserve une séance. Il reçoit l’e-mail de confirmation. La veille, un rappel part.", ecran: "planning" },
+      { cle: "acheter", ordre: "2", titre: "Acheter à la boutique", douleur: "Je veux vendre en ligne sans passer par une place de marché.", vecu: "Il choisit une paire et une pointure, puis il commande. Il reçoit la confirmation. Le paiement est fictif : c’est une démo.", ecran: "boutique" },
+      { cle: "prospect", ordre: "3", titre: "Un prospect qui ne se perd plus", douleur: "Je perds des contacts.", vecu: "Il écrit à Decode. Il reçoit un accusé tout de suite. Decode reçoit l’alerte.", suite: "La suite est le formulaire de contact, sur les pages de l’agence." },
+      { cle: "rapport", ordre: "4", titre: "Le rapport du lundi", douleur: "Je ne vois pas mes chiffres.", vecu: "Le lundi à 8 h, il reçoit les réservations, les ventes et les messages de la semaine.", suite: "La suite est le rapport du lundi, avec les e-mails." },
+      { cle: "apparence", ordre: "5", titre: "Modifier son site seul", douleur: "Je dépends de quelqu’un pour changer une phrase.", vecu: "Il change un texte ou une photo du club. Le site suit, sans développeur.", ecran: "avant" }
+    ];
+    const PRODUITS = [
+      { id: "route", nom: "Route", img: "../ligne-route.jpg", alt: "La paire Route, vue de côté.", stocks: { "38": 4, "40": 2, "42": 7, "44": 0 } },
+      { id: "force", nom: "Force", img: "../ligne-force.jpg", alt: "La paire Force, de face.", stocks: { "38": 1, "40": 3, "42": 0, "44": 5 } },
+      { id: "piste", nom: "Piste", img: "../ligne-paire.jpg", alt: "La paire Piste, sur le sol de la salle.", stocks: { "38": 6, "40": 2, "42": 2, "44": 8 } },
+      { id: "sentier", nom: "Sentier", img: "../ligne-route.jpg", alt: "La paire Sentier, vue de côté.", stocks: { "38": 0, "40": 4, "42": 1, "44": 3 } },
+      { id: "tempo", nom: "Tempo", img: "../ligne-force.jpg", alt: "La paire Tempo, de face.", stocks: { "38": 9, "40": 0, "42": 4, "44": 2 } },
+      { id: "relais", nom: "Relais", img: "../ligne-paire.jpg", alt: "La paire Relais, sur le sol de la salle.", stocks: { "38": 3, "40": 5, "42": 6, "44": 1 } }
+    ];
+    const POINTURES = ["38", "40", "42", "44"];
+    const JETONS = ["paper", "card", "ink", "muted", "line", "cobalt"];
+    const SOURCES = {
+      entree: "Lecture : Sanity, scénarios, ordre 1 à 5.",
+      planning: "Lecture : Supabase, séances à venir. Les places se calculent.",
+      reservation: "Écriture : Supabase, réservation confirmée, puis l’e-mail par Next.js.",
+      seances: "Lecture : Supabase, réservations confirmées du membre.",
+      annulation: "Écriture : la ligne passe annulée, puis l’e-mail par Next.js. La place revient.",
+      boutique: "Lecture : Medusa, 6 modèles.",
+      fiche: "Lecture : Medusa, pointures et stock. Stock 0 : variante inactive.",
+      panier: "Lecture et écriture : panier Medusa. Ajouter ou retirer une pointure.",
+      confirmation: "Écriture : commande Medusa, paiement fictif marqué payé. Annuler rend le stock.",
+      avant: "Lecture : Sanity, apparence.jeton publié.",
+      studio: "Écriture : Studio Sanity, hors du dépôt. Le compte Studio n’est pas un compte du club.",
+      apres: "Lecture : la valeur d’apparence.jeton que vous venez d’enregistrer."
+    };
+    const PHRASE_SUPABASE = "Supabase est en pause. Le projet gratuit s’arrête après 7 jours sans activité.";
+    const PHRASE_N8N = "n8n est en pause. La machine Oracle ou Docker ne répond pas.";
+
+    const state = {
+      screen: "entree",
+      format: "ordinateur",
+      etat: "normal",
+      suite: "",
+      seanceId: "sortie",
+      reservationId: "r-renfo",
+      produitId: "route",
+      pointure: "",
+      reservations: [
+        { id: "r-renfo", seanceId: "renfo", statut: "confirmee" },
+        { id: "r-footing", seanceId: "footing", statut: "confirmee" }
+      ],
+      panier: [],
+      commande: null,
+      numero: 1042,
+      flash: "",
+      publie: "cobalt",
+      enregistre: "cobalt",
+      brouillon: "cobalt",
+      documentAbsent: false
+    };
+
+    const scene = document.getElementById("scene");
+    const appareil = document.getElementById("appareil");
+    const choixEcran = document.getElementById("choix-ecran");
+    const choixFormat = document.getElementById("choix-format");
+    const choixEtat = document.getElementById("choix-etat");
+
+    function esc(value) {
+      return String(value).replace(/[&<>"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[char]));
+    }
+    function seanceParId(id) { return SEANCES.find((item) => item.id === id); }
+    function produitParId(id) { return PRODUITS.find((item) => item.id === id); }
+    function future(seance) { return Date.parse(seance.debut) > MAINTENANT; }
+    function confirmees(seanceId) {
+      return state.reservations.filter((item) => item.seanceId === seanceId && item.statut === "confirmee");
+    }
+    function places(seance) {
+      return seance.capacite - seance.autres - confirmees(seance.id).length;
+    }
+    function libellePlaces(n) {
+      if (n <= 0) return "Complet";
+      return n === 1 ? "1 place" : n + " places";
+    }
+    function bloqueSupabase() {
+      return ["planning", "reservation", "seances", "annulation"].includes(state.screen);
+    }
+    function qtePanier() {
+      return state.panier.reduce((sum, line) => sum + line.qte, 0);
+    }
+    function encre(jeton) {
+      return ["ink", "muted", "cobalt"].includes(jeton) ? "card" : "ink";
+    }
+    function phraseN8n() {
+      if (state.screen === "reservation") return PHRASE_N8N + " La réservation et l’e-mail partent quand même.";
+      if (state.screen === "annulation") return PHRASE_N8N + " L’annulation et l’e-mail partent quand même.";
+      if (state.screen === "confirmation") return PHRASE_N8N + " L’e-mail de commande part depuis Next.js.";
+      return PHRASE_N8N + " Cette page n’en a pas besoin.";
+    }
+    function effet() {
+      if (state.etat === "pause-supabase" && bloqueSupabase()) return "Cet écran s’arrête. Rien n’est écrit.";
+      if (state.etat === "pause-supabase") return "Cet écran ne lit pas Supabase. La page reste.";
+      if (state.etat === "pause-n8n" && (state.screen === "reservation" || state.screen === "annulation" || state.screen === "confirmation")) return "n8n est en pause. Le geste et l’e-mail partent depuis Next.js.";
+      if (state.etat === "pause-n8n") return "Cet écran n’appelle pas n8n. La page reste.";
+      if (state.etat === "chargement") return "Squelette, sans donnée inventée.";
+      if (state.etat === "erreur") return "Message et nouvel essai. La donnée déjà enregistrée ne change pas.";
+      if (state.etat === "vide") return "État vide de cet écran. La démo en mémoire ne s’efface pas.";
+      return "État normal.";
+    }
+
+    function setScreen(id, keepFlash) {
+      if (!keepFlash) state.flash = "";
+      state.screen = id;
+      draw();
+    }
+    function setEtat(etat) {
+      state.etat = etat;
+      draw();
+    }
+
+    function reserver() {
+      if (state.etat === "pause-supabase" || state.etat === "erreur" || state.etat === "chargement" || state.etat === "vide") return;
+      const seance = seanceParId(state.seanceId);
+      if (!seance || !future(seance) || places(seance) <= 0 || confirmees(seance.id).length) return;
+      state.reservations.push({ id: "r-" + seance.id + "-" + (state.reservations.length + 1), seanceId: seance.id, statut: "confirmee" });
+      state.flash = "Place confirmée. L’e-mail de confirmation part.";
+      setScreen("seances", true);
+    }
+    function ouvrirAnnulation(id) {
+      state.reservationId = id;
+      setScreen("annulation");
+    }
+    function confirmerAnnulation() {
+      if (state.etat === "pause-supabase" || state.etat === "erreur" || state.etat === "chargement" || state.etat === "vide") return;
+      const reservation = state.reservations.find((item) => item.id === state.reservationId);
+      if (!reservation || reservation.statut !== "confirmee") return;
+      const seance = seanceParId(reservation.seanceId);
+      if (!seance || !future(seance)) return;
+      reservation.statut = "annulee";
+      state.flash = "Séance annulée. La place est revenue au planning. L’e-mail d’annulation part.";
+      setScreen("seances", true);
+    }
+    function ajouter() {
+      const produit = produitParId(state.produitId);
+      if (!produit || !state.pointure) return;
+      const stock = produit.stocks[state.pointure];
+      if (!stock) return;
+      const ligne = state.panier.find((item) => item.produitId === produit.id && item.pointure === state.pointure);
+      const deja = ligne ? ligne.qte : 0;
+      if (deja + 1 > stock) return;
+      if (ligne) ligne.qte += 1;
+      else state.panier.push({ produitId: produit.id, pointure: state.pointure, qte: 1 });
+      setScreen("panier");
+    }
+    function retirer(produitId, pointure) {
+      const ligne = state.panier.find((item) => item.produitId === produitId && item.pointure === pointure);
+      if (!ligne) return;
+      ligne.qte -= 1;
+      if (ligne.qte <= 0) state.panier = state.panier.filter((item) => item !== ligne);
+      draw();
+    }
+    function commander() {
+      if (!state.panier.length || state.etat === "erreur" || state.etat === "chargement") return;
+      for (const ligne of state.panier) {
+        const produit = produitParId(ligne.produitId);
+        if (!produit || produit.stocks[ligne.pointure] < ligne.qte) return;
+      }
+      for (const ligne of state.panier) produitParId(ligne.produitId).stocks[ligne.pointure] -= ligne.qte;
+      state.commande = {
+        id: "CL-" + state.numero,
+        lignes: state.panier.map((ligne) => ({ ...ligne })),
+        statut: "payee"
+      };
+      state.numero += 1;
+      state.panier = [];
+      state.flash = "Paiement fictif, marqué payé, sans carte. L’e-mail de confirmation part.";
+      setScreen("confirmation", true);
+    }
+    function annulerCommande() {
+      if (!state.commande || state.commande.statut !== "payee") return;
+      for (const ligne of state.commande.lignes) produitParId(ligne.produitId).stocks[ligne.pointure] += ligne.qte;
+      state.commande.statut = "annulee";
+      state.flash = "Commande annulée. Le stock de chaque pointure est revenu.";
+      draw();
+    }
+    function enregistrer() {
+      const select = document.getElementById("jeton");
+      if (select) state.brouillon = select.value;
+      state.enregistre = state.brouillon;
+      state.documentAbsent = false;
+      setScreen("apres");
+    }
+
+    function entete() {
+      const courant = {
+        entree: "entree",
+        avant: "entree",
+        studio: "entree",
+        apres: "entree",
+        planning: "planning",
+        reservation: "planning",
+        seances: "seances",
+        annulation: "seances",
+        boutique: "boutique",
+        fiche: "boutique",
+        panier: "panier",
+        confirmation: "panier"
+      }[state.screen];
+      const liens = [
+        ["entree", "Scénarios", "nav-entree"],
+        ["planning", "Planning", "nav-planning"],
+        ["seances", "Mes séances", "nav-seances"],
+        ["boutique", "Boutique", "nav-boutique"],
+        ["panier", "Panier " + qtePanier(), "nav-panier"]
+      ];
+      const nav = liens.map(([id, label, testid]) => {
+        const current = courant === id ? ' aria-current="page"' : "";
+        return `<button type="button" data-action="aller" data-ecran="${id}" data-testid="${testid}"${current}>${esc(label)}</button>`;
+      }).join("");
+      return `<header class="top"><button class="mark" type="button" data-action="aller" data-ecran="entree">Club Ligne</button><nav class="nav">${nav}</nav><span class="qui">Membre de démo</span></header>`;
+    }
+    function flash() {
+      return state.flash ? `<p class="banner" data-testid="flash">${esc(state.flash)}</p>` : "";
+    }
+    const TITRES = {
+      entree: "Choisir un scénario",
+      planning: "Planning",
+      reservation: "Réservation",
+      seances: "Mes séances",
+      annulation: "Annuler la séance",
+      boutique: "Boutique",
+      fiche: "Fiche",
+      panier: "Panier",
+      confirmation: "Commande",
+      avant: "Avant",
+      studio: "Studio Sanity",
+      apres: "Après"
+    };
+    function squelette() {
+      return `<div class="corps"><h1>${esc(TITRES[state.screen])}</h1><div class="squelette" aria-busy="true" data-testid="chargement"><span></span><span></span><span></span></div><p class="meta">Chargement.</p></div>`;
+    }
+    function erreur() {
+      return `<div class="corps" role="alert" data-testid="erreur"><h1>${esc(TITRES[state.screen])}</h1><p class="lead">Impossible de lire la donnée.</p><button class="primary" type="button" data-action="reessayer" data-testid="reessayer">Réessayer</button></div>`;
+    }
+    function pauseBloquante() {
+      return `<div class="corps"><h1>${esc(TITRES[state.screen])}</h1><div class="pause" data-testid="pause-supabase" role="status"><p>${esc(PHRASE_SUPABASE)}</p></div></div>`;
+    }
+    function banniere() {
+      if (state.etat === "pause-supabase" && !bloqueSupabase()) {
+        return `<p class="banner" data-testid="pause-supabase">${esc(PHRASE_SUPABASE)} Cette page reste.</p>`;
+      }
+      if (state.etat === "pause-n8n") {
+        return `<p class="banner" data-testid="pause-n8n">${esc(phraseN8n())}</p>`;
+      }
+      return "";
+    }
+    function coquille(corps) {
+      if (state.etat === "chargement") return entete() + squelette();
+      if (state.etat === "erreur") return entete() + erreur();
+      if (state.etat === "pause-supabase" && bloqueSupabase()) return entete() + pauseBloquante();
+      return entete() + flash() + banniere() + corps;
+    }
+
+    function ecranEntree() {
+      if (state.etat === "vide") {
+        return `<div class="corps"><h1>Choisir un scénario</h1><p class="lead" data-testid="vide">Aucun scénario publié.</p></div>`;
+      }
+      const rows = SCENARIOS.map((item) => `<button class="slot" type="button" data-action="scenario" data-scenario="${item.cle}" data-testid="scenario-${item.cle}"><span class="when">${item.ordre}</span><span><strong>${esc(item.titre)}</strong><span class="meta">« ${esc(item.douleur)} »</span></span></button>`).join("");
+      const choisi = SCENARIOS.find((item) => item.cle === state.suite);
+      const suite = choisi && choisi.suite ? `<div class="suite" data-testid="suite"><p>${esc(choisi.vecu)}</p><p class="meta">${esc(choisi.suite)}</p></div>` : "";
+      return `<section class="hero"><div><div class="corps"><h1>Choisir un scénario</h1><p class="lead">Cinq scénarios. Vous jouez le club, puis vous revenez ici.</p></div><div>${rows}</div>${suite}</div><img src="../ligne-cours.jpg" alt="La salle Club Ligne, en journée." /></section>`;
+    }
+    function ecranPlanning() {
+      if (state.etat === "vide") {
+        return `<div class="corps"><h1>Planning</h1><p class="lead" data-testid="vide">Aucune séance à venir.</p></div>`;
+      }
+      const rows = SEANCES.filter(future).map((item) => {
+        const reste = places(item);
+        const deja = confirmees(item.id).length > 0;
+        const meta = `${item.jour}, ${item.heure}. ${libellePlaces(reste)}${deja ? ". Déjà réservée" : ""}`;
+        if (reste <= 0) {
+          return `<div class="slot is-full" data-testid="seance-${item.id}"><span class="when">${esc(item.heure)}</span><span><strong>${esc(item.titre)}</strong><span class="meta">${esc(meta)}</span></span></div>`;
+        }
+        const action = deja ? "aller" : "choisir-seance";
+        const extra = deja ? ' data-ecran="seances"' : "";
+        return `<button class="slot" type="button" data-action="${action}" data-seance="${item.id}"${extra} data-testid="seance-${item.id}"><span class="when">${esc(item.heure)}</span><span><strong>${esc(item.titre)}</strong><span class="meta" data-testid="places-${item.id}">${esc(meta)}</span></span></button>`;
+      }).join("");
+      return `<div><div class="corps"><h1>Planning</h1><p class="lead">Séances à venir, après 15 h ce mardi 1 décembre.</p></div><div>${rows}</div></div>`;
+    }
+    function ecranReservation() {
+      const seance = state.etat === "vide" ? seanceParId("force") : seanceParId(state.seanceId);
+      const reste = places(seance);
+      const deja = confirmees(seance.id).length > 0;
+      const inactif = state.etat === "vide" || !future(seance) || reste <= 0 || deja;
+      const raison = state.etat === "vide" || reste <= 0 ? "Séance complète. Le bouton est inactif." : (deja ? "Déjà réservée. Le bouton est inactif." : "");
+      const bouton = `<button class="primary" type="button" data-action="reserver" data-testid="reserver"${inactif ? " disabled" : ""}>Réserver</button>`;
+      const marque = state.etat === "vide" ? ' data-testid="vide"' : "";
+      return `<div class="corps"><h1>${esc(seance.titre)}</h1><p class="lead">${esc(seance.jour)}, ${esc(seance.heure)} à ${esc(seance.finHeure)}. <span data-testid="places-reservation">${esc(libellePlaces(reste))}</span></p>${raison ? `<p class="meta"${marque}>${esc(raison)}</p>` : ""}<div class="actions">${bouton}<button class="quiet" type="button" data-action="aller" data-ecran="planning">Retour au planning</button></div></div>`;
+    }
+    function ecranSeances() {
+      if (state.etat === "vide") {
+        return `<div class="corps"><h1>Mes séances</h1><p class="lead" data-testid="vide">Aucune séance confirmée.</p></div>`;
+      }
+      const lignes = state.reservations
+        .filter((item) => item.statut === "confirmee")
+        .map((item) => ({ ...item, seance: seanceParId(item.seanceId) }))
+        .sort((a, b) => Date.parse(a.seance.debut) - Date.parse(b.seance.debut));
+      if (!lignes.length) {
+        return `<div class="corps"><h1>Mes séances</h1><p class="lead" data-testid="vide">Aucune séance confirmée.</p></div>`;
+      }
+      const rows = lignes.map((item) => {
+        const passee = !future(item.seance);
+        const meta = `${item.seance.jour}, ${item.seance.heure}${passee ? ". Séance commencée" : ""}`;
+        const bouton = passee
+          ? `<button class="quiet" type="button" disabled data-testid="annuler-${item.seance.id}">Séance commencée</button>`
+          : `<button class="quiet" type="button" data-action="ouvrir-annulation" data-reservation="${item.id}" data-testid="annuler-${item.seance.id}">Annuler</button>`;
+        return `<div class="ligne${passee ? " is-off" : ""}"><span><strong>${esc(item.seance.titre)}</strong><span class="meta">${esc(meta)}</span></span>${bouton}</div>`;
+      }).join("");
+      return `<div><div class="corps"><h1>Mes séances</h1><p class="lead">Les séances confirmées. Annuler retire la place, si elle n’a pas commencé.</p></div><div>${rows}</div></div>`;
+    }
+    function ecranAnnulation() {
+      if (state.etat === "vide") {
+        return `<div class="corps"><h1>Annuler la séance</h1><p class="lead" data-testid="vide">Déjà annulée, ou séance commencée. Le bouton est inactif.</p><button class="primary" type="button" disabled data-testid="confirmer-annulation">Annuler la séance</button></div>`;
+      }
+      const reservation = state.reservations.find((item) => item.id === state.reservationId);
+      if (!reservation) {
+        return `<div class="corps"><h1>Annuler la séance</h1><p class="lead">Choisissez une séance dans mes séances.</p></div>`;
+      }
+      const seance = seanceParId(reservation.seanceId);
+      const inactif = reservation.statut !== "confirmee" || !future(seance);
+      const raison = reservation.statut !== "confirmee" ? "Déjà annulée. Le bouton est inactif." : (!future(seance) ? "Séance commencée. Le bouton est inactif." : "La place revient au planning.");
+      return `<div class="corps"><h1>Annuler la séance</h1><p class="lead">${esc(seance.titre)}, ${esc(seance.jour)}, ${esc(seance.heure)}.</p><p class="meta">${esc(raison)}</p><div class="actions"><button class="primary" type="button" data-action="confirmer-annulation" data-testid="confirmer-annulation"${inactif ? " disabled" : ""}>Annuler la séance</button><button class="quiet" type="button" data-action="aller" data-ecran="seances" data-testid="garder">Garder la place</button></div></div>`;
+    }
+    function ecranBoutique() {
+      if (state.etat === "vide") {
+        return `<div class="corps"><h1>Boutique</h1><p class="lead" data-testid="vide">Aucune chaussure.</p></div>`;
+      }
+      const tiles = PRODUITS.map((item) => `<button class="tile" type="button" data-action="ouvrir-fiche" data-produit="${item.id}" data-testid="tuile-${item.id}"><img src="${item.img}" alt="${esc(item.alt)}" /><div><strong>${esc(item.nom)}</strong><span class="meta">Chaussure du club</span></div></button>`).join("");
+      return `<div class="corps"><h1>Boutique</h1><p class="lead">Six modèles. Vous choisissez la pointure sur la fiche. Le paiement de la démo est fictif.</p><div class="shop">${tiles}</div></div>`;
+    }
+    function ecranFiche() {
+      const produit = produitParId(state.produitId);
+      const tailles = POINTURES.map((pointure) => {
+        const stock = produit.stocks[pointure];
+        const pressed = state.pointure === pointure ? ' aria-pressed="true"' : ' aria-pressed="false"';
+        const label = stock === 0 ? pointure + ", épuisée" : pointure + ", " + stock + " en stock";
+        return `<button type="button" data-action="pointure" data-pointure="${pointure}" data-testid="pointure-${pointure}" data-stock="${stock}"${pressed}${stock === 0 ? " disabled" : ""}>${esc(label)}</button>`;
+      }).join("");
+      const stockChoisi = state.pointure ? produit.stocks[state.pointure] : null;
+      const ajoutInactif = !state.pointure || stockChoisi <= 0;
+      const epuisee = POINTURES.find((pointure) => produit.stocks[pointure] === 0);
+      const vide = state.etat === "vide" && epuisee ? `<p class="meta" data-testid="vide">Pointure ${epuisee}, stock 0. La variante est inactive.</p>` : "";
+      return `<div class="corps"><div class="fiche"><img class="photo" src="${produit.img}" alt="${esc(produit.alt)}" /><div class="fiche-copy"><h1>${esc(produit.nom)}</h1><p class="lead">Choisissez une pointure. Une pointure au stock 0 ne s’ajoute pas.</p>${vide}<div class="pointures" data-testid="pointures">${tailles}</div><div class="actions"><button class="primary" type="button" data-action="ajouter" data-testid="ajouter"${ajoutInactif ? " disabled" : ""}>Ajouter au panier</button></div></div></div></div>`;
+    }
+    function ecranPanier() {
+      if (state.etat === "vide" || !state.panier.length) {
+        return `<div class="corps"><h1>Panier</h1><p class="lead" data-testid="vide">Le panier est vide.</p><button class="primary" type="button" disabled data-testid="commander">Commander</button></div>`;
+      }
+      const rows = state.panier.map((ligne) => {
+        const produit = produitParId(ligne.produitId);
+        return `<div class="ligne"><span><strong>${esc(produit.nom)}, pointure ${esc(ligne.pointure)}</strong><span class="meta">Quantité ${ligne.qte}</span></span><button class="quiet" type="button" data-action="retirer" data-produit="${ligne.produitId}" data-pointure="${ligne.pointure}" data-testid="retirer-${ligne.produitId}-${ligne.pointure}">Retirer</button></div>`;
+      }).join("");
+      return `<div><div class="corps"><h1>Panier</h1><p class="lead">La commande confirme sans carte.</p></div><div>${rows}</div><div class="corps"><button class="primary" type="button" data-action="commander" data-testid="commander">Commander</button></div></div>`;
+    }
+    function ecranConfirmation() {
+      if (state.etat === "vide" || !state.commande) {
+        return `<div class="corps"><h1>Commande</h1><p class="lead" data-testid="vide">Aucune commande.</p></div>`;
+      }
+      const lignes = state.commande.lignes.map((ligne) => {
+        const produit = produitParId(ligne.produitId);
+        return `<div class="ligne"><span><strong>${esc(produit.nom)}, pointure ${esc(ligne.pointure)}</strong><span class="meta">Quantité ${ligne.qte}</span></span></div>`;
+      }).join("");
+      const annulee = state.commande.statut === "annulee";
+      const titre = annulee ? "Commande annulée" : "Commande confirmée";
+      const detail = annulee ? "Le stock de chaque pointure est revenu." : "Paiement fictif, marqué payé, sans carte.";
+      const bouton = annulee ? "" : `<button class="quiet" type="button" data-action="annuler-commande" data-testid="annuler-commande">Annuler la commande</button>`;
+      return `<div><div class="corps"><h1>${titre}</h1><p class="lead" data-testid="numero-commande">${esc(state.commande.id)}. ${esc(detail)}</p></div><div>${lignes}</div><div class="corps actions">${bouton}<button class="quiet" type="button" data-action="aller" data-ecran="boutique">Retour à la boutique</button></div></div>`;
+    }
+    function bandeau(jeton) {
+      return `<div class="bandeau jeton-${jeton} encre-${encre(jeton)}" data-testid="bandeau" data-jeton="${jeton}"><strong>Club Ligne</strong></div>`;
+    }
+    function ecranAvant() {
+      if (state.etat === "vide") {
+        return `<div class="corps"><h1>Avant</h1><p class="lead" data-testid="vide">Le document apparence n’est pas publié.</p></div>`;
+      }
+      return `<div class="corps"><h1>Avant</h1>${bandeau(state.publie)}<img class="photo salle" src="../ligne-cours.jpg" alt="La salle Club Ligne, en journée." /><p class="lead">Le bandeau suit le jeton publié : ${esc(state.publie)}.</p><button class="primary" type="button" data-action="ouvrir-studio" data-testid="ouvrir-studio">Ouvrir le Studio Sanity</button></div>`;
+    }
+    function ecranStudio() {
+      const options = JETONS.map((jeton) => `<option value="${jeton}"${jeton === state.brouillon ? " selected" : ""}>${esc(jeton)}</option>`).join("");
+      return `<div class="corps"><h1>Studio Sanity</h1><form class="studio" data-testid="studio"><label>apparence.jeton <select id="jeton" data-testid="jeton">${options}</select></label><div class="actions"><button class="primary" type="button" data-action="enregistrer" data-testid="enregistrer">Enregistrer</button><button class="quiet" type="button" data-action="aller" data-ecran="avant">Voir l’avant</button></div></form></div>`;
+    }
+    function ecranApres() {
+      if (state.etat === "vide") {
+        return `<div class="corps"><h1>Après</h1><p class="lead" data-testid="comparaison">Même valeur qu’avant.</p></div>`;
+      }
+      const meme = state.enregistre === state.publie;
+      const texte = meme
+        ? "Même valeur qu’avant."
+        : "Le bandeau suit le jeton enregistré : " + state.enregistre + ". Avant, il suivait " + state.publie + ".";
+      return `<div class="corps"><h1>Après</h1>${bandeau(state.enregistre)}<img class="photo salle" src="../ligne-cours.jpg" alt="La salle Club Ligne, en journée." /><p class="lead" data-testid="comparaison">${esc(texte)}</p></div>`;
+    }
+
+    const ECRANS = {
+      entree: ecranEntree,
+      planning: ecranPlanning,
+      reservation: ecranReservation,
+      seances: ecranSeances,
+      annulation: ecranAnnulation,
+      boutique: ecranBoutique,
+      fiche: ecranFiche,
+      panier: ecranPanier,
+      confirmation: ecranConfirmation,
+      avant: ecranAvant,
+      studio: ecranStudio,
+      apres: ecranApres
+    };
+
+    function draw() {
+      scene.dataset.format = state.format;
+      scene.dataset.etat = state.etat;
+      scene.dataset.screen = state.screen;
+      choixEcran.value = state.screen;
+      choixFormat.value = state.format;
+      choixEtat.value = state.etat;
+      document.getElementById("relecture-effet").textContent = effet();
+      document.getElementById("relecture-source").textContent = SOURCES[state.screen];
+      appareil.innerHTML = coquille(ECRANS[state.screen]());
+    }
+
+    function onClick(event) {
+      const node = event.target.closest("[data-action]");
+      if (!node || node.disabled) return;
+      const action = node.dataset.action;
+      if (action === "aller") setScreen(node.dataset.ecran);
+      else if (action === "scenario") {
+        const scenario = SCENARIOS.find((item) => item.cle === node.dataset.scenario);
+        if (scenario.ecran) setScreen(scenario.ecran);
+        else { state.suite = scenario.cle; draw(); }
+      } else if (action === "choisir-seance") {
+        state.seanceId = node.dataset.seance;
+        setScreen("reservation");
+      } else if (action === "reserver") reserver();
+      else if (action === "ouvrir-annulation") ouvrirAnnulation(node.dataset.reservation);
+      else if (action === "confirmer-annulation") confirmerAnnulation();
+      else if (action === "ouvrir-fiche") {
+        state.produitId = node.dataset.produit;
+        state.pointure = "";
+        setScreen("fiche");
+      } else if (action === "pointure") {
+        state.pointure = node.dataset.pointure;
+        draw();
+      } else if (action === "ajouter") ajouter();
+      else if (action === "retirer") retirer(node.dataset.produit, node.dataset.pointure);
+      else if (action === "commander") commander();
+      else if (action === "annuler-commande") annulerCommande();
+      else if (action === "ouvrir-studio") {
+        state.brouillon = state.enregistre;
+        setScreen("studio");
+      } else if (action === "enregistrer") enregistrer();
+      else if (action === "reessayer") setEtat("normal");
+    }
+
+    appareil.addEventListener("click", onClick);
+    appareil.addEventListener("change", (event) => {
+      if (event.target.id === "jeton") state.brouillon = event.target.value;
+    });
+    choixEcran.addEventListener("change", () => setScreen(choixEcran.value));
+    choixFormat.addEventListener("change", () => { state.format = choixFormat.value; draw(); });
+    choixEtat.addEventListener("change", () => setEtat(choixEtat.value));
+    draw();
+  </script>
+</body>
+</html>

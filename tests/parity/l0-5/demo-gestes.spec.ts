@@ -1,0 +1,196 @@
+import { test, expect, type Page } from "@playwright/test";
+import path from "path";
+import { pathToFileURL } from "url";
+
+const pageUrl = pathToFileURL(
+  path.resolve(__dirname, "../../../_bmad-output/planning/maquettes/demo/index.html"),
+).href;
+
+const ecrans = [
+  "entree",
+  "planning",
+  "reservation",
+  "seances",
+  "annulation",
+  "boutique",
+  "fiche",
+  "panier",
+  "confirmation",
+  "avant",
+  "studio",
+  "apres",
+];
+
+test.beforeEach(async ({ page }) => {
+  await page.goto(pageUrl);
+});
+
+async function ecran(page: Page, id: string) {
+  await page.getByTestId("choix-ecran").selectOption(id);
+}
+
+async function etat(page: Page, id: string) {
+  await page.getByTestId("choix-etat").selectOption(id);
+}
+
+test("réserver une séance, puis l’annuler", async ({ page }) => {
+  await page.getByTestId("scenario-reserver").click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Planning");
+  await expect(page.getByTestId("places-sortie")).toContainText("2 places");
+  await expect(page.getByTestId("seance-force")).toHaveText(/Complet/);
+  expect(await page.getByTestId("seance-force").evaluate((node) => node.tagName)).toBe("DIV");
+
+  await page.getByTestId("seance-sortie").click();
+  await expect(page.getByTestId("reserver")).toBeEnabled();
+  await page.getByTestId("reserver").click();
+
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Mes séances");
+  await expect(page.getByTestId("flash")).toContainText("Place confirmée");
+  await expect(page.getByText("Sortie longue")).toBeVisible();
+  await expect(page.getByTestId("annuler-footing")).toBeDisabled();
+
+  await page.getByTestId("annuler-sortie").click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Annuler la séance");
+  await page.getByTestId("confirmer-annulation").click();
+
+  await expect(page.getByTestId("flash")).toContainText("Séance annulée");
+  await expect(page.getByTestId("annuler-sortie")).toHaveCount(0);
+  await page.getByTestId("nav-planning").click();
+  await expect(page.getByTestId("places-sortie")).toContainText("2 places");
+});
+
+test("commander une pointure, puis annuler la commande", async ({ page }) => {
+  await page.getByTestId("scenario-acheter").click();
+  for (const id of ["route", "force", "piste", "sentier", "tempo", "relais"]) {
+    await expect(page.getByTestId(`tuile-${id}`)).toBeVisible();
+  }
+
+  await page.getByTestId("tuile-route").click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Route");
+  await expect(page.getByTestId("pointure-44")).toBeDisabled();
+  await expect(page.getByTestId("pointure-42")).toHaveAttribute("data-stock", "7");
+  await page.getByTestId("pointure-42").click();
+  await page.getByTestId("ajouter").click();
+
+  await expect(page.getByText("Route, pointure 42")).toBeVisible();
+  await page.getByTestId("retirer-route-42").click();
+  await expect(page.getByTestId("vide")).toHaveText("Le panier est vide.");
+
+  await page.getByTestId("nav-boutique").click();
+  await page.getByTestId("tuile-route").click();
+  await page.getByTestId("pointure-42").click();
+  await page.getByTestId("ajouter").click();
+  await page.getByTestId("commander").click();
+
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Commande confirmée");
+  await expect(page.getByTestId("numero-commande")).toContainText("CL-1042");
+  await expect(page.getByTestId("numero-commande")).toContainText("Paiement fictif");
+  await expect(page.getByText("Route, pointure 42")).toBeVisible();
+
+  await page.getByTestId("nav-boutique").click();
+  await page.getByTestId("tuile-route").click();
+  await expect(page.getByTestId("pointure-42")).toHaveAttribute("data-stock", "6");
+
+  await ecran(page, "confirmation");
+  await page.getByTestId("annuler-commande").click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Commande annulée");
+  await expect(page.getByTestId("annuler-commande")).toHaveCount(0);
+
+  await page.getByTestId("nav-boutique").click();
+  await page.getByTestId("tuile-route").click();
+  await expect(page.getByTestId("pointure-42")).toHaveAttribute("data-stock", "7");
+});
+
+test("le scénario Sanity passe du jeton publié au jeton enregistré", async ({ page }) => {
+  await page.getByTestId("scenario-apparence").click();
+  await expect(page.getByTestId("bandeau")).toHaveAttribute("data-jeton", "cobalt");
+  await page.getByTestId("ouvrir-studio").click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Studio Sanity");
+  await page.getByTestId("jeton").selectOption("ink");
+  await page.getByTestId("enregistrer").click();
+  await expect(page.getByTestId("bandeau")).toHaveAttribute("data-jeton", "ink");
+  await expect(page.getByTestId("comparaison")).toContainText("ink");
+
+  await ecran(page, "studio");
+  await page.getByTestId("jeton").selectOption("cobalt");
+  await page.getByTestId("enregistrer").click();
+  await expect(page.getByTestId("comparaison")).toHaveText("Même valeur qu’avant.");
+});
+
+test("les scénarios 3 et 4 restent sur l’entrée", async ({ page }) => {
+  await expect(page.getByTestId("scenario-reserver")).toContainText("Réserver une séance");
+  await expect(page.getByTestId("scenario-acheter")).toContainText("Acheter à la boutique");
+  await expect(page.getByTestId("scenario-prospect")).toContainText("Un prospect qui ne se perd plus");
+  await expect(page.getByTestId("scenario-rapport")).toContainText("Le rapport du lundi");
+  await expect(page.getByTestId("scenario-apparence")).toContainText("Modifier son site seul");
+
+  await page.getByTestId("scenario-prospect").click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Choisir un scénario");
+  await expect(page.getByTestId("suite")).toContainText("formulaire de contact");
+
+  await page.getByTestId("scenario-rapport").click();
+  await expect(page.getByTestId("suite")).toContainText("rapport du lundi");
+});
+
+test("vide, chargement, erreur, et services en pause", async ({ page }) => {
+  await ecran(page, "planning");
+  await etat(page, "vide");
+  await expect(page.getByTestId("vide")).toHaveText("Aucune séance à venir.");
+  await expect(page.getByText("Sortie longue")).toHaveCount(0);
+
+  await etat(page, "chargement");
+  await expect(page.getByTestId("chargement")).toBeVisible();
+  await expect(page.getByText("Sortie longue")).toHaveCount(0);
+
+  await etat(page, "erreur");
+  await expect(page.getByTestId("erreur")).toContainText("Impossible de lire la donnée.");
+  await page.getByTestId("reessayer").click();
+  await expect(page.getByTestId("places-sortie")).toContainText("2 places");
+
+  await etat(page, "pause-supabase");
+  await expect(page.getByTestId("pause-supabase")).toContainText("7 jours sans activité");
+  await expect(page.getByText("Sortie longue")).toHaveCount(0);
+
+  await ecran(page, "boutique");
+  await expect(page.getByTestId("tuile-route")).toBeVisible();
+  await expect(page.getByTestId("pause-supabase")).toContainText("Cette page reste.");
+
+  await ecran(page, "reservation");
+  await etat(page, "pause-n8n");
+  await expect(page.getByTestId("pause-n8n")).toContainText("partent quand même");
+  await expect(page.getByTestId("reserver")).toBeEnabled();
+  await page.getByTestId("reserver").click();
+  await expect(page.getByTestId("flash")).toContainText("Place confirmée");
+
+  await ecran(page, "avant");
+  await etat(page, "vide");
+  await expect(page.getByTestId("vide")).toHaveText("Le document apparence n’est pas publié.");
+
+  await ecran(page, "fiche");
+  await expect(page.getByTestId("vide")).toContainText("stock 0");
+});
+
+test("chaque écran a un titre en téléphone et en ordinateur, sans prix", async ({ page }) => {
+  const interdit = /€|\bprix\b|power automate|\bprêt\b|\boffres?\b/i;
+  for (const format of ["telephone", "ordinateur"] as const) {
+    await page.getByTestId("choix-format").selectOption(format);
+    await expect(page.getByTestId("scene")).toHaveAttribute("data-format", format);
+    const box = await page.getByTestId("appareil").boundingBox();
+    expect(box).not.toBeNull();
+    if (format === "telephone") expect(box!.width).toBeLessThan(420);
+    else expect(box!.width).toBeGreaterThan(800);
+    for (const id of ecrans) {
+      await ecran(page, id);
+      await expect(page.getByTestId("appareil").locator("h1")).toBeVisible();
+      const texte = await page.getByTestId("appareil").innerText();
+      expect(texte).not.toMatch(interdit);
+    }
+  }
+});
+
+test("le survol d’une séance change le fond", async ({ page }) => {
+  await ecran(page, "planning");
+  const seance = page.getByTestId("seance-sortie");
+  await seance.hover();
+  await expect(seance).toHaveCSS("background-color", "rgb(243, 241, 236)");
+});
