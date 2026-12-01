@@ -10,6 +10,6 @@ La propriétaire écrit ici chaque décision, avec sa date. Une décision existe
 - On repart des maquettes. Le code `web/` n’est pas repris.
 - Le rendez-vous de 30 minutes se fait par des créneaux enregistrés dans Supabase et traités par n8n. Pas de lien Google Agenda. Pas de Cal.com.
 - Pas de cas client dans cette version. Loyal.e n’est pas cité.
-- Les prix des offres sont sur le site de l’agence. Ils n’apparaissent pas sur la démo Club Ligne ni sur les autres sites vitrine. Faustine ne les fixe pas. La personne qui les fournit n’est pas encore nommée.
+- Les prix des offres sont sur le site de l’agence. Ils n’apparaissent pas sur la démo Club Ligne ni sur les autres sites vitrine. Faustine ne les fixe pas. Jusqu’au 11 décembre 2026, personne ne les fournit : les maquettes montrent l’emplacement, sans montant.
 
 Le cadrage du 27 novembre (`_bmad-output/party-mode/cadrage-demo.md`) reste l’historique du film Club Ligne. Sur les points ci-dessus, ce fichier-ci fait foi.

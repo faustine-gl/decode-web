@@ -22,7 +22,7 @@ Dirigeants de PME, responsables marketing ou opérations, sur téléphone ou ord
 - Un vrai paiement.
 - Les technos qui restent en fiche sur la page stack.
 - Le cas Loyal.e, et tout autre cas client, dans cette version.
-- Les prix des offres sur la démo Club Ligne et sur les autres sites vitrine. Ils sont uniquement sur le site de l’agence. Faustine ne les fixe pas. Qui les fournit : inconnu, à nommer avant les maquettes des offres.
+- Les prix des offres sur la démo Club Ligne et sur les autres sites vitrine. Ils sont uniquement sur le site de l’agence. Faustine ne les fixe pas. Jusqu’au 11 décembre 2026, personne ne les fournit : les maquettes montrent l’emplacement, sans montant.
 
 ## Stack
 
@@ -40,4 +40,4 @@ Trois personnes extérieures jouent un scénario sans aide en moins de 3 minutes
 
 ## Suite
 
-Le lot 0 commence par les maquettes. Les offres montrent leur emplacement. Le montant attend le nom de la personne qui fixe les prix.
+Le lot 0 commence par les maquettes. Les offres montrent leur emplacement, sans montant, jusqu’au 11 décembre 2026.
