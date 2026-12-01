@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coulisses — maquette</title>
+  <!-- Maquette L0-6, pas le produit. Mêmes jetons que la démo Club Ligne :
+       papier, carte, encre, filet, cobalt. Inter et Barlow Condensed viennent de ce dessin.
+       avoid-ai-design-ignore-file: T1 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f3f1ec;
+      --card: #ffffff;
+      --ink: #1c1b19;
+      --muted: #5e5a54;
+      --line: #e3dfd6;
+      --cobalt: #3d48ff;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, select:focus-visible {
+      outline: 3px solid var(--cobalt);
+      outline-offset: 3px;
+    }
+    button:disabled { opacity: 0.4; cursor: default; }
+    h1, .when, .mark {
+      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      line-height: 0.92;
+    }
+    h1 { margin: 0 0 12px; font-size: clamp(40px, 5vw, 64px); }
+    #relecture {
+      display: grid;
+      gap: 12px;
+      padding: 16px 20px;
+      background: var(--ink);
+      color: var(--card);
+    }
+    #relecture p { margin: 0; max-width: 46rem; }
+    #relecture strong { font-weight: 600; }
+    .reglages { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; }
+    #relecture label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+    #relecture select {
+      height: 40px;
+      min-width: 12rem;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--card);
+      color: var(--ink);
+      padding: 0 8px;
+    }
+    #scene { padding: 24px 16px 48px; }
+    #appareil {
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+    #scene[data-format="telephone"] #appareil { width: min(390px, 100%); }
+    #scene[data-format="ordinateur"] #appareil { width: min(1120px, 100%); }
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 16px;
+      min-height: 64px;
+      padding: 12px 16px;
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+    }
+    .mark { font-size: 28px; letter-spacing: 0.04em; }
+    .top .quiet { margin-left: auto; }
+    .qui { margin-left: auto; color: var(--muted); font-size: 14px; }
+    .corps { padding: 28px 20px 32px; }
+    .lead { margin: 0 0 20px; max-width: 38rem; font-size: 18px; }
+    .meta { color: var(--muted); font-size: 14px; }
+    .note { margin: 0; padding: 16px 16px 8px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .quiet, .primary {
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 4px;
+    }
+    .quiet { border: 1px solid var(--ink); background: transparent; }
+    .quiet:hover:not(:disabled) { background: var(--paper); }
+    .primary {
+      border: 1px solid var(--cobalt);
+      background: var(--cobalt);
+      color: var(--card);
+      font-weight: 600;
+    }
+    .primary:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); }
+    .banner, .pause {
+      margin: 0;
+      padding: 12px 20px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+    .pause p, .banner { margin: 0; }
+    .ligne, .flux {
+      display: flex;
+      width: 100%;
+      gap: 12px;
+      align-items: center;
+      min-height: 76px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      text-align: left;
+    }
+    .ligne strong { display: block; font-size: 16px; font-weight: 600; }
+    .flux strong { font-weight: 600; }
+    .when { font-size: 32px; min-width: 6.5rem; flex: none; white-space: nowrap; }
+    .flux span:last-child { margin-left: auto; color: var(--muted); text-align: right; }
+    .squelette { display: grid; gap: 12px; }
+    .squelette span { display: block; height: 56px; background: var(--line); }
+    .champ { display: grid; gap: 4px; margin: 0 0 16px; font-weight: 600; }
+    .champ select {
+      height: 48px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--card);
+      padding: 0 8px;
+    }
+    ol { margin: 0; padding: 0 0 8px 1.25rem; }
+    ol li { padding: 12px 8px; border-bottom: 1px solid var(--line); }
+    ol li.is-erreur { background: var(--paper); }
+    .lettre { max-width: 40rem; border: 1px solid var(--line); }
+    .meta-row {
+      display: grid;
+      grid-template-columns: 4.5rem 1fr;
+      gap: 8px;
+      margin: 0;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .meta-row span:first-child { color: var(--muted); }
+    .corps-lettre { padding: 20px 16px 8px; }
+    .corps-lettre p { margin: 0 0 12px; }
+    .bandeau {
+      min-height: 96px;
+      display: flex;
+      align-items: center;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .bandeau strong {
+      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+      font-size: 48px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      line-height: 0.9;
+    }
+    .jeton-cobalt { background: var(--cobalt); }
+    .encre-card { color: var(--card); }
+    .photo {
+      width: 100%;
+      max-width: 28rem;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 16px;
+      background: var(--paper);
+    }
+    #scene[data-format="telephone"] .corps { padding: 20px 16px 28px; }
+    #scene[data-format="telephone"] .when { min-width: 5.4rem; font-size: 26px; }
+    #scene[data-format="telephone"] .flux { flex-wrap: wrap; }
+    #scene[data-format="telephone"] .flux span:last-child { margin-left: 0; text-align: left; }
+    #scene[data-format="telephone"] .top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+    #scene[data-format="telephone"] .top .quiet,
+    #scene[data-format="telephone"] .qui { margin-left: 0; }
+  </style>
+</head>
+<body>
+  <div id="relecture" data-testid="relecture">
+    <p><strong>Relecture.</strong> Le cadre choisit le scénario, l’écran, le format et l’état. Le rectangle blanc est les coulisses.</p>
+    <div class="reglages">
+      <label>Scénario
+        <select id="choix-scenario" data-testid="choix-scenario">
+          <option value="reserver">1. Réserver une séance</option>
+          <option value="acheter">2. Acheter à la boutique</option>
+          <option value="prospect">3. Un prospect qui ne se perd plus</option>
+          <option value="rapport">4. Le rapport du lundi</option>
+          <option value="apparence">5. Modifier son site seul</option>
+        </select>
+      </label>
+      <label>Écran
+        <select id="choix-ecran" data-testid="choix-ecran">
+          <option value="ferme">Panneau fermé</option>
+          <option value="ouvert">Panneau ouvert</option>
+          <option value="journal">Journal en direct</option>
+          <option value="carte">Carte d’une techno</option>
+          <option value="execution">Exécution n8n</option>
+          <option value="schema">Schéma des flux</option>
+          <option value="chiffres">Chiffres de la semaine</option>
+          <option value="email-reservation">E-mail, confirmation de réservation</option>
+          <option value="email-rappel">E-mail, rappel J-1</option>
+          <option value="email-commande">E-mail, confirmation de commande</option>
+          <option value="email-stock">E-mail, alerte stock bas</option>
+          <option value="email-accuse">E-mail, accusé de contact</option>
+          <option value="email-prospect">E-mail, alerte prospect</option>
+          <option value="email-rapport">E-mail, rapport du lundi</option>
+          <option value="email-rdv">E-mail, confirmation de rendez-vous</option>
+          <option value="email-rdv-rappel">E-mail, rappel de rendez-vous</option>
+        </select>
+      </label>
+      <label>Format
+        <select id="choix-format" data-testid="choix-format">
+          <option value="ordinateur">Ordinateur</option>
+          <option value="telephone">Téléphone</option>
+        </select>
+      </label>
+      <label>État
+        <select id="choix-etat" data-testid="choix-etat">
+          <option value="normal">Normal</option>
+          <option value="vide">Vide</option>
+          <option value="chargement">Chargement</option>
+          <option value="erreur">Erreur</option>
+          <option value="pause-supabase">Supabase en pause</option>
+          <option value="pause-n8n">n8n en pause</option>
+          <option value="aucune">Aucune exécution</option>
+          <option value="echec">Exécution en erreur</option>
+        </select>
+      </label>
+    </div>
+    <p id="relecture-effet" data-testid="relecture-effet"></p>
+    <p id="relecture-source" data-testid="relecture-source"></p>
+  </div>
+  <div id="scene" data-testid="scene">
+    <div id="appareil" data-testid="appareil"></div>
+  </div>
+  <script>
+    // Horloge figée sur la démo : mardi 1 décembre 2026, 15 h, Europe/Paris.
+    // Séances, stocks et jeton cobalt : ceux de _bmad-output/planning/maquettes/demo/index.html.
+    const PHRASE_SUPABASE = "Supabase est en pause. Le projet gratuit s’arrête après 7 jours sans activité.";
+    const PHRASE_N8N = "n8n est en pause. La machine Oracle ou Docker ne répond pas.";
+    const VIDE_DONNEE = "La donnée source est vide.";
+    const AUCUNE = "Aucune exécution.";
+
+    const SCENARIOS = {
+      reserver: {
+        titre: "Réserver une séance",
+        douleur: "Je gère mes réservations à la main.",
+        coulisses: "Next.js montre la séance. Supabase garde la réservation. Resend envoie la confirmation. n8n envoie le rappel.",
+        echecCourt: "Le rappel n’est pas marqué envoyé. La réservation reste confirmée."
+      },
+      acheter: {
+        titre: "Acheter à la boutique",
+        douleur: "Je veux vendre en ligne sans passer par une place de marché.",
+        coulisses: "Medusa tient la chaussure, la pointure et le stock. Resend envoie la confirmation. n8n prévient quand le stock baisse.",
+        echecCourt: "L’alerte stock n’est pas posée. Le stock reste 2."
+      },
+      prospect: {
+        titre: "Un prospect qui ne se perd plus",
+        douleur: "Je perds des contacts.",
+        coulisses: "Next.js prend le message. n8n le range dans Supabase et demande à Resend d’envoyer l’accusé et l’alerte.",
+        echecCourt: "L’alerte n’est pas partie. L’accusé, déjà envoyé par Next.js, n’est pas repris."
+      },
+      rapport: {
+        titre: "Le rapport du lundi",
+        douleur: "Je ne vois pas mes chiffres.",
+        coulisses: "n8n tourne sur Docker. Il lit Supabase et Medusa, puis Resend porte le message.",
+        echecCourt: "Le rapport n’est pas marqué envoyé."
+      },
+      apparence: {
+        titre: "Modifier son site seul",
+        douleur: "Je dépends de quelqu’un pour changer une phrase.",
+        coulisses: "Sanity tient les mots et les photos. Next.js les affiche.",
+        echecCourt: ""
+      }
+    };
+    const DEFAUTS = {
+      reserver: { techno: "supabase", workflow: "rappel-j1" },
+      acheter: { techno: "medusa", workflow: "alerte-stock" },
+      prospect: { techno: "resend", workflow: "prospect-entrant" },
+      rapport: { techno: "n8n", workflow: "rapport-lundi" },
+      apparence: { techno: "sanity", workflow: "rappel-j1" }
+    };
+    const PAGES = {
+      reserver: "Planning",
+      acheter: "Boutique",
+      prospect: "Contact",
+      rapport: "Rapport du lundi",
+      apparence: "Avant"
+    };
+    const PRODUITS = [
+      { id: "route", nom: "Route", stocks: { "38": 4, "40": 2, "42": 7, "44": 0 } },
+      { id: "force", nom: "Force", stocks: { "38": 1, "40": 3, "42": 0, "44": 5 } },
+      { id: "piste", nom: "Piste", stocks: { "38": 6, "40": 2, "42": 2, "44": 8 } },
+      { id: "sentier", nom: "Sentier", stocks: { "38": 0, "40": 4, "42": 1, "44": 3 } },
+      { id: "tempo", nom: "Tempo", stocks: { "38": 9, "40": 0, "42": 4, "44": 2 } },
+      { id: "relais", nom: "Relais", stocks: { "38": 3, "40": 5, "42": 6, "44": 1 } }
+    ];
+    const POINTURES = ["38", "40", "42", "44"];
+    const TECHNOS = ["next", "supabase", "medusa", "sanity", "resend", "n8n", "docker"];
+    const NOMS_TECHNO = {
+      next: "Next.js",
+      supabase: "Supabase",
+      medusa: "Medusa",
+      sanity: "Sanity",
+      resend: "Resend",
+      n8n: "n8n",
+      docker: "Docker"
+    };
+    const LIGNES = [
+      { id: "renfo", titre: "Renfo", when: "12 h 15", detail: "Jeudi 3 décembre. Confirmée. Arrivée mardi 1 décembre, 9 h 02." },
+      { id: "footing", titre: "Footing", when: "6 h 30", detail: "Mardi 1 décembre. Confirmée. Arrivée lundi 30 novembre, 18 h 40." }
+    ];
+    const CHIFFRES = [
+      { id: "rendez-vous-pris", valeur: "1", nom: "Rendez-vous pris", meta: "Compteurs" },
+      { id: "rendez-vous-annules", valeur: "0", nom: "Rendez-vous annulés", meta: "Compteurs" },
+      { id: "prospects", valeur: "1", nom: "Prospects", meta: "Compteurs" },
+      { id: "seances-reservees", valeur: "2", nom: "Séances réservées", meta: "Réservations confirmées créées cette semaine" },
+      { id: "seances-annulees", valeur: "0", nom: "Séances annulées", meta: "Annulées cette semaine" },
+      { id: "commandes", valeur: "0", nom: "Commandes", meta: "Commandes Medusa de la semaine" }
+    ];
+    const FLUX = [
+      ["Visiteur", "Next.js", ""],
+      ["Next.js", "Supabase", ""],
+      ["Next.js", "Medusa", ""],
+      ["Next.js", "Sanity", ""],
+      ["Next.js", "Resend", ""],
+      ["Next.js", "n8n", ""],
+      ["Supabase", "Visiteur", "temps réel du journal"],
+      ["Docker", "n8n", ""],
+      ["n8n", "Supabase", ""],
+      ["n8n", "Medusa", ""],
+      ["n8n", "Resend", ""]
+    ];
+    const ROLES = [
+      ["Next.js", "Pages, démo, coulisses, formulaires."],
+      ["Supabase", "Comptes, séances, réservations, prospects, créneaux, compteurs."],
+      ["Medusa", "Chaussures, pointures, stock, panier, commande."],
+      ["Sanity", "Textes et jeton d’apparence."],
+      ["Resend", "Tous les e-mails."],
+      ["n8n", "Les 4 workflows, plus la confirmation et le rappel de rendez-vous."],
+      ["Docker", "Fait tourner n8n. Pas de donnée métier."]
+    ];
+
+    function bloc(titre, quand, declencheur, etapes, resultat, echecAt, echecEtape, echecSuite) {
+      return { titre, quand, declencheur, etapes, resultat, echecAt, echecEtape, echecSuite };
+    }
+    const WORKFLOWS = {
+      "rappel-j1": {
+        nom: "Rappel J-1",
+        fichier: "rappel-j1.json",
+        blocs: [bloc(
+          "Dernière exécution",
+          "lundi 30 novembre, 18 h",
+          "Tous les jours à 18 h.",
+          [
+            "Lire les réservations confirmées, sans rappel, dont la séance tombe demain.",
+            "Séance trouvée : Footing, mardi 1 décembre, 6 h 30.",
+            "Envoyer le rappel au membre.",
+            "Marquer le rappel comme envoyé."
+          ],
+          "Un e-mail. Un second passage le même soir n’envoie rien.",
+          2,
+          "Envoyer le rappel au membre. Erreur.",
+          "Le rappel n’est pas marqué envoyé. La réservation reste confirmée."
+        )]
+      },
+      "alerte-stock": {
+        nom: "Alerte stock bas",
+        fichier: "alerte-stock.json",
+        blocs: [bloc(
+          "Dernière exécution",
+          "mardi 1 décembre, 14 h",
+          "Toutes les heures.",
+          [
+            "Lire les pointures dans Medusa.",
+            "Route, pointure 40, stock 2. L’alerte n’a pas encore été posée.",
+            "Envoyer l’alerte à DECODE_ALERT_EMAIL.",
+            "Poser l’alerte sur cette pointure."
+          ],
+          "Un e-mail pour cette pointure. Les pointures déjà signalées n’en reçoivent pas un second.",
+          2,
+          "Envoyer l’alerte à DECODE_ALERT_EMAIL. Erreur.",
+          "L’alerte n’est pas posée. Le stock reste 2."
+        )]
+      },
+      "prospect-entrant": {
+        nom: "Prospect entrant",
+        fichier: "prospect-entrant.json",
+        blocs: [
+          bloc(
+            "Dernière exécution",
+            "mardi 1 décembre, 14 h 59",
+            "Chaque minute.",
+            [
+              "Lire les messages dont l’alerte n’est pas envoyée.",
+              "Aucun message en attente."
+            ],
+            "Aucun e-mail.",
+            0,
+            "Lire les messages dont l’alerte n’est pas envoyée. Erreur.",
+            "Aucune alerte n’est partie. Le message déjà enregistré reste. L’accusé, parti de Next.js, n’est pas repris."
+          ),
+          bloc(
+            "Dernier envoi",
+            "mardi 1 décembre, 11 h 19",
+            "Chaque minute.",
+            [
+              "Lire les messages dont l’alerte n’est pas envoyée.",
+              "Un message, enregistré à 11 h 18.",
+              "Envoyer l’alerte à DECODE_ALERT_EMAIL, avec le nom, l’e-mail et le message.",
+              "Marquer l’alerte envoyée et ajouter 1 au compteur des prospects de la semaine."
+            ],
+            "Un e-mail. L’accusé était déjà parti de Next.js.",
+            2,
+            "Envoyer l’alerte. Erreur.",
+            "Le statut reste reçu. Le compteur des prospects n’augmente pas."
+          )
+        ]
+      },
+      "rapport-lundi": {
+        nom: "Rapport du lundi",
+        fichier: "rapport-lundi.json",
+        blocs: [bloc(
+          "Dernière exécution",
+          "lundi 30 novembre, 8 h",
+          "Le lundi à 8 h.",
+          [
+            "La semaine du 23 au 29 novembre n’a pas encore son rapport.",
+            "Lire les compteurs : 3 rendez-vous pris, 1 annulé, 2 prospects.",
+            "Lire les réservations : 4 créées, 1 annulée.",
+            "Lire les commandes Medusa : 2.",
+            "Envoyer le rapport à DECODE_ALERT_EMAIL.",
+            "Marquer le rapport comme envoyé."
+          ],
+          "Un seul e-mail.",
+          4,
+          "Envoyer le rapport à DECODE_ALERT_EMAIL. Erreur.",
+          "Le rapport n’est pas marqué envoyé. Un passage suivant pourra le renvoyer."
+        )]
+      },
+      "rendez-vous-confirmation": {
+        nom: "Confirmation de rendez-vous",
+        fichier: "rendez-vous-confirmation.json",
+        blocs: [bloc(
+          "Dernière exécution",
+          "mardi 1 décembre, 10 h 12",
+          "Chaque minute.",
+          [
+            "Lire les créneaux réservés dont la confirmation n’est pas envoyée.",
+            "Relire le créneau. Il est encore réservé : mercredi 2 décembre, 14 h.",
+            "Envoyer la confirmation, avec le lien pour annuler.",
+            "Marquer la confirmation envoyée et ajouter 1 aux rendez-vous pris.",
+            "Le rendez-vous est dans plus de 24 heures. Le rappel ne part pas maintenant."
+          ],
+          "Un e-mail de confirmation.",
+          2,
+          "Envoyer la confirmation, avec le lien pour annuler. Erreur.",
+          "La confirmation n’est pas marquée envoyée. Le créneau reste réservé. Le compteur des rendez-vous pris n’augmente pas."
+        )]
+      },
+      "rendez-vous-rappel": {
+        nom: "Rappel de rendez-vous",
+        fichier: "rendez-vous-rappel.json",
+        blocs: [bloc(
+          "Dernière exécution",
+          "lundi 30 novembre, 18 h",
+          "Tous les jours à 18 h.",
+          [
+            "Lire les créneaux réservés, confirmation envoyée, rappel non envoyé, début demain.",
+            "Aucun créneau."
+          ],
+          "Aucun e-mail. Le rappel du mercredi 2 décembre, 14 h, partira mardi 1 décembre à 18 h.",
+          0,
+          "Lire les créneaux réservés. Erreur.",
+          "Aucun rappel n’est marqué envoyé."
+        )]
+      }
+    };
+    const EMAILS = {
+      "email-reservation": {
+        titre: "Confirmation de réservation",
+        de: "RESEND_FROM",
+        a: "Membre de démo",
+        objet: "Place confirmée — Renfo",
+        corps: ["Votre place est confirmée.", "Renfo, jeudi 3 décembre, 12 h 15."],
+        envoi: "Envoyé mardi 1 décembre, 9 h 02.",
+        supabase: "bloque",
+        n8n: "part",
+        banniereN8n: PHRASE_N8N + " Cet e-mail part depuis Next.js."
+      },
+      "email-rappel": {
+        titre: "Rappel J-1",
+        de: "RESEND_FROM",
+        a: "Membre de démo",
+        objet: "Demain — Footing",
+        corps: ["Votre séance est demain.", "Footing, mardi 1 décembre, 6 h 30."],
+        envoi: "Envoyé lundi 30 novembre, 18 h.",
+        supabase: "bloque",
+        n8n: "bloque"
+      },
+      "email-commande": {
+        titre: "Confirmation de commande",
+        de: "RESEND_FROM",
+        a: "Membre de démo",
+        objet: "Commande CL-1042",
+        corps: ["Votre commande est confirmée.", "CL-1042. Route, pointure 42.", "Paiement fictif, sans carte."],
+        envoi: "Aucune commande cette semaine. Ce texte part au moment de la commande. L’e-mail saisi au panier est celui du membre.",
+        supabase: "reste",
+        n8n: "part",
+        banniereSupabase: PHRASE_SUPABASE + " Cet e-mail reste lisible.",
+        banniereN8n: PHRASE_N8N + " Cet e-mail part depuis Next.js."
+      },
+      "email-stock": {
+        titre: "Alerte stock bas",
+        de: "RESEND_FROM",
+        a: "DECODE_ALERT_EMAIL",
+        objet: "Stock bas — Route, pointure 40",
+        corps: ["Route, pointure 40.", "Stock 2."],
+        envoi: "Envoyé mardi 1 décembre, 14 h. Un e-mail par pointure au seuil.",
+        supabase: "reste",
+        n8n: "bloque",
+        banniereSupabase: PHRASE_SUPABASE + " Cet e-mail reste lisible."
+      },
+      "email-accuse": {
+        titre: "Accusé de contact",
+        de: "RESEND_FROM",
+        a: "visiteur@exemple.fr",
+        objet: "Message enregistré",
+        corps: ["Votre message est enregistré."],
+        envoi: "Envoyé mardi 1 décembre, 11 h 18, par Next.js.",
+        supabase: "bloque",
+        n8n: "part",
+        banniereN8n: PHRASE_N8N + " Cet e-mail part depuis Next.js."
+      },
+      "email-prospect": {
+        titre: "Alerte prospect",
+        de: "RESEND_FROM",
+        a: "DECODE_ALERT_EMAIL",
+        objet: "Nouveau message",
+        corps: [
+          "Nom : Visiteur de démo",
+          "E-mail : visiteur@exemple.fr",
+          "Message : Je perds des contacts. Je veux voir comment un message arrive jusqu’à vous."
+        ],
+        envoi: "Envoyé mardi 1 décembre, 11 h 19, par n8n.",
+        supabase: "bloque",
+        n8n: "bloque"
+      },
+      "email-rapport": {
+        titre: "Rapport du lundi",
+        de: "RESEND_FROM",
+        a: "DECODE_ALERT_EMAIL",
+        objet: "Rapport du lundi 30 novembre",
+        corps: [
+          "Semaine du 23 au 29 novembre.",
+          "Rendez-vous pris : 3",
+          "Rendez-vous annulés : 1",
+          "Prospects : 2",
+          "Réservations créées : 4",
+          "Annulations de séances : 1",
+          "Commandes : 2"
+        ],
+        envoi: "Envoyé lundi 30 novembre, 8 h.",
+        supabase: "partiel",
+        n8n: "bloque"
+      },
+      "email-rdv": {
+        titre: "Confirmation de rendez-vous",
+        de: "RESEND_FROM",
+        a: "visiteur@exemple.fr",
+        objet: "Rendez-vous confirmé — mercredi 2 décembre, 14 h",
+        corps: [
+          "Votre créneau de 30 minutes est confirmé.",
+          "Mercredi 2 décembre, de 14 h à 14 h 30.",
+          "Annuler : /rendez-vous/annuler?jeton=demo-jeton"
+        ],
+        envoi: "Envoyé mardi 1 décembre, 10 h 12, par n8n.",
+        supabase: "bloque",
+        n8n: "bloque"
+      },
+      "email-rdv-rappel": {
+        titre: "Rappel de rendez-vous",
+        de: "RESEND_FROM",
+        a: "visiteur@exemple.fr",
+        objet: "Rendez-vous demain — mercredi 2 décembre, 14 h",
+        corps: ["Votre rendez-vous est demain.", "Mercredi 2 décembre, de 14 h à 14 h 30."],
+        envoi: "Pas encore envoyé. Départ mardi 1 décembre, 18 h.",
+        supabase: "bloque",
+        n8n: "bloque"
+      }
+    };
+
+    const state = {
+      scenario: "reserver",
+      screen: "ferme",
+      format: "ordinateur",
+      etat: "normal",
+      techno: "supabase",
+      workflow: "rappel-j1",
+      variante: "route-40"
+    };
+
+    const scene = document.getElementById("scene");
+    const appareil = document.getElementById("appareil");
+    const choixScenario = document.getElementById("choix-scenario");
+    const choixEcran = document.getElementById("choix-ecran");
+    const choixFormat = document.getElementById("choix-format");
+    const choixEtat = document.getElementById("choix-etat");
+
+    function esc(value) {
+      return String(value).replace(/[&<>"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[char]));
+    }
+    function scenario() { return SCENARIOS[state.scenario]; }
+    function varianteCourante() {
+      const [id, pointure] = state.variante.split("-");
+      const produit = PRODUITS.find((item) => item.id === id);
+      return { nom: produit.nom, pointure, stock: produit.stocks[pointure] };
+    }
+    function titreEcran() {
+      if (state.screen === "ferme") return scenario().titre;
+      if (state.screen === "ouvert") return "Coulisses";
+      if (state.screen === "journal") return "Journal";
+      if (state.screen === "carte") return NOMS_TECHNO[state.techno];
+      if (state.screen === "execution") return WORKFLOWS[state.workflow].nom;
+      if (state.screen === "schema") return "Flux";
+      if (state.screen === "chiffres") return "Semaine";
+      return EMAILS[state.screen].titre;
+    }
+    function setScreen(id) { state.screen = id; draw(); }
+    function setEtat(etat) { state.etat = etat; draw(); }
+
+    function options(items, valeur) {
+      return items.map(([value, label]) => `<option value="${esc(value)}"${value === valeur ? " selected" : ""}>${esc(label)}</option>`).join("");
+    }
+    function selectTechno() {
+      const items = TECHNOS.map((id) => [id, NOMS_TECHNO[id]]);
+      return `<label class="champ">Techno <select id="choix-techno" data-testid="choix-techno">${options(items, state.techno)}</select></label>`;
+    }
+    function selectVariante() {
+      const items = [];
+      PRODUITS.forEach((produit) => {
+        POINTURES.forEach((pointure) => {
+          items.push([produit.id + "-" + pointure, produit.nom + ", " + pointure + ", stock " + produit.stocks[pointure]]);
+        });
+      });
+      return `<label class="champ">Variante <select id="choix-variante" data-testid="choix-variante">${options(items, state.variante)}</select></label>`;
+    }
+    function selectWorkflow() {
+      const items = Object.keys(WORKFLOWS).map((id) => [id, WORKFLOWS[id].nom]);
+      return `<label class="champ">Workflow <select id="choix-workflow" data-testid="choix-workflow">${options(items, state.workflow)}</select></label>`;
+    }
+    function openShell(inner) {
+      return `<div data-testid="panneau"><header class="top"><span class="mark">Coulisses</span><button class="quiet" type="button" data-action="fermer" data-testid="fermer-coulisses">Fermer les coulisses</button></header>${inner}</div>`;
+    }
+    function squelette() {
+      return `<div class="corps"><h1>${esc(titreEcran())}</h1><div class="squelette" aria-busy="true" data-testid="chargement"><span></span><span></span><span></span></div><p class="meta">Chargement.</p></div>`;
+    }
+    function erreur() {
+      return `<div class="corps" role="alert" data-testid="erreur"><h1>${esc(titreEcran())}</h1><p class="lead">Impossible de lire la donnée.</p><button class="primary" type="button" data-action="reessayer" data-testid="reessayer">Réessayer</button></div>`;
+    }
+    function pauseBloc(kind, suite) {
+      const phrase = kind === "n8n" ? PHRASE_N8N : PHRASE_SUPABASE;
+      const texte = suite ? phrase + " " + suite : phrase;
+      return `<div class="pause" data-testid="pause-${kind}" role="status"><p>${esc(texte)}</p></div>`;
+    }
+    function ligne(when, titre, detail, testid) {
+      const id = testid ? ` data-testid="${testid}"` : "";
+      const heure = when === "" ? "" : `<span class="when">${esc(when)}</span>`;
+      return `<div class="ligne"${id}>${heure}<span><strong>${esc(titre)}</strong><span class="meta">${esc(detail)}</span></span></div>`;
+    }
+    function journalListe() {
+      if (state.etat === "vide") {
+        return `<div data-testid="journal"><p class="lead" data-testid="vide">Aucune réservation confirmée.</p></div>`;
+      }
+      if (state.etat === "pause-supabase") return pauseBloc("supabase");
+      const rows = LIGNES.map((item) => ligne(item.when, item.titre, item.detail, "journal-" + item.id)).join("");
+      return `<div data-testid="journal"><p class="meta note">En direct. Titre, heure, statut. Ni nom, ni e-mail.</p>${rows}</div>`;
+    }
+    function liens(items) {
+      const boutons = items.map(([ecran, label]) => `<button class="quiet" type="button" data-action="aller" data-ecran="${ecran}" data-testid="lien-${ecran}">${esc(label)}</button>`).join("");
+      return `<div class="corps"><div class="actions">${boutons}</div></div>`;
+    }
+    function zoneN8n(normalHtml) {
+      if (state.etat === "pause-n8n") return pauseBloc("n8n");
+      if (state.etat === "aucune") return `<div class="corps"><p class="lead" data-testid="aucune-execution">${AUCUNE}</p></div>`;
+      if (state.etat === "echec") return `<div class="corps"><p data-testid="etape-erreur">Exécution en erreur. ${esc(scenario().echecCourt)}</p></div>`;
+      return normalHtml;
+    }
+    function cartes(items) {
+      return items.map(([nom, detail]) => ligne("", nom, detail, "")).join("");
+    }
+    function chiffresLignes(filtre) {
+      return CHIFFRES.filter((item) => !filtre || filtre(item)).map((item) => {
+        const valeur = state.etat === "vide" ? "0" : item.valeur;
+        return `<div class="ligne"><span class="when" data-testid="chiffre-${item.id}">${esc(valeur)}</span><span><strong>${esc(item.nom)}</strong><span class="meta">${esc(item.meta)}</span></span></div>`;
+      }).join("");
+    }
+    function blocChiffres() {
+      if (state.etat === "pause-supabase") {
+        return pauseBloc("supabase", "Les lectures Supabase manquent.") + chiffresLignes((item) => item.id === "commandes");
+      }
+      const note = state.etat === "pause-n8n" ? pauseBloc("n8n", "Les compteurs ne bougent plus.") : "";
+      const vide = state.etat === "vide" ? `<p class="meta" data-testid="vide">Ce n’est pas une erreur.</p>` : "";
+      return note + `<p class="meta">Semaine du lundi 30 novembre au dimanche 6 décembre.</p>` + vide + chiffresLignes();
+    }
+    function scenarioBloc() {
+      if (state.etat === "vide") return `<div class="corps"><p>${VIDE_DONNEE}</p></div>`;
+      if (state.scenario === "reserver") {
+        return cartes([
+          ["Next.js", "La page Planning est servie par Next.js."],
+          ["Supabase", "Renfo, jeudi 3 décembre, 12 h 15, confirmée."],
+          ["Resend", "Confirmation envoyée mardi 1 décembre, 9 h 02."]
+        ]) + zoneN8n(ligne("", "n8n", "Rappel J-1, lundi 30 novembre, 18 h. Réussie.")) + liens([
+          ["email-reservation", "Lire la confirmation"],
+          ["email-rappel", "Lire le rappel"]
+        ]);
+      }
+      if (state.scenario === "acheter") {
+        return cartes([
+          ["Medusa", "Route, pointure 40, stock 2."],
+          ["Resend", "Aucune confirmation de commande cette semaine."]
+        ]) + `<div class="corps"><p class="meta">Route, pointure 42, stock 7, sur la fiche de la démo.</p></div>` + zoneN8n(ligne("", "n8n", "Alerte stock, mardi 1 décembre, 14 h. Réussie.")) + liens([
+          ["email-commande", "Lire la confirmation de commande"],
+          ["email-stock", "Lire l’alerte stock"]
+        ]);
+      }
+      if (state.scenario === "prospect") {
+        return cartes([
+          ["Next.js", "Message enregistré mardi 1 décembre, 11 h 18. Accusé envoyé par Next.js."],
+          ["Supabase", "Statut : alerte envoyée."]
+        ]) + zoneN8n(ligne("", "n8n", "Alerte envoyée mardi 1 décembre, 11 h 19. Compteur des prospects : 1.")) + liens([
+          ["email-accuse", "Lire l’accusé"],
+          ["email-prospect", "Lire l’alerte"]
+        ]);
+      }
+      if (state.scenario === "rapport") {
+        const suite = state.etat === "pause-n8n"
+          ? pauseBloc("n8n", "Les compteurs ne bougent plus.")
+          : zoneN8n(ligne("", "n8n", "Rapport du lundi 30 novembre, 8 h. Réussi. n8n répond."));
+        return `<div class="corps"><p class="meta">Semaine du lundi 30 novembre au dimanche 6 décembre.</p></div>` + chiffresLignes() + suite + liens([
+          ["email-rapport", "Lire le rapport"]
+        ]);
+      }
+      const hors = `<p data-testid="hors-n8n">Ce scénario n’appelle pas n8n.</p>`;
+      const suite = state.etat === "pause-n8n" ? pauseBloc("n8n") : (state.etat === "aucune" || state.etat === "echec" ? "" : `<p class="meta">n8n répond.</p>`);
+      return `<div class="corps"><div class="bandeau jeton-cobalt encre-card" data-testid="bandeau" data-jeton="cobalt"><strong>Club Ligne</strong></div><img class="photo" src="../ligne-cours.jpg" alt="La salle Club Ligne, en journée." /></div>` + cartes([
+        ["Sanity", "apparence.jeton publié : cobalt."],
+        ["Next.js", "La page affiche ce jeton."]
+      ]) + `<div class="corps">${hors}${suite}</div>`;
+    }
+    function donneeCarte() {
+      if (state.techno === "next") return "La page " + PAGES[state.scenario] + " est servie par Next.js.";
+      if (state.techno === "supabase") return "Renfo, jeudi 3 décembre, 12 h 15, confirmée.";
+      if (state.techno === "medusa") {
+        const variante = varianteCourante();
+        return variante.nom + ", pointure " + variante.pointure + ", stock " + variante.stock + ".";
+      }
+      if (state.techno === "sanity") return "apparence.jeton publié : cobalt.";
+      if (state.techno === "resend") return "Accusé de contact, mardi 1 décembre, 11 h 18.";
+      if (state.techno === "n8n") return "Dernière exécution : mardi 1 décembre, 14 h 59.";
+      return "n8n répond.";
+    }
+    function cartePausee() {
+      if (state.etat === "pause-supabase" && (state.techno === "supabase" || state.techno === "resend")) return "supabase";
+      if (state.etat === "pause-n8n" && (state.techno === "n8n" || state.techno === "docker")) return "n8n";
+      return "";
+    }
+    function etapesHtml(blocExecution, mode) {
+      if (mode === "echec") {
+        const avant = blocExecution.etapes.slice(0, blocExecution.echecAt).map((texte) => `<li data-testid="etape">${esc(texte)}</li>`).join("");
+        return `<ol>${avant}<li class="is-erreur" data-testid="etape-erreur">${esc(blocExecution.echecEtape)}</li></ol><p data-testid="suite-erreur">${esc(blocExecution.echecSuite)}</p>`;
+      }
+      const items = blocExecution.etapes.map((texte) => `<li data-testid="etape">${esc(texte)}</li>`).join("");
+      return `<ol>${items}</ol><p class="meta">${esc(blocExecution.resultat)}</p>`;
+    }
+    function renderBlocExecution(blocExecution, mode) {
+      return `<h2 class="lead">${esc(blocExecution.titre)} : ${esc(blocExecution.quand)}.</h2><p class="meta">${esc(blocExecution.declencheur)}</p>${etapesHtml(blocExecution, mode)}`;
+    }
+    function lettre(email) {
+      const paragraphes = email.corps.map((ligneCorps) => `<p>${esc(ligneCorps)}</p>`).join("");
+      return `<p class="meta" data-testid="envoi">${esc(email.envoi)}</p><article class="lettre"><p class="meta-row"><span>De</span><span data-testid="email-de">${esc(email.de)}</span></p><p class="meta-row"><span>À</span><span data-testid="email-a">${esc(email.a)}</span></p><p class="meta-row"><span>Objet</span><span data-testid="email-objet">${esc(email.objet)}</span></p><div class="corps-lettre" data-testid="email-corps">${paragraphes}</div></article>`;
+    }
+
+    function ecranFerme() {
+      return `<header class="top"><span class="mark">Club Ligne</span><span class="qui">Membre de démo</span></header><div class="corps"><h1>${esc(scenario().titre)}</h1><p class="lead">« ${esc(scenario().douleur)} »</p><p class="meta" data-testid="ferme">Les coulisses sont fermées.</p><button class="primary" type="button" data-action="ouvrir" data-testid="ouvrir-coulisses">Ouvrir les coulisses</button></div>`;
+    }
+    function ecranOuvert() {
+      if (state.etat === "pause-supabase") {
+        return `<div class="corps"><h1>${esc(scenario().titre)}</h1></div>${pauseBloc("supabase")}`;
+      }
+      const intro = `<div class="corps"><h1>${esc(scenario().titre)}</h1><p class="meta">Phrase publiée</p><p data-testid="phrase">${esc(scenario().coulisses)}</p></div>`;
+      if (state.etat === "vide") {
+        return intro + `<div class="corps"><p class="lead" data-testid="vide">Aucune réservation confirmée.</p><p>${VIDE_DONNEE}</p></div>`;
+      }
+      return intro + journalListe() + scenarioBloc();
+    }
+    function ecranJournal() {
+      const intro = `<div class="corps"><h1>Journal</h1><p class="lead">Les réservations confirmées, au fur et à mesure.</p></div>`;
+      if (state.etat === "pause-n8n") return intro + pauseBloc("n8n", "Le journal des séances continue.") + journalListe();
+      return intro + journalListe();
+    }
+    function ecranCarte() {
+      const pause = cartePausee();
+      const variante = state.techno === "medusa" && state.etat !== "vide" && !pause ? selectVariante() : "";
+      const tete = `<div class="corps"><h1>${esc(NOMS_TECHNO[state.techno])}</h1>${selectTechno()}${variante}`;
+      if (state.etat === "vide") return `${tete}<p class="lead" data-testid="vide">${VIDE_DONNEE}</p></div>`;
+      if (pause) return `${tete}</div>${pauseBloc(pause)}`;
+      let banner = "";
+      if (state.etat === "pause-supabase") banner = pauseBloc("supabase", "Cette carte reste.");
+      if (state.etat === "pause-n8n") banner = pauseBloc("n8n", "Cette carte reste.");
+      const stock = state.techno === "medusa" ? ` data-stock="${varianteCourante().stock}"` : "";
+      const visuel = state.techno === "sanity" ? `<div class="bandeau jeton-cobalt encre-card" data-testid="bandeau" data-jeton="cobalt"><strong>Club Ligne</strong></div><img class="photo" src="../ligne-cours.jpg" alt="La salle Club Ligne, en journée." />` : "";
+      return `${tete}${visuel}<p class="lead" data-testid="carte-donnee"${stock}>${esc(donneeCarte())}</p></div>${banner}`;
+    }
+    function ecranExecution() {
+      const workflow = WORKFLOWS[state.workflow];
+      const tete = `<div class="corps"><h1>${esc(workflow.nom)}</h1>${selectWorkflow()}<p class="meta">${esc(workflow.fichier)}</p>`;
+      if (state.etat === "vide" || state.etat === "aucune") {
+        return `${tete}<p class="lead" data-testid="aucune-execution">${AUCUNE}</p></div>`;
+      }
+      if (state.etat === "pause-n8n") return `${tete}</div>${pauseBloc("n8n")}`;
+      const banner = state.etat === "pause-supabase" ? pauseBloc("supabase", "Cet écran n’a pas besoin de Supabase.") : "";
+      const mode = state.etat === "echec" ? "echec" : "normal";
+      const blocs = mode === "echec" ? [workflow.blocs[0]] : workflow.blocs;
+      return `${tete}<div data-testid="execution">${blocs.map((item) => renderBlocExecution(item, mode)).join("")}</div></div>${banner}`;
+    }
+    function ecranSchema() {
+      const rows = FLUX.map(([de, vers, note]) => `<div class="flux"><span><strong>${esc(de)}</strong> → ${esc(vers)}</span><span>${esc(note)}</span></div>`).join("");
+      const roles = ROLES.map(([nom, texte]) => `<div class="ligne"><span><strong>${esc(nom)}</strong><span class="meta">${esc(texte)}</span></span></div>`).join("");
+      let banner = "";
+      if (state.etat === "pause-supabase") banner = pauseBloc("supabase", "Le schéma reste.");
+      if (state.etat === "pause-n8n") banner = pauseBloc("n8n", "Le schéma reste.");
+      const vide = state.etat === "vide" ? `<p class="meta">Le schéma n’a pas d’état vide.</p>` : "";
+      return banner + `<div data-testid="schema"><div class="corps"><h1>Flux</h1><p class="lead">Sept technos branchées. Le navigateur parle à Next.js.</p>${vide}</div>${rows}<div class="corps"><p class="meta">Docker n’a pas de donnée métier. Le journal ouvert s’abonne au temps réel de Supabase.</p></div>${roles}</div>`;
+    }
+    function ecranChiffres() {
+      return `<div class="corps"><h1>Semaine</h1><p class="lead">Semaine en cours, du lundi au dimanche.</p></div>${blocChiffres()}`;
+    }
+    function ecranEmail() {
+      const email = EMAILS[state.screen];
+      const tete = `<div class="corps"><h1>${esc(email.titre)}</h1>`;
+      if (state.etat === "vide") return `${tete}<p class="lead" data-testid="vide">Aucun e-mail dans cet état.</p></div>`;
+      if (state.etat === "pause-supabase" && email.supabase === "bloque") return `${tete}</div>${pauseBloc("supabase")}`;
+      if (state.etat === "pause-supabase" && email.supabase === "partiel") {
+        return `${tete}</div>${pauseBloc("supabase", "Les lectures Supabase manquent.")}<div class="corps"><p data-testid="commandes-medusa">Commandes : 2. Ce chiffre vient de Medusa.</p></div>`;
+      }
+      if (state.etat === "pause-n8n" && email.n8n === "bloque") return `${tete}</div>${pauseBloc("n8n")}`;
+      let banner = "";
+      if (state.etat === "pause-supabase" && email.banniereSupabase) banner = `<p class="banner" data-testid="pause-supabase">${esc(email.banniereSupabase)}</p>`;
+      if (state.etat === "pause-n8n" && email.banniereN8n) banner = `<p class="banner" data-testid="pause-n8n">${esc(email.banniereN8n)}</p>`;
+      return `${tete}${lettre(email)}</div>${banner}`;
+    }
+
+    function contenu() {
+      if (state.screen === "ferme") return ecranFerme();
+      if (state.screen === "ouvert") return ecranOuvert();
+      if (state.screen === "journal") return ecranJournal();
+      if (state.screen === "carte") return ecranCarte();
+      if (state.screen === "execution") return ecranExecution();
+      if (state.screen === "schema") return ecranSchema();
+      if (state.screen === "chiffres") return ecranChiffres();
+      return ecranEmail();
+    }
+    function coquille() {
+      if (state.etat === "chargement") return squelette();
+      if (state.etat === "erreur") return erreur();
+      const inner = contenu();
+      if (state.screen === "ferme") return inner;
+      return openShell(inner);
+    }
+    function source() {
+      if (state.screen === "ferme") return "Lecture : rien. Le panneau fermé est l’état normal.";
+      if (state.screen === "ouvert") return "Le journal démarre à l’ouverture. Phrase publiée du scénario " + scenario().titre + ".";
+      if (state.screen === "journal") return "Temps réel Supabase, sur les réservations et les séances. Titre, heure, statut confirmée.";
+      if (state.screen === "carte") return "Donnée réelle de " + NOMS_TECHNO[state.techno] + ", à 15 h ce mardi 1 décembre.";
+      if (state.screen === "execution") return "Dernière exécution lue dans n8n, étape par étape. Rien n’est copié dans Supabase.";
+      if (state.screen === "schema") return "Le schéma de l’architecture. Il reste affiché si un service est en pause.";
+      if (state.screen === "chiffres") return "Semaine du 30 novembre au 6 décembre. Les pages vues restent dans Vercel, elles ne sont pas ici.";
+      return "Texte exact de cet e-mail. De : RESEND_FROM. Les adresses Decode restent des variables.";
+    }
+    function effet() {
+      if (state.etat === "chargement") return "Squelette, sans donnée inventée.";
+      if (state.etat === "erreur") return "Message et nouvel essai. La donnée déjà enregistrée ne change pas.";
+      if (state.etat === "vide" && state.screen === "chiffres") return "Toutes les valeurs sont à 0. Ce n’est pas une erreur.";
+      if (state.etat === "vide" && state.screen === "execution") return "Aucune exécution.";
+      if (state.etat === "vide") return "État vide. La donnée de démo reste dans le fichier, elle est masquée.";
+      if ((state.etat === "pause-supabase" || state.etat === "pause-n8n") && state.screen === "ferme") return "Le panneau fermé reste fermé.";
+      if (state.etat === "pause-supabase" && state.screen === "ouvert") return "Le panneau s’ouvre sur le message de pause.";
+      if (state.etat === "pause-n8n" && state.screen === "ouvert") return "Le journal des séances marche. Le bloc n8n montre la pause.";
+      if (state.etat === "pause-n8n" && state.screen === "journal") return "Le journal des séances continue.";
+      if (state.etat === "pause-supabase" && state.screen === "execution") return "Cet écran n’a pas besoin de Supabase.";
+      if (state.etat === "pause-supabase" && state.screen === "chiffres") return "Les lectures Supabase manquent. Le nombre de commandes Medusa reste lisible.";
+      if (state.etat === "pause-n8n" && state.screen === "chiffres") return "Les compteurs ne bougent plus. Les lectures directes restent.";
+      if (state.etat === "pause-n8n" && state.screen === "schema") return "Le schéma reste.";
+      if (state.etat === "pause-supabase" && state.screen === "schema") return "Le schéma reste.";
+      if (state.etat === "aucune") return "Aucune exécution. Cet état se lit sur l’exécution n8n.";
+      if (state.etat === "echec") return "Exécution en erreur. Ce qui était déjà écrit reste.";
+      if (state.etat === "pause-n8n") return "n8n est en pause.";
+      if (state.etat === "pause-supabase") return "Supabase est en pause.";
+      return "État normal. Mardi 1 décembre, 15 h, heure de Paris.";
+    }
+    function draw() {
+      scene.dataset.format = state.format;
+      scene.dataset.etat = state.etat;
+      scene.dataset.screen = state.screen;
+      scene.dataset.scenario = state.scenario;
+      choixScenario.value = state.scenario;
+      choixEcran.value = state.screen;
+      choixFormat.value = state.format;
+      choixEtat.value = state.etat;
+      document.getElementById("relecture-effet").textContent = effet();
+      document.getElementById("relecture-source").textContent = source();
+      appareil.innerHTML = coquille();
+    }
+
+    appareil.addEventListener("click", (event) => {
+      const node = event.target.closest("[data-action]");
+      if (!node || node.disabled) return;
+      if (node.dataset.action === "ouvrir") setScreen("ouvert");
+      else if (node.dataset.action === "fermer") setScreen("ferme");
+      else if (node.dataset.action === "aller") setScreen(node.dataset.ecran);
+      else if (node.dataset.action === "reessayer") setEtat("normal");
+    });
+    appareil.addEventListener("change", (event) => {
+      if (event.target.id === "choix-techno") state.techno = event.target.value;
+      else if (event.target.id === "choix-variante") state.variante = event.target.value;
+      else if (event.target.id === "choix-workflow") state.workflow = event.target.value;
+      else return;
+      draw();
+    });
+    choixScenario.addEventListener("change", () => {
+      state.scenario = choixScenario.value;
+      state.techno = DEFAUTS[state.scenario].techno;
+      state.workflow = DEFAUTS[state.scenario].workflow;
+      draw();
+    });
+    choixEcran.addEventListener("change", () => setScreen(choixEcran.value));
+    choixFormat.addEventListener("change", () => { state.format = choixFormat.value; draw(); });
+    choixEtat.addEventListener("change", () => setEtat(choixEtat.value));
+    draw();
+  </script>
+</body>
+</html>
