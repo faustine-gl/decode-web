@@ -20,4 +20,4 @@ Le scénario 1 : réserver une séance, recevoir l'e-mail, et voir la réservati
 - Des offres avec des prix, un cas client nommé.
 
 ## Prochain pas
-Les textes sont validés. Prochain pas : les maquettes du lot 0 (L0-3 architecture et L0-4 maquettes agence ; L0-4 dépend de ces textes).
+Les maquettes agence, démo et coulisses sont dessinées. Un déguisement = mots, photos, modules allumés ou non ; seul Club Ligne est construit. Prochain pas : ta relecture de ces trois maquettes. Le second déguisement n'est pas dessiné.

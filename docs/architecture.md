@@ -6,6 +6,10 @@
 
 L'app est une seule Next.js. Elle tourne sur Vercel Hobby. Les sept technos branchées sont Next.js, Supabase, Medusa (Medusa Cloud), Sanity, Resend, n8n et Docker. Docker ne fait tourner que n8n, sur la machine Oracle Always Free.
 
+## Déguisement
+
+Décision du 2026-12-01. Un déguisement est un paquet : les mots, les photos, et les modules allumés ou éteints. Le code ne cite pas son nom. Club Ligne est le seul construit. Un autre métier réutiliserait les mêmes gestes, sans page nouvelle. Il n'est pas construit ici. Le scénario 5 change le paquet publié dans Sanity. Il n'ajoute pas un second métier.
+
 Les heures ci-dessous sont en Europe/Paris. Les instants sont stockés en UTC.
 
 ## Flux

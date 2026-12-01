@@ -21,3 +21,4 @@
 - 2026-12-01 — Jusqu'au 11 décembre, personne ne fournit de prix. Les maquettes de cette vitrine n'ont pas de montant : les offres restent au parking, pour le site de l'agence le jour où Decode vendra — Faustine ne les fixe pas — on n'ajoute pas trois offres au lot 0
 - 2026-12-01 — BRIEF VALIDÉ — la propriétaire confirme le brief du 1er décembre — on ne revient pas au cadrage du 27 novembre pour le périmètre
 - 2026-12-01 — TEXTES VALIDÉS — la propriétaire confirme la promesse, les cinq scénarios et la méthode en quatre étapes — aucun prix, aucune offre, aucun client nommé
+- 2026-12-01 — AVIS : ajuster — l'architecture tient pour les 7 outils, le changement de déguisement en est absent — on garde le flux — un déguisement = mots, photos, modules allumés ou non ; seul Club Ligne est construit
