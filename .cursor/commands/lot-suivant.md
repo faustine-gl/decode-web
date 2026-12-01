@@ -14,3 +14,7 @@ Sinon, pour le lot suivant :
 5. Pose au plus 3 questions, au format A / B / C avec ta recommandation.
 
 Ne code rien.
+
+Chaque réponse, y compris si une condition manque et que tu t'arrêtes, se termine par une section « Prochaines étapes » :
+- 1 à 3 actions concrètes. Pour chacune, dis qui la fait (l'agent ou Faustine) et quelle story.
+- S'il n'y a pas de suite, écris exactement « Aucune prochaine étape pour l'instant » et pourquoi.

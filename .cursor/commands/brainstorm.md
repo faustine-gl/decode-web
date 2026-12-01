@@ -15,3 +15,7 @@ Termine par un tableau comparatif, puis **ta recommandation et pourquoi** (tu pe
 Demande-moi de choisir. Quand j'ai choisi, propose la ligne `AAAA-MM-JJ — DIRECTION CHOISIE : … — pourquoi — ce qu'on abandonne` pour decisions.md.
 
 Pas de techno, pas de code, pas de maquette.
+
+Après ce rapport, termine par une section « Prochaines étapes » :
+- 1 à 3 actions concrètes. Pour chacune, dis qui la fait (l'agent ou Faustine) et quelle story.
+- S'il n'y a pas de suite, écris exactement « Aucune prochaine étape pour l'instant » et pourquoi.

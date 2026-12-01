@@ -14,3 +14,7 @@ Interdit : approuver sans argument, diluer le verdict, finir par « mais c'est s
 Propose la ligne `AAAA-MM-JJ — AVIS : verdict — raisons` pour decisions.md. Si le verdict est `tout changer`, on revient à /brainstorm.
 
 Utilisable à tout moment : avant le brief, à chaque porte, ou dès que le projet semble dériver.
+
+Après ce rapport, termine par une section « Prochaines étapes » :
+- 1 à 3 actions concrètes. Pour chacune, dis qui la fait (l'agent ou Faustine) et quelle story.
+- S'il n'y a pas de suite, écris exactement « Aucune prochaine étape pour l'instant » et pourquoi.

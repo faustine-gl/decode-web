@@ -12,3 +12,7 @@ Réponds en 8 lignes maximum :
 Règles :
 - Pas de `BRIEF VALIDÉ` dans decisions.md : propose `/cadrer` et rien d'autre.
 - Une idée hors de la story du jour : utilise `/parking`.
+
+Après ces 8 lignes, termine par une section « Prochaines étapes » :
+- 1 à 3 actions concrètes. Pour chacune, dis qui la fait (l'agent ou Faustine) et quelle story.
+- S'il n'y a pas de suite, écris exactement « Aucune prochaine étape pour l'instant » et pourquoi.

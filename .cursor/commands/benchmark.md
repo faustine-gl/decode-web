@@ -19,3 +19,7 @@ Puis écris les **specs de référence** :
 5. Ce qui convertit, et ce qu'on évite.
 
 Termine par **3 enseignements clés** et ce qu'ils changent pour notre projet. Ne code rien.
+
+Après ce rapport, termine par une section « Prochaines étapes » :
+- 1 à 3 actions concrètes. Pour chacune, dis qui la fait (l'agent ou Faustine) et quelle story.
+- S'il n'y a pas de suite, écris exactement « Aucune prochaine étape pour l'instant » et pourquoi.
