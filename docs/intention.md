@@ -20,4 +20,4 @@ Le scénario 1 : réserver une séance, recevoir l'e-mail, et voir la réservati
 - Des offres avec des prix, un cas client nommé.
 
 ## Prochain pas
-Valider le brief, puis lancer les maquettes du lot 0.
+Textes L0-2 en relecture (`docs/textes.md`). Les maquettes attendent la ligne `TEXTES VALIDÉS`.

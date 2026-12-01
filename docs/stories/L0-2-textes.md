@@ -8,9 +8,9 @@
 La propriétaire du projet lit et valide les textes qui iront dans les maquettes.
 
 ## Critères de fin
-- [ ] La promesse de l'accueil est écrite
-- [ ] Les 5 scénarios ont chacun : douleur, ce que vit le prospect, ce qu'on voit dans les coulisses
-- [ ] La méthode en 4 étapes est écrite
+- [x] La promesse de l'accueil est écrite
+- [x] Les 5 scénarios ont chacun : douleur, ce que vit le prospect, ce qu'on voit dans les coulisses
+- [x] La méthode en 4 étapes est écrite
 - [ ] la propriétaire du projet a validé les textes (ligne dans `decisions.md`)
 
 ## Jusqu'au bout
