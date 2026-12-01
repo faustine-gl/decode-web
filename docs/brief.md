@@ -24,11 +24,9 @@ Test avant mise en ligne : 3 personnes extérieures jouent un scénario sans aid
 - 5 scénarios Club Ligne avec leurs coulisses (réserver, acheter, prospect entrant, rapport du lundi, modifier son site seul)
 - La méthode en 4 étapes et la page stack (une fiche par techno non branchée)
 - Le CTA « Réserver 30 minutes », avec des créneaux faits maison (Supabase et n8n, lot 3)
-- Éventuellement un cas client anonymisé (ou rien) : aucun client n'est cité
 
 **Dehors**
 - Les offres et les prix d'appel : Decode ne vend rien pour l'instant
-- Un cas client nommé
 - Le prêt de chaussures
 - Le calculateur de temps perdu
 - Un vrai paiement
@@ -62,7 +60,7 @@ En fiche seulement (page stack, lot 4) : Webflow, Payload, Strapi, Shopify, Squa
 Comptes à créer au lot 0 : Vercel, Supabase, Medusa Cloud, Sanity, Resend (avec domaine vérifié), Oracle.
 
 ## Assets
-- Textes de la promesse, des 5 scénarios, de la méthode et, si on le garde, du cas anonymisé : à écrire au lot 0 (L0-2).
+- Textes de la promesse, des 5 scénarios et de la méthode : à écrire au lot 0 (L0-2).
 
 ## Ce qui manque à la stack (à prévoir)
 1. La prise de rendez-vous : aucun outil de la stack ne gère un agenda tout fait. Décidé le 1/12 : créneaux faits maison avec Supabase et n8n, au lot 3.
@@ -70,9 +68,6 @@ Comptes à créer au lot 0 : Vercel, Supabase, Medusa Cloud, Sanity, Resend (ave
 3. Un seul point de panne : les 4 automatisations tiennent sur un seul serveur gratuit. Workflows exportés dans le dépôt, dernière exécution visible dans les coulisses.
 4. Pas de CRM : les prospects vont dans une table Supabase.
 5. Anti-spam : un champ piège et une limite par adresse IP dans Next.js.
-
-## Questions ouvertes
-1. Le cas client : on le garde anonymisé, ou on le retire de la V1 ? À trancher avant le 11 décembre.
 
 ## Pour plus tard
 Voir `parking.md`.

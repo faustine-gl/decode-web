@@ -17,3 +17,4 @@
 - 2026-12-01 — Pas d'offres ni de cas client nommé en V1 — Decode ne vend rien pour l'instant, et le client n'est pas cité — on abandonne les 3 offres, les prix d'appel et le cas nommé (cas anonymisé ou retiré, à trancher)
 - 2026-12-01 — Le site est une vitrine et une démo technique ; la vente se fera par le site de l'agence, et la vitrine sera peut-être achetée ensuite — d'où ni offres ni cas client nommé — on abandonne l'idée d'un site commercial
 - 2026-12-01 — Prise de rendez-vous : créneaux faits maison avec Supabase et n8n, au lot 3 — pour apprendre à la mettre en place — on abandonne Google Agenda et Cal.com
+- 2026-12-01 — Pas de cas client sur le site, retiré.

@@ -12,7 +12,6 @@ La propriétaire du projet parcourt les pages agence en mobile et en ordinateur.
 - [ ] Méthode en 4 étapes
 - [ ] Page stack et fiche techno
 - [ ] Contact, et prise de rendez-vous : choix d'un créneau, confirmation, annulation
-- [ ] Cas anonymisé, seulement s'il est gardé
 - [ ] Chaque écran en mobile et en ordinateur
 
 ## Jusqu'au bout
@@ -22,4 +21,4 @@ La propriétaire du projet parcourt les pages agence en mobile et en ordinateur.
 4. **Test** — relecture par la propriétaire du projet
 
 ## Hors de cette story
-Pas d'offres ni de prix. Pas de logo client.
+Pas d'offres ni de prix.

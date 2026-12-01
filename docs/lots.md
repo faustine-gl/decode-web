@@ -2,7 +2,7 @@
 
 <!-- Le lot 0 est toujours « maquettes et specs ». Un lot se termine par le oui de la propriétaire du projet (« LOT N FINI » dans decisions.md).
      Pas de lot suivant tant que le précédent n'est pas fini.
-     Reporté depuis la Page de cadrage du 1er décembre 2026, mis à jour le même jour (vitrine et démo technique : pas d'offres ni de cas nommé ; rendez-vous faits maison au lot 3). -->
+     Reporté depuis la Page de cadrage du 1er décembre 2026, mis à jour le même jour (vitrine et démo technique : pas d'offres ; rendez-vous faits maison au lot 3). -->
 
 Une story = un sous-agent = une branche `story/LN-XX-nom` partant de `main` = une PR. 2 PR ouvertes au maximum. Les stories sans dépendance partent en parallèle.
 
@@ -32,7 +32,7 @@ Une story = un sous-agent = une branche `story/LN-XX-nom` partant de `main` = un
 | Story | Fini quand | Dépend de |
 |---|---|---|
 | L0-1 Brief d'une page | `BRIEF VALIDÉ` daté dans decisions.md | — |
-| L0-2 Textes : promesse, 5 scénarios, méthode | Relus et validés par la propriétaire du projet | Question ouverte 1 (cas client) |
+| L0-2 Textes : promesse, 5 scénarios, méthode | Relus et validés par la propriétaire du projet | L0-1 |
 | L0-3 Architecture : flux des 7 technos, tables Supabase (dont les créneaux), 4 workflows n8n et la prise de rendez-vous | Chaque écran sait d'où vient sa donnée (`docs/architecture.md`) | L0-1 |
 | L0-4 Maquettes des pages agence | Mobile et ordinateur, états compris | L0-2 |
 | L0-5 Maquettes de la démo Club Ligne | Réservation, boutique, scénario Sanity | L0-3 |
@@ -42,7 +42,7 @@ Une story = un sous-agent = une branche `story/LN-XX-nom` partant de `main` = un
 ### Maquettes à produire
 | Zone | Écrans |
 |---|---|
-| Agence | Accueil (promesse, 5 scénarios, CTA), méthode en 4 étapes, page stack et fiche techno, contact, et prise de rendez-vous (choix d'un créneau, confirmation, annulation). Le cas anonymisé seulement s'il est gardé |
+| Agence | Accueil (promesse, 5 scénarios, CTA), méthode en 4 étapes, page stack et fiche techno, contact, et prise de rendez-vous (choix d'un créneau, confirmation, annulation) |
 | Démo Club Ligne | Entrée et choix du scénario, planning, réservation, mes séances et annulation, boutique, fiche chaussure et pointure, panier, confirmation de commande, avant et après Sanity |
 | Coulisses | Panneau fermé et ouvert, journal en direct, carte d'une techno avec sa donnée réelle, exécution n8n étape par étape, schéma des flux, chiffres de la semaine |
 | E-mails | Confirmation de réservation, rappel J-1, confirmation de commande, alerte stock bas, accusé de contact, alerte prospect, rapport du lundi, confirmation et rappel de rendez-vous |
@@ -68,7 +68,7 @@ Une story = un sous-agent = une branche `story/LN-XX-nom` partant de `main` = un
 - Objectif : un visiteur comprend ce que fait Decode, joue 2 scénarios et peut écrire via le formulaire de contact
 - Fini quand : scénarios 1 et 2, pages agence et formulaire de contact en ligne. Oui de la propriétaire du projet, puis relecture du tuteur
 - Dates : 4 au 22 janv. 2027
-- Stories (à détailler par /lot-suivant) : L2-1 Medusa Cloud et catalogue · L2-2 Fiche, panier et commande (paiement fictif) · L2-3 E-mail de commande · L2-4 Contenus agence dans Sanity (accueil, méthode, et le cas anonymisé s'il est gardé) · L2-5 Formulaire de contact (le CTA rendez-vous arrive au lot 3) · L2-6 Coulisses du scénario 2 · L2-7 Recette V1
+- Stories (à détailler par /lot-suivant) : L2-1 Medusa Cloud et catalogue · L2-2 Fiche, panier et commande (paiement fictif) · L2-3 E-mail de commande · L2-4 Contenus agence dans Sanity (accueil et méthode) · L2-5 Formulaire de contact (le CTA rendez-vous arrive au lot 3) · L2-6 Coulisses du scénario 2 · L2-7 Recette V1
 - Statut : à faire
 
 ## Lot 3 — Automatisations n8n
