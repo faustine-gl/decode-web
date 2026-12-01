@@ -20,4 +20,4 @@ Le scénario 1 : réserver une séance, recevoir l'e-mail, et voir la réservati
 - Des offres avec des prix, un cas client nommé.
 
 ## Prochain pas
-Valider le brief, puis lancer les maquettes du lot 0.
+Les textes sont validés. Prochain pas : les maquettes du lot 0 (L0-3 architecture et L0-4 maquettes agence ; L0-4 dépend de ces textes).
