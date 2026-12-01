@@ -11,3 +11,6 @@
 - 2026-12-01 — Passage à Vercel Pro ou migration pour l'usage commercial — lot budget
 - 2026-12-01 — Les 3 offres avec un prix d'appel — plus tard, quand Decode vendra
 - 2026-12-01 — Un cas client nommé, avec chiffres — plus tard, si un client accepte
+- 2026-12-01 — Prévoir dans les maquettes l'e-mail d'annulation de séance exigé par L1-4, absent des 9 e-mails de L0-6 — à trier
+- 2026-12-01 — Prévoir les écrans d'inscription et de connexion, absents de la liste d'écrans du lot 0 et exigés par L1-2 — à trier
+- 2026-12-01 — Un écran pour ajouter des créneaux de rendez-vous, à la place du jeu de données déposé au lot 3 — à trier

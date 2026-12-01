@@ -8,12 +8,12 @@
 On sait, pour chaque écran, d'où vient sa donnée et quelle techno la produit.
 
 ## Critères de fin
-- [ ] `docs/architecture.md` existe
-- [ ] Schéma des flux entre Next.js, Supabase, Medusa, Sanity, Resend, n8n et Docker
-- [ ] Tables Supabase listées (comptes, séances, réservations, prospects, créneaux de rendez-vous, compteurs)
-- [ ] Les 4 workflows n8n décrits (déclencheur, étapes, sortie)
-- [ ] La prise de rendez-vous faite maison décrite : table des créneaux, réservation, confirmation et rappel par n8n (construite au lot 3)
-- [ ] Chaque écran du lot 0 a sa source de données
+- [x] `docs/architecture.md` existe
+- [x] Schéma des flux entre Next.js, Supabase, Medusa, Sanity, Resend, n8n et Docker
+- [x] Tables Supabase listées (comptes, séances, réservations, prospects, créneaux de rendez-vous, compteurs)
+- [x] Les 4 workflows n8n décrits (déclencheur, étapes, sortie)
+- [x] La prise de rendez-vous faite maison décrite : table des créneaux, réservation, confirmation et rappel par n8n (construite au lot 3)
+- [x] Chaque écran du lot 0 a sa source de données
 
 ## Jusqu'au bout
 1. **Geste et inverse** — chaque action (réserver, commander, contacter) a son annulation décrite
