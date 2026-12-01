@@ -14,3 +14,5 @@ Au quotidien : `/cap` au début de chaque session, `/parking` dès qu'une idée 
 Après chaque weekly (notes dans Notion) : reportez les décisions dans `decisions.md` et triez le parking.
 
 Si le dépôt a déjà `_bmad-output/`, il reste le brouillon des agents. Ce qui fait foi, c'est `docs/`.
+
+Git est géré par les agents. Faustine ne touche jamais à git et ne lit pas les PR. L'agent fait lui-même les commits, la PR et la fusion une fois la story terminée et vérifiée. Il ne prévient Faustine que si quelque chose bloque ou demande sa décision.
