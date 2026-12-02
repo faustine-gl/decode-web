@@ -4,7 +4,7 @@
      Fait foi avec le brief du 1er décembre 2026. Pas de code dans cette story.
      Le brouillon `_bmad-output/planning/architecture.md` (27 novembre) ne s'applique plus. -->
 
-L'app est une seule Next.js. Elle tourne sur Vercel Hobby. Les sept technos branchées sont Next.js, Supabase, Medusa (Medusa Cloud), Sanity, Resend, n8n et Docker. Docker ne fait tourner que n8n, sur la machine Oracle Always Free.
+L'app est une seule Next.js 16, routeur App, sur Node 24. Elle tourne sur Vercel Hobby. Les sept technos branchées sont Next.js, Supabase, Medusa 2 (Docker local, pas Medusa Cloud), Sanity 6, Resend, n8n 2 et Docker. Docker fait tourner Medusa pendant le développement, et n8n. Oracle reste en attente jusqu'à la mise en ligne. Le dossier `web/` est abandonné. L'app neuve est dans `app/`.
 
 Les heures ci-dessous sont en Europe/Paris. Les instants sont stockés en UTC.
 
@@ -17,7 +17,7 @@ flowchart TB
     next[Next.js]
   end
   supabase[Supabase]
-  medusa[Medusa Cloud]
+  medusa[Medusa 2, Docker local]
   sanity[Sanity]
   resend[Resend]
   subgraph oracle [Machine Oracle Always Free]
@@ -43,7 +43,7 @@ flowchart TB
 |---|---|
 | Next.js | Pages agence, démo Club Ligne, coulisses, formulaires. Seule porte d'écriture des actions du visiteur |
 | Supabase | Comptes, séances, réservations, prospects, créneaux, compteurs, limite anti-spam. Le temps réel alimente le journal |
-| Medusa | Boutique : 6 modèles, pointures, stock, panier, commande. Sa base est celle de Medusa Cloud |
+| Medusa 2 | Boutique : 6 modèles, pointures, stock, panier, commande. Docker local pendant le développement. La question Cloud se revoit à la mise en ligne |
 | Sanity | Tous les textes et le thème que le scénario 5 modifie |
 | Resend | Tous les e-mails |
 | n8n | Les 4 workflows, plus la confirmation et le rappel de rendez-vous |
