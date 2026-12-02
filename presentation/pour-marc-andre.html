@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Decode Pro</title>
+  <style>
+    :root {
+      --paper: #f4f0e8;
+      --ink: #1c1916;
+      --accent: #3a2c24;
+      --on-accent: #f4f0e8;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Georgia, serif;
+    }
+
+    .slide {
+      display: none;
+      height: 100dvh;
+      width: 100vw;
+      padding: 7vh 7vw;
+      overflow: hidden;
+    }
+
+    .slide.on {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3.2vh;
+    }
+
+    .slide.spread {
+      justify-content: space-between;
+    }
+
+    .kicker {
+      margin: 0;
+      font-size: clamp(1.15rem, 2vw, 1.75rem);
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .huge {
+      margin: 0;
+      max-width: 16ch;
+      font-size: clamp(3.4rem, 7.4vw, 7.6rem);
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.025em;
+    }
+
+    .mid {
+      margin: 0;
+      max-width: 28ch;
+      font-size: clamp(1.55rem, 2.8vw, 2.55rem);
+      font-weight: 400;
+      line-height: 1.25;
+    }
+
+    .fine {
+      margin: 0;
+      max-width: 40ch;
+      font-size: clamp(1.1rem, 1.7vw, 1.55rem);
+      line-height: 1.35;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4vh;
+    }
+
+    .row {
+      display: grid;
+      gap: 1.3vw;
+      align-items: stretch;
+      width: 100%;
+    }
+
+    .n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .n6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .card {
+      margin: 0;
+      min-width: 0;
+      background: var(--accent);
+      color: var(--on-accent);
+      border-radius: 8px;
+      padding: 1.5rem 1.4rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.6rem;
+    }
+
+    .card p { margin: 0; }
+
+    .lead {
+      font-size: clamp(1.45rem, 2.5vw, 2.45rem);
+      font-weight: 700;
+      line-height: 1.12;
+    }
+
+    .rest,
+    .sub {
+      font-size: clamp(1.15rem, 1.7vw, 1.55rem);
+      font-weight: 400;
+      line-height: 1.3;
+    }
+
+    .num {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    @media (max-height: 800px) {
+      .slide { padding: 4.5vh 5vw; gap: 2vh; }
+      .huge { font-size: clamp(2.6rem, 6vw, 4.8rem); }
+      .card { padding: 1rem 1rem 1.15rem; gap: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck">
+    <section class="slide on" aria-label="1">
+      <p class="kicker">Decode Pro</p>
+      <h1 class="huge">Une page où il se reconnaît.</h1>
+      <p class="mid">Site vitrine pour les artistes</p>
+      <p class="fine">Faustine · pour Marc-André · 2 décembre 2026</p>
+    </section>
+
+    <section class="slide" aria-label="2">
+      <p class="kicker">L’objectif</p>
+      <h1 class="huge">Il s’y voit.</h1>
+      <div class="row n2">
+        <article class="card">
+          <p class="lead">Il signe</p>
+          <p class="rest">On fait le vrai site.</p>
+        </article>
+        <article class="card">
+          <p class="lead">Il ne signe pas</p>
+          <p class="rest">On s’arrête.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="3">
+      <p class="kicker">Premier artiste</p>
+      <h1 class="huge">Casimir Ferrer</h1>
+      <p class="mid">Peintre et sculpteur.</p>
+      <p class="fine">Albi et Saint-Juéry. Les autres viendront après, un par un.</p>
+    </section>
+
+    <section class="slide" aria-label="4">
+      <p class="kicker">L’âge</p>
+      <h1 class="huge">Pas le critère.</h1>
+      <p class="mid">On le prend quand même en compte.</p>
+      <div class="row n3">
+        <article class="card"><p class="lead">Peu de texte.</p></article>
+        <article class="card"><p class="lead">Pas de compte.</p></article>
+        <article class="card"><p class="lead">Rien à installer.</p></article>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="5">
+      <p class="kicker">Le chemin</p>
+      <div class="row n4">
+        <article class="card">
+          <p class="num">1</p>
+          <p class="lead">Je repère.</p>
+        </article>
+        <article class="card">
+          <p class="num">2</p>
+          <p class="lead">On trouve.</p>
+        </article>
+        <article class="card">
+          <p class="num">3</p>
+          <p class="lead">Je prépare.</p>
+        </article>
+        <article class="card">
+          <p class="num">4</p>
+          <p class="lead">Il tranche.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide spread" aria-label="6">
+      <p class="kicker">Le sourcing</p>
+      <div class="row n3">
+        <article class="card"><p class="lead">Je supervise.</p></article>
+        <article class="card"><p class="lead">Je peux le faire.</p></article>
+        <article class="card"><p class="lead">On l’automatise au maximum.</p></article>
+      </div>
+      <p class="fine">L’outil n’est pas choisi. Je reste dans la boucle.</p>
+    </section>
+
+    <section class="slide" aria-label="7">
+      <p class="kicker">Déjà là, en local</p>
+      <h1 class="huge">Ni haine ni oubli</h1>
+      <div class="stack">
+        <p class="mid">1989 · bronze et granit</p>
+        <p class="mid">Rond-point du Lude, Albi</p>
+      </div>
+      <p class="fine">Photo du Grand Albigeois. Pas en ligne. Il ne l’a pas encore vue.</p>
+    </section>
+
+    <section class="slide" aria-label="8">
+      <p class="kicker">Maintenant</p>
+      <div class="row n4">
+        <article class="card">
+          <p class="lead">La page qu’il voit</p>
+          <p class="sub">HTML, CSS, JavaScript</p>
+        </article>
+        <article class="card">
+          <p class="lead">Préparer</p>
+          <p class="sub">le même JavaScript, enregistré en local</p>
+        </article>
+        <article class="card">
+          <p class="lead">Sans les boutons</p>
+          <p class="sub">la même page</p>
+        </article>
+        <article class="card">
+          <p class="lead">Les tests</p>
+          <p class="sub">Playwright</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="9">
+      <p class="kicker">Pas maintenant</p>
+      <div class="row n6">
+        <article class="card"><p class="lead">La boutique.</p></article>
+        <article class="card"><p class="lead">Les prix.</p></article>
+        <article class="card"><p class="lead">L’anglais.</p></article>
+        <article class="card"><p class="lead">Instagram.</p></article>
+        <article class="card"><p class="lead">Les autres artistes.</p></article>
+        <article class="card"><p class="lead">Le vrai site, avant le oui.</p></article>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="10">
+      <p class="kicker">La suite</p>
+      <h1 class="huge">Je lui montre.</h1>
+      <div class="stack">
+        <p class="mid">Il dit s’il s’y voit.</p>
+        <p class="mid">Il signe, ou on s’arrête.</p>
+      </div>
+    </section>
+  </main>
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    let index = 0;
+
+    function show(next) {
+      index = Math.max(0, Math.min(next, slides.length - 1));
+      slides.forEach((slide, i) => slide.classList.toggle("on", i === index));
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        show(0);
+        event.preventDefault();
+        return;
+      }
+      if (
+        event.key === "ArrowRight" ||
+        event.key === "ArrowLeft" ||
+        event.key === "ArrowUp" ||
+        event.key === "ArrowDown" ||
+        event.key === " "
+      ) {
+        show(index + 1);
+        event.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>
