@@ -4,7 +4,7 @@
 
 ## Current
 
-La porte est la page de salle. Quelqu'un de connecté gère sa prochaine séance : paire, déplacer, annuler. La boutique reste : acheter, ou louer pour le prochain cours. Les coulisses restent fermées.
+La porte est la page de salle. Quelqu'un de connecté gère sa prochaine séance : paire, déplacer, annuler. La boutique reste : acheter, ou louer pour le prochain cours. La location sur une durée reste dehors. Les coulisses restent fermées.
 
 ## Source
 
