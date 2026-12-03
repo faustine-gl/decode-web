@@ -194,3 +194,23 @@ test("le survol d’une séance change le fond", async ({ page }) => {
   await seance.hover();
   await expect(seance).toHaveCSS("background-color", "rgb(243, 241, 236)");
 });
+
+test("la salle se visite sans compte, les formules n’ont pas de prix", async ({ page }) => {
+  await ecran(page, "salle");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Club Ligne");
+  await expect(page.getByTestId("login")).toHaveText("Se connecter");
+  await expect(page.getByRole("img", { name: "La salle Club Ligne, en journée." })).toBeVisible();
+  await expect(page.getByTestId("seance-publique-sortie")).toContainText("Sortie longue");
+  const offres = page.getByTestId("offres");
+  await offres.hover();
+  await expect(offres).toHaveCSS("background-color", "rgb(28, 27, 25)");
+  await offres.click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Les formules");
+  await expect(page.getByTestId("appareil")).not.toContainText("€");
+  await page.getByTestId("retour-salle").click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Club Ligne");
+  await page.getByTestId("login").click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Se connecter");
+  await page.getByTestId("retour-salle").click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Club Ligne");
+});

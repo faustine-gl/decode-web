@@ -21,4 +21,4 @@ Quelqu'un qui n'est pas connecté arrive sur une page de salle : le nom du club,
 - Des offres avec des prix, un cas client nommé.
 
 ## Prochain pas
-Les deux arrivées sont relues. La page de salle a un bouton de connexion en haut à droite et « Découvrir nos offres ». Prochain point : ce que ce bouton ouvre.
+Les deux arrivées sont relues. « Découvrir nos offres » ouvre les formules de Club Ligne, sans prix. Prochain point : le nom des formules.

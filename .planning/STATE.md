@@ -4,7 +4,7 @@
 
 ## Current
 
-Relecture depuis la base. Page de salle : connexion en haut à droite, bouton « Découvrir nos offres » (2026-12-03). Ce que le bouton ouvre n'est pas tranché.
+Relecture depuis la base. « Découvrir nos offres » ouvre les formules de Club Ligne, sans prix (2026-12-03). Les formules n'ont pas encore de nom.
 
 ## Source
 

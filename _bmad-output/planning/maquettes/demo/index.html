@@ -101,7 +101,8 @@
       color: var(--ink);
       box-shadow: inset 0 -2px 0 var(--ink);
     }
-    .qui { color: var(--muted); font-size: 14px; }
+    .qui { margin-left: auto; color: var(--muted); font-size: 14px; }
+    .login { margin-left: auto; }
     .corps { padding: 28px 20px 40px; }
     .lead { margin: 0 0 20px; max-width: 38rem; font-size: 18px; }
     .meta { color: var(--muted); font-size: 14px; }
@@ -240,6 +241,9 @@
       <label>Écran
         <select id="choix-ecran" data-testid="choix-ecran">
           <option value="entree">Entrée</option>
+          <option value="salle">Salle</option>
+          <option value="offres">Formules</option>
+          <option value="connexion">Connexion</option>
           <option value="planning">Planning</option>
           <option value="reservation">Réservation</option>
           <option value="seances">Mes séances</option>
@@ -304,6 +308,9 @@
     const JETONS = ["paper", "card", "ink", "muted", "line", "cobalt"];
     const SOURCES = {
       entree: "Lecture : Sanity, scénarios, ordre 1 à 5.",
+      salle: "Lecture : le nom du club, la photo, les séances à venir. Pas de compte.",
+      offres: "Les formules de Club Ligne. Aucun prix. Les noms ne sont pas écrits.",
+      connexion: "Le bouton de connexion. Le formulaire n’est pas sur cette page.",
       planning: "Lecture : Supabase, séances à venir. Les places se calculent.",
       reservation: "Écriture : Supabase, réservation confirmée, puis l’e-mail par Next.js.",
       seances: "Lecture : Supabase, réservations confirmées du membre.",
@@ -365,7 +372,7 @@
       return n === 1 ? "1 place" : n + " places";
     }
     function bloqueSupabase() {
-      return ["planning", "reservation", "seances", "annulation"].includes(state.screen);
+      return ["planning", "reservation", "seances", "annulation", "salle"].includes(state.screen);
     }
     function qtePanier() {
       return state.panier.reduce((sum, line) => sum + line.qte, 0);
@@ -473,6 +480,9 @@
       setScreen("apres");
     }
 
+    function enteteSalle() {
+      return `<header class="top"><button class="mark" type="button" data-action="aller" data-ecran="salle">Club Ligne</button><button class="quiet login" type="button" data-action="aller" data-ecran="connexion" data-testid="login">Se connecter</button></header>`;
+    }
     function entete() {
       const courant = {
         entree: "entree",
@@ -506,6 +516,9 @@
     }
     const TITRES = {
       entree: "Choisir un scénario",
+      salle: "Club Ligne",
+      offres: "Les formules",
+      connexion: "Se connecter",
       planning: "Planning",
       reservation: "Réservation",
       seances: "Mes séances",
@@ -537,12 +550,29 @@
       return "";
     }
     function coquille(corps) {
-      if (state.etat === "chargement") return entete() + squelette();
-      if (state.etat === "erreur") return entete() + erreur();
-      if (state.etat === "pause-supabase" && bloqueSupabase()) return entete() + pauseBloquante();
-      return entete() + flash() + banniere() + corps;
+      const tete = ["salle", "offres", "connexion"].includes(state.screen) ? enteteSalle() : entete();
+      if (state.etat === "chargement") return tete + squelette();
+      if (state.etat === "erreur") return tete + erreur();
+      if (state.etat === "pause-supabase" && bloqueSupabase()) return tete + pauseBloquante();
+      return tete + flash() + banniere() + corps;
     }
 
+    function ecranSalle() {
+      if (state.etat === "vide") {
+        return `<div class="corps"><h1>Club Ligne</h1><p class="lead" data-testid="vide">Aucune séance à venir.</p><button class="primary" type="button" data-action="aller" data-ecran="offres" data-testid="offres">Découvrir nos offres</button></div>`;
+      }
+      const rows = SEANCES.filter(future).map((item) => {
+        const meta = `${item.jour}, ${item.heure}. ${libellePlaces(places(item))}`;
+        return `<div class="slot" data-testid="seance-publique-${item.id}"><span class="when">${esc(item.heure)}</span><span><strong>${esc(item.titre)}</strong><span class="meta">${esc(meta)}</span></span></div>`;
+      }).join("");
+      return `<section class="hero"><div><div class="corps"><h1>Club Ligne</h1><button class="primary" type="button" data-action="aller" data-ecran="offres" data-testid="offres">Découvrir nos offres</button></div><div>${rows}</div></div><img src="../ligne-cours.jpg" alt="La salle Club Ligne, en journée." /></section>`;
+    }
+    function ecranOffres() {
+      return `<div class="corps"><h1>Les formules</h1><p class="lead">Les formules de Club Ligne.</p><p class="meta">Aucun prix sur cette page. Les noms ne sont pas encore écrits.</p><button class="quiet" type="button" data-action="aller" data-ecran="salle" data-testid="retour-salle">Retour</button></div>`;
+    }
+    function ecranConnexion() {
+      return `<div class="corps"><h1>Se connecter</h1><button class="quiet" type="button" data-action="aller" data-ecran="salle" data-testid="retour-salle">Retour</button></div>`;
+    }
     function ecranEntree() {
       if (state.etat === "vide") {
         return `<div class="corps"><h1>Choisir un scénario</h1><p class="lead" data-testid="vide">Aucun scénario publié.</p></div>`;
@@ -684,6 +714,9 @@
 
     const ECRANS = {
       entree: ecranEntree,
+      salle: ecranSalle,
+      offres: ecranOffres,
+      connexion: ecranConnexion,
       planning: ecranPlanning,
       reservation: ecranReservation,
       seances: ecranSeances,
