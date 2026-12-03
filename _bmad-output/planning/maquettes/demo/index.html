@@ -242,6 +242,7 @@
         <select id="choix-ecran" data-testid="choix-ecran">
           <option value="entree">Entrée</option>
           <option value="salle">Salle</option>
+          <option value="membre">Chez moi</option>
           <option value="offres">Formules</option>
           <option value="connexion">Connexion</option>
           <option value="planning">Planning</option>
@@ -309,6 +310,7 @@
     const SOURCES = {
       entree: "Lecture : Sanity, scénarios, ordre 1 à 5.",
       salle: "Lecture : le nom du club, la photo, les séances à venir. Pas de compte.",
+      membre: "La prochaine séance confirmée, puis les séances encore possibles.",
       offres: "Les formules du marché : séance d'essai, carte, abonnement. La paire est une option. Aucun prix.",
       connexion: "Le bouton de connexion. Le formulaire n’est pas sur cette page.",
       planning: "Lecture : Supabase, séances à venir. Les places se calculent.",
@@ -373,7 +375,7 @@
       return n === 1 ? "1 place" : n + " places";
     }
     function bloqueSupabase() {
-      return ["planning", "reservation", "seances", "annulation", "salle"].includes(state.screen);
+      return ["planning", "reservation", "seances", "annulation", "salle", "membre"].includes(state.screen);
     }
     function qtePanier() {
       return state.panier.reduce((sum, line) => sum + line.qte, 0);
@@ -491,7 +493,7 @@
     }
 
     function enteteSalle() {
-      return `<header class="top"><button class="mark" type="button" data-action="aller" data-ecran="salle">Club Ligne</button><button class="quiet login" type="button" data-action="aller" data-ecran="connexion" data-testid="login">Se connecter</button></header>`;
+      return `<header class="top"><button class="mark" type="button" data-action="aller" data-ecran="salle">Club Ligne</button><button class="quiet login" type="button" data-action="aller" data-ecran="membre" data-testid="login">Se connecter</button></header>`;
     }
     function entete() {
       const courant = {
@@ -500,6 +502,7 @@
         studio: "entree",
         apres: "entree",
         planning: "planning",
+        membre: "membre",
         reservation: "planning",
         seances: "seances",
         annulation: "seances",
@@ -518,7 +521,10 @@
         const current = courant === id ? ' aria-current="page"' : "";
         return `<button type="button" data-action="aller" data-ecran="${id}" data-testid="${testid}"${current}>${esc(label)}</button>`;
       }).join("");
-      return `<header class="top"><button class="mark" type="button" data-action="aller" data-ecran="planning">Club Ligne</button><nav class="nav">${nav}</nav><span class="qui">Membre de démo</span></header>`;
+      const qui = state.screen === "membre"
+        ? `<button class="quiet login" type="button" data-action="aller" data-ecran="salle" data-testid="deconnexion">Se déconnecter</button>`
+        : `<span class="qui">Membre de démo</span>`;
+      return `<header class="top"><button class="mark" type="button" data-action="aller" data-ecran="membre">Club Ligne</button><nav class="nav">${nav}</nav>${qui}</header>`;
     }
     function flash() {
       return state.flash ? `<p class="banner" data-testid="flash">${esc(state.flash)}</p>` : "";
@@ -526,6 +532,7 @@
     const TITRES = {
       entree: "Choisir un scénario",
       salle: "Club Ligne",
+      membre: "Prochaine séance",
       offres: "Les formules",
       connexion: "Se connecter",
       planning: "Planning",
@@ -566,6 +573,29 @@
       return tete + flash() + banniere() + corps;
     }
 
+    function ecranMembre() {
+      const confirmeesFutures = state.reservations
+        .filter((item) => item.statut === "confirmee")
+        .map((item) => ({ ...item, seance: seanceParId(item.seanceId) }))
+        .filter((item) => future(item.seance))
+        .sort((a, b) => Date.parse(a.seance.debut) - Date.parse(b.seance.debut));
+      const prochaine = confirmeesFutures[0];
+      const deja = new Set(confirmeesFutures.map((item) => item.seance.id));
+      const possibles = SEANCES.filter((item) => future(item) && !deja.has(item.id));
+      const blocProchaine = prochaine
+        ? `<article class="ligne" data-testid="prochaine"><span><strong>${esc(prochaine.seance.titre)}</strong><span class="meta">${esc(prochaine.seance.jour)}, ${esc(prochaine.seance.heure)}. ${prochaine.paire ? "Avec une paire" : "Sans paire"}</span></span><button class="quiet" type="button" data-action="basculer-paire" data-reservation="${prochaine.id}" data-testid="paire-${prochaine.seance.id}">${prochaine.paire ? "Retirer la paire" : "Essayer une paire"}</button></article>`
+        : `<p class="lead" data-testid="vide">Aucune séance confirmée.</p>`;
+      const rows = possibles.map((item) => {
+        const reste = places(item);
+        const meta = `${item.jour}, ${item.heure}. ${libellePlaces(reste)}`;
+        if (reste <= 0) {
+          return `<div class="slot is-full" data-testid="possible-${item.id}"><span class="when">${esc(item.heure)}</span><span><strong>${esc(item.titre)}</strong><span class="meta">${esc(meta)}</span></span></div>`;
+        }
+        return `<button class="slot" type="button" data-action="choisir-seance" data-seance="${item.id}" data-testid="possible-${item.id}"><span class="when">${esc(item.heure)}</span><span><strong>${esc(item.titre)}</strong><span class="meta">${esc(meta)}</span></span></button>`;
+      }).join("");
+      const blocPossibles = rows || `<p class="lead">Aucune séance à venir.</p>`;
+      return `<div><div class="corps"><h1>Prochaine séance</h1>${blocProchaine}</div><div class="corps"><h2>Séances possibles</h2>${blocPossibles}</div></div>`;
+    }
     function ecranSalle() {
       if (state.etat === "vide") {
         return `<div class="corps"><h1>Club Ligne</h1><p class="lead" data-testid="vide">Aucune séance à venir.</p><button class="primary" type="button" data-action="aller" data-ecran="offres" data-testid="offres">Découvrir nos offres</button></div>`;
@@ -734,6 +764,7 @@
     const ECRANS = {
       entree: ecranEntree,
       salle: ecranSalle,
+      membre: ecranMembre,
       offres: ecranOffres,
       connexion: ecranConnexion,
       planning: ecranPlanning,

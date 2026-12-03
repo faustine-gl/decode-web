@@ -236,7 +236,23 @@ test("la salle se visite sans compte, les formules n’ont pas de prix", async (
   await page.getByTestId("retour-salle").click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Club Ligne");
   await page.getByTestId("login").click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Se connecter");
-  await page.getByTestId("retour-salle").click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Prochaine séance");
+  await page.getByTestId("deconnexion").click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Club Ligne");
+});
+
+test("quelqu’un de connecté voit sa prochaine séance, puis les séances possibles", async ({ page }) => {
+  await ecran(page, "membre");
+  await expect(page.getByTestId("prochaine")).toContainText("Renfo");
+  await expect(page.getByTestId("prochaine")).toContainText("Sans paire");
+  await expect(page.getByTestId("possible-sortie")).toContainText("Sortie longue");
+  await expect(page.getByTestId("possible-simulation")).toBeVisible();
+  await expect(page.getByTestId("possible-renfo")).toHaveCount(0);
+  await expect(page.getByTestId("possible-footing")).toHaveCount(0);
+  await page.getByTestId("paire-renfo").click();
+  await expect(page.getByTestId("prochaine")).toContainText("Avec une paire");
+  await page.getByTestId("paire-renfo").click();
+  await expect(page.getByTestId("prochaine")).toContainText("Sans paire");
+  await page.getByTestId("possible-sortie").click();
+  await expect(page.getByTestId("avec-paire")).toBeVisible();
 });

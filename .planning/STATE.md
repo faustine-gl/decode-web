@@ -4,7 +4,7 @@
 
 ## Current
 
-La porte est la page de salle. Le choix de la paire se fait sur la séance, dans les deux sens.
+La porte est la page de salle. Quelqu'un de connecté arrive sur sa prochaine séance, puis les séances possibles.
 
 ## Source
 
