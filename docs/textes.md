@@ -1,6 +1,6 @@
 # Textes — lot 0
 
-Validés le 2026-12-01, parce que la ligne `TEXTES VALIDÉS` est dans `docs/decisions.md`. Aucun prix, aucune offre, aucun client nommé.
+Écrits le 2026-12-01. Relecture en cours depuis le 2026-12-03 : l'ancien « validé » ne compte plus tant que chaque bloc n'a pas été relu. Aucun prix, aucune offre, aucun client nommé.
 
 ## Promesse
 

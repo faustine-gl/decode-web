@@ -4,7 +4,7 @@
 
 ## Current
 
-Relecture depuis la base. L'idée est relue le 2026-12-03. La discussion GSD sur l'accueil est en pause. Prochain point : ce que le site n'est pas.
+Relecture depuis la base. L'idée et les limites sont relues le 2026-12-03. La discussion GSD sur l'accueil est en pause. Prochain point : la promesse.
 
 ## Source
 
