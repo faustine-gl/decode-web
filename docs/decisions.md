@@ -50,3 +50,4 @@
 - 2026-12-03 — Club Ligne a un backoffice, à côté du site du membre — les coulisses restent le journal des outils, pour plus tard — on ne les confond pas. Le premier écran n'est pas encore dessiné.
 - 2026-12-03 — Le backoffice de la salle : les séances (inscrits, déplacer, annuler) et les commandes Medusa, sans montant — salle@ligne.club entre ici, lea@ligne.club reste membre — on ne prend pas la caisse, la liste d'attente, l'appel, ni les rôles de bsport et Mindbody. Les séances sont Supabase. Les commandes sont Medusa.
 - 2026-12-03 — La porte de Club Ligne est dans `app/` — la salle, les formules, la connexion — on abandonne l'accueil vide « promesse non publiée » comme page d'arrivée. `web/` ne bouge pas.
+- 2026-12-03 — Le design de la maquette est rejeté. Les fonctionnalités relues restent — la suite visuelle est une bibliothèque de composants pour le site, pas un raffinement de cette maquette.
