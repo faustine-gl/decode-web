@@ -383,6 +383,25 @@
     function qtePanier() {
       return state.panier.reduce((sum, line) => sum + line.qte, 0);
     }
+    function prochaineReservation() {
+      return state.reservations
+        .filter((item) => item.statut === "confirmee" && future(seanceParId(item.seanceId)))
+        .sort((a, b) => Date.parse(seanceParId(a.seanceId).debut) - Date.parse(seanceParId(b.seanceId).debut))[0] || null;
+    }
+    function libellePaire(reservation) {
+      if (reservation.location) {
+        const produit = produitParId(reservation.location.produitId);
+        return "Avec " + (produit ? produit.nom : "une paire") + ", " + reservation.location.pointure;
+      }
+      return reservation.paire ? "Avec une paire" : "Sans paire";
+    }
+    function libelleLigne(ligne) {
+      if (ligne.mode !== "location") return "Achat. Quantité " + ligne.qte;
+      const reservation = state.reservations.find((item) => item.id === ligne.reservationId);
+      const seance = reservation ? seanceParId(reservation.seanceId) : null;
+      const cours = seance ? " pour " + seance.titre + ", " + seance.jour : "";
+      return "Location" + cours + ". Quantité " + ligne.qte;
+    }
     function encre(jeton) {
       return ["ink", "muted", "cobalt"].includes(jeton) ? "card" : "ink";
     }
@@ -427,6 +446,7 @@
       const seance = seanceParId(reservation.seanceId);
       if (!seance || !future(seance)) return;
       reservation.paire = !reservation.paire;
+      if (!reservation.paire) reservation.location = null;
       state.flash = reservation.paire ? "Paire ajoutée pour ce cours." : "Paire retirée. Le cours reste.";
       draw();
     }
@@ -464,6 +484,8 @@
       const produit = produitParId(state.produitId);
       const geste = mode === "location" ? "location" : "achat";
       if (!produit || !state.pointure) return;
+      const cours = geste === "location" ? prochaineReservation() : null;
+      if (geste === "location" && !cours) return;
       const stock = produit.stocks[state.pointure];
       if (!stock) return;
       const pris = state.panier
@@ -472,7 +494,7 @@
       if (pris + 1 > stock) return;
       const ligne = state.panier.find((item) => item.produitId === produit.id && item.pointure === state.pointure && item.mode === geste);
       if (ligne) ligne.qte += 1;
-      else state.panier.push({ produitId: produit.id, pointure: state.pointure, qte: 1, mode: geste });
+      else state.panier.push({ produitId: produit.id, pointure: state.pointure, qte: 1, mode: geste, reservationId: cours ? cours.id : "" });
       setScreen("panier");
     }
     function retirer(produitId, pointure, mode) {
@@ -489,7 +511,14 @@
         const produit = produitParId(ligne.produitId);
         if (!produit || produit.stocks[ligne.pointure] < ligne.qte) return;
       }
-      for (const ligne of state.panier) produitParId(ligne.produitId).stocks[ligne.pointure] -= ligne.qte;
+      for (const ligne of state.panier) {
+        produitParId(ligne.produitId).stocks[ligne.pointure] -= ligne.qte;
+        if (ligne.mode !== "location") continue;
+        const reservation = state.reservations.find((item) => item.id === ligne.reservationId && item.statut === "confirmee");
+        if (!reservation) continue;
+        reservation.paire = true;
+        reservation.location = { produitId: ligne.produitId, pointure: ligne.pointure };
+      }
       state.commande = {
         id: "CL-" + state.numero,
         lignes: state.panier.map((ligne) => ({ ...ligne })),
@@ -502,7 +531,16 @@
     }
     function annulerCommande() {
       if (!state.commande || state.commande.statut !== "payee") return;
-      for (const ligne of state.commande.lignes) produitParId(ligne.produitId).stocks[ligne.pointure] += ligne.qte;
+      for (const ligne of state.commande.lignes) {
+        produitParId(ligne.produitId).stocks[ligne.pointure] += ligne.qte;
+        if (ligne.mode !== "location") continue;
+        const reservation = state.reservations.find((item) => item.id === ligne.reservationId);
+        if (!reservation || !reservation.location) continue;
+        if (reservation.location.produitId === ligne.produitId && reservation.location.pointure === ligne.pointure) {
+          reservation.location = null;
+          reservation.paire = false;
+        }
+      }
       state.commande.statut = "annulee";
       state.flash = "Commande annulée. Le stock de chaque pointure est revenu.";
       draw();
@@ -607,7 +645,7 @@
       const deja = new Set(confirmeesFutures.map((item) => item.seance.id));
       const possibles = SEANCES.filter((item) => future(item) && !deja.has(item.id));
       const blocProchaine = prochaine
-        ? `<article class="ligne" data-testid="prochaine"><span><strong>${esc(prochaine.seance.titre)}</strong><span class="meta">${esc(prochaine.seance.jour)}, ${esc(prochaine.seance.heure)}. ${prochaine.paire ? "Avec une paire" : "Sans paire"}</span></span><span class="actions"><button class="quiet" type="button" data-action="basculer-paire" data-reservation="${prochaine.id}" data-testid="paire-${prochaine.seance.id}">${prochaine.paire ? "Retirer la paire" : "Essayer une paire"}</button><button class="quiet" type="button" data-action="ouvrir-deplacer" data-reservation="${prochaine.id}" data-testid="deplacer">Déplacer</button><button class="quiet" type="button" data-action="ouvrir-annulation" data-reservation="${prochaine.id}" data-retour="membre" data-testid="annuler-prochaine">Annuler</button></span></article>`
+        ? `<article class="ligne" data-testid="prochaine"><span><strong>${esc(prochaine.seance.titre)}</strong><span class="meta">${esc(prochaine.seance.jour)}, ${esc(prochaine.seance.heure)}. ${esc(libellePaire(prochaine))}</span></span><span class="actions"><button class="quiet" type="button" data-action="basculer-paire" data-reservation="${prochaine.id}" data-testid="paire-${prochaine.seance.id}">${prochaine.paire ? "Retirer la paire" : "Essayer une paire"}</button><button class="quiet" type="button" data-action="ouvrir-deplacer" data-reservation="${prochaine.id}" data-testid="deplacer">Déplacer</button><button class="quiet" type="button" data-action="ouvrir-annulation" data-reservation="${prochaine.id}" data-retour="membre" data-testid="annuler-prochaine">Annuler</button></span></article>`
         : `<p class="lead" data-testid="vide">Aucune séance confirmée.</p>`;
       const rows = possibles.map((item) => {
         const reste = places(item);
@@ -750,9 +788,14 @@
       }).join("");
       const stockChoisi = state.pointure ? produit.stocks[state.pointure] : null;
       const ajoutInactif = !state.pointure || stockChoisi <= 0;
+      const cours = prochaineReservation();
+      const locationInactif = ajoutInactif || !cours;
       const epuisee = POINTURES.find((pointure) => produit.stocks[pointure] === 0);
       const vide = state.etat === "vide" && epuisee ? `<p class="meta" data-testid="vide">Pointure ${epuisee}, stock 0. La variante est inactive.</p>` : "";
-      return `<div class="corps"><div class="fiche"><img class="photo" src="${produit.img}" alt="${esc(produit.alt)}" /><div class="fiche-copy"><h1>${esc(produit.nom)}</h1><p class="lead">Choisissez une pointure, puis louez ou achetez.</p>${vide}<div class="pointures" data-testid="pointures">${tailles}</div><div class="actions"><button class="primary" type="button" data-action="ajouter" data-mode="achat" data-testid="ajouter"${ajoutInactif ? " disabled" : ""}>Acheter</button><button class="quiet" type="button" data-action="ajouter" data-mode="location" data-testid="louer"${ajoutInactif ? " disabled" : ""}>Louer</button></div></div></div></div>`;
+      const attache = cours
+        ? `<p class="meta" data-testid="location-cours">Louer l’attache au prochain cours : ${esc(seanceParId(cours.seanceId).titre)}, ${esc(seanceParId(cours.seanceId).jour)}.</p>`
+        : `<p class="meta" data-testid="location-sans-cours">La location suit le prochain cours. Aucune séance confirmée.</p>`;
+      return `<div class="corps"><div class="fiche"><img class="photo" src="${produit.img}" alt="${esc(produit.alt)}" /><div class="fiche-copy"><h1>${esc(produit.nom)}</h1><p class="lead">Choisissez une pointure, puis louez ou achetez.</p>${vide}${attache}<div class="pointures" data-testid="pointures">${tailles}</div><div class="actions"><button class="primary" type="button" data-action="ajouter" data-mode="achat" data-testid="ajouter"${ajoutInactif ? " disabled" : ""}>Acheter</button><button class="quiet" type="button" data-action="ajouter" data-mode="location" data-testid="louer"${locationInactif ? " disabled" : ""}>Louer</button></div></div></div></div>`;
     }
     function ecranPanier() {
       if (state.etat === "vide" || !state.panier.length) {
@@ -760,8 +803,7 @@
       }
       const rows = state.panier.map((ligne) => {
         const produit = produitParId(ligne.produitId);
-        const geste = ligne.mode === "location" ? "Location" : "Achat";
-        return `<div class="ligne" data-testid="ligne-${ligne.produitId}-${ligne.pointure}-${ligne.mode}"><span><strong>${esc(produit.nom)}, pointure ${esc(ligne.pointure)}</strong><span class="meta">${geste}. Quantité ${ligne.qte}</span></span><button class="quiet" type="button" data-action="retirer" data-produit="${ligne.produitId}" data-pointure="${ligne.pointure}" data-mode="${ligne.mode}" data-testid="retirer-${ligne.produitId}-${ligne.pointure}">Retirer</button></div>`;
+        return `<div class="ligne" data-testid="ligne-${ligne.produitId}-${ligne.pointure}-${ligne.mode}"><span><strong>${esc(produit.nom)}, pointure ${esc(ligne.pointure)}</strong><span class="meta">${esc(libelleLigne(ligne))}</span></span><button class="quiet" type="button" data-action="retirer" data-produit="${ligne.produitId}" data-pointure="${ligne.pointure}" data-mode="${ligne.mode}" data-testid="retirer-${ligne.produitId}-${ligne.pointure}">Retirer</button></div>`;
       }).join("");
       return `<div><div class="corps"><h1>Panier</h1><p class="lead">La commande confirme sans carte.</p></div><div>${rows}</div><div class="corps"><button class="primary" type="button" data-action="commander" data-testid="commander">Commander</button></div></div>`;
     }
@@ -771,8 +813,7 @@
       }
       const lignes = state.commande.lignes.map((ligne) => {
         const produit = produitParId(ligne.produitId);
-        const geste = ligne.mode === "location" ? "Location" : "Achat";
-        return `<div class="ligne"><span><strong>${esc(produit.nom)}, pointure ${esc(ligne.pointure)}</strong><span class="meta">${geste}. Quantité ${ligne.qte}</span></span></div>`;
+        return `<div class="ligne"><span><strong>${esc(produit.nom)}, pointure ${esc(ligne.pointure)}</strong><span class="meta">${esc(libelleLigne(ligne))}</span></span></div>`;
       }).join("");
       const annulee = state.commande.statut === "annulee";
       const titre = annulee ? "Commande annulée" : "Commande confirmée";

@@ -42,3 +42,4 @@
 - 2026-12-03 — Sur la séance confirmée : annuler, ou déplacer vers une autre séance. Garder la séance est le retour. La place ancienne revient. La paire suit le déplacement.
 - 2026-12-03 — Les coulisses se regardent après — la page de salle, la page connectée et la gestion de séance sont relues d'abord — on ne les ouvre pas maintenant.
 - 2026-12-03 — La boutique reste dans Club Ligne. Sur une fiche, on loue ou on achète, sans prix — on n'enlève pas la boutique. Le paiement de la démo reste fictif.
+- 2026-12-03 — La location est pour le prochain cours — c'est l'essai pendant le cours — on ne la traite pas comme une paire emportée. La location sur une durée n'est pas tranchée.

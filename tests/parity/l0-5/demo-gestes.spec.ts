@@ -121,8 +121,9 @@ test("louer une pointure, la retirer, puis annuler la location", async ({ page }
   const louer = page.getByTestId("louer");
   await louer.hover();
   await expect(louer).toHaveCSS("border-color", "rgb(28, 27, 25)");
+  await expect(page.getByTestId("location-cours")).toContainText("Renfo");
   await louer.click();
-  await expect(page.getByTestId("ligne-route-42-location")).toContainText("Location");
+  await expect(page.getByTestId("ligne-route-42-location")).toContainText("Location pour Renfo");
   await page.getByTestId("retirer-route-42").click();
   await expect(page.getByTestId("vide")).toHaveText("Le panier est vide.");
   await page.getByTestId("nav-boutique").click();
@@ -131,9 +132,21 @@ test("louer une pointure, la retirer, puis annuler la location", async ({ page }
   await page.getByTestId("louer").click();
   await page.getByTestId("commander").click();
   await expect(page.getByTestId("numero-commande")).toContainText("Paiement fictif");
-  await expect(page.getByText("Location")).toBeVisible();
+  await expect(page.getByText("Location pour Renfo")).toBeVisible();
+  await ecran(page, "membre");
+  await expect(page.getByTestId("prochaine")).toContainText("Avec Route, 42");
+  await ecran(page, "confirmation");
   await page.getByTestId("annuler-commande").click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Commande annulée");
+  await ecran(page, "membre");
+  await expect(page.getByTestId("prochaine")).toContainText("Sans paire");
+  await page.getByTestId("annuler-prochaine").click();
+  await page.getByTestId("confirmer-annulation").click();
+  await ecran(page, "fiche");
+  await page.getByTestId("pointure-42").click();
+  await expect(page.getByTestId("louer")).toBeDisabled();
+  await expect(page.getByTestId("ajouter")).toBeEnabled();
+  await expect(page.getByTestId("location-sans-cours")).toBeVisible();
 });
 
 test("le scénario Sanity passe du jeton publié au jeton enregistré", async ({ page }) => {
