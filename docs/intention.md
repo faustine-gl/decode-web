@@ -15,10 +15,10 @@ Relu le 2026-12-03.
 Quelqu'un qui n'est pas connecté arrive sur une page de salle : le nom du club, la photo de la salle, les prochaines séances visibles sans compte, un bouton de connexion en haut à droite, et un bouton « Découvrir nos offres ». Quelqu'un de connecté arrive sur sa prochaine séance, et en dessous les séances encore possibles. Ensuite il se balade. Pas de menu de scénarios.
 
 ## Pour plus tard
-- Le prêt de chaussures.
+- Le prêt de chaussures : repris le 2026-12-03, c'est le concept du club.
 - Le calculateur de temps perdu (diagnostic interactif).
 - Un vrai paiement.
 - Des offres avec des prix, un cas client nommé.
 
 ## Prochain pas
-Les deux arrivées sont relues. « Découvrir nos offres » ouvre les formules de Club Ligne, sans prix. Prochain point : le nom des formules.
+« Découvrir nos offres » ouvre les formules de Club Ligne : séance d'essai, carte de séances, abonnement. Chacune inclut une paire pendant le cours. Aucun prix.

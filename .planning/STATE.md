@@ -4,7 +4,7 @@
 
 ## Current
 
-Relecture depuis la base. « Découvrir nos offres » ouvre les formules de Club Ligne, sans prix (2026-12-03). Les formules n'ont pas encore de nom.
+Relecture depuis la base. Le concept est l'essai d'une paire pendant le cours (2026-12-03). Formules : séance d'essai, carte, abonnement. Sans prix.
 
 ## Source
 

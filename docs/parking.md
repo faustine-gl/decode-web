@@ -4,7 +4,7 @@
      Après chaque weekly, trier : → lot N (et décision datée), → plus tard (brief), → jetée.
      Format : - AAAA-MM-JJ — l'idée — à trier -->
 
-- 2026-12-01 — Le prêt de chaussures dans la démo Club Ligne — plus tard (la boutique vend en V1)
+- 2026-12-01 — Le prêt de chaussures dans la démo Club Ligne — repris le 2026-12-03 : c'est le concept, une paire pendant le cours.
 - 2026-12-01 — Le calculateur de temps perdu (diagnostic interactif) — plus tard, après la V1
 - 2026-12-01 — Un vrai paiement dans la boutique — plus tard
 - 2026-12-01 — Cloudflare Turnstile contre le spam — à trier (en attendant : champ piège et limite par IP)

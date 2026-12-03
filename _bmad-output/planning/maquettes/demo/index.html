@@ -309,7 +309,7 @@
     const SOURCES = {
       entree: "Lecture : Sanity, scénarios, ordre 1 à 5.",
       salle: "Lecture : le nom du club, la photo, les séances à venir. Pas de compte.",
-      offres: "Les formules de Club Ligne. Aucun prix. Les noms ne sont pas écrits.",
+      offres: "Les formules du marché : séance d'essai, carte, abonnement. Une paire pendant le cours. Aucun prix.",
       connexion: "Le bouton de connexion. Le formulaire n’est pas sur cette page.",
       planning: "Lecture : Supabase, séances à venir. Les places se calculent.",
       reservation: "Écriture : Supabase, réservation confirmée, puis l’e-mail par Next.js.",
@@ -568,7 +568,13 @@
       return `<section class="hero"><div><div class="corps"><h1>Club Ligne</h1><button class="primary" type="button" data-action="aller" data-ecran="offres" data-testid="offres">Découvrir nos offres</button></div><div>${rows}</div></div><img src="../ligne-cours.jpg" alt="La salle Club Ligne, en journée." /></section>`;
     }
     function ecranOffres() {
-      return `<div class="corps"><h1>Les formules</h1><p class="lead">Les formules de Club Ligne.</p><p class="meta">Aucun prix sur cette page. Les noms ne sont pas encore écrits.</p><button class="quiet" type="button" data-action="aller" data-ecran="salle" data-testid="retour-salle">Retour</button></div>`;
+      const lignes = [
+        ["Séance d'essai", "Un cours. Une paire à essayer pendant le cours."],
+        ["Carte de séances", "Plusieurs cours. Une paire à chaque cours."],
+        ["Abonnement", "Les cours de la salle. Une paire à chaque cours."]
+      ];
+      const rows = lignes.map(([nom, texte]) => `<article class="slot" data-testid="formule-${nom.split(" ")[0].toLowerCase()}"><span><strong>${esc(nom)}</strong><span class="meta">${esc(texte)}</span></span></article>`).join("");
+      return `<div class="corps"><h1>Les formules</h1><p class="lead">Les formules de Club Ligne. Une paire pendant le cours.</p><div>${rows}</div><div class="actions"><button class="quiet" type="button" data-action="aller" data-ecran="salle" data-testid="retour-salle">Retour</button></div></div>`;
     }
     function ecranConnexion() {
       return `<div class="corps"><h1>Se connecter</h1><button class="quiet" type="button" data-action="aller" data-ecran="salle" data-testid="retour-salle">Retour</button></div>`;
