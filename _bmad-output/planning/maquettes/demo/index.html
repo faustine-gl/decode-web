@@ -217,6 +217,15 @@
     .encre-card { color: var(--card); }
     .encre-ink { color: var(--ink); }
     .studio { display: grid; gap: 16px; max-width: 28rem; }
+    .studio input {
+      min-height: 48px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--card);
+    }
+    .studio input:hover { border-color: var(--ink); }
+    .session { margin-left: auto; display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 14px; }
     #scene[data-format="telephone"] .hero,
     #scene[data-format="telephone"] .fiche { grid-template-columns: 1fr; }
     #scene[data-format="telephone"] .hero img { order: -1; min-height: 200px; height: 220px; }
@@ -314,7 +323,7 @@
       membre: "La prochaine séance confirmée, puis les séances encore possibles.",
       deplacer: "Choisir une autre séance. L’ancienne place revient.",
       offres: "Les formules du marché : séance d'essai, carte, abonnement. La paire est une option. Aucun prix.",
-      connexion: "Le bouton de connexion. Le formulaire n’est pas sur cette page.",
+      connexion: "Un e-mail déjà connu entre. Pas de mot de passe. Un e-mail inconnu reste dehors.",
       planning: "Lecture : Supabase, séances à venir. Les places se calculent.",
       reservation: "Écriture : Supabase, réservation confirmée, puis l’e-mail par Next.js.",
       seances: "Lecture : Supabase, réservations confirmées du membre.",
@@ -349,6 +358,9 @@
       commande: null,
       numero: 1042,
       flash: "",
+      email: "",
+      loginErreur: "",
+      compte: "",
       publie: "cobalt",
       enregistre: "cobalt",
       brouillon: "cobalt",
@@ -554,7 +566,7 @@
     }
 
     function enteteSalle() {
-      return `<header class="top"><button class="mark" type="button" data-action="aller" data-ecran="salle">Club Ligne</button><button class="quiet login" type="button" data-action="aller" data-ecran="membre" data-testid="login">Se connecter</button></header>`;
+      return `<header class="top"><button class="mark" type="button" data-action="aller" data-ecran="salle">Club Ligne</button><button class="quiet login" type="button" data-action="aller" data-ecran="connexion" data-testid="login">Se connecter</button></header>`;
     }
     function entete() {
       const courant = {
@@ -582,9 +594,10 @@
         const current = courant === id ? ' aria-current="page"' : "";
         return `<button type="button" data-action="aller" data-ecran="${id}" data-testid="${testid}"${current}>${esc(label)}</button>`;
       }).join("");
+      const identite = state.compte || "Membre de démo";
       const qui = state.screen === "membre"
-        ? `<button class="quiet login" type="button" data-action="aller" data-ecran="salle" data-testid="deconnexion">Se déconnecter</button>`
-        : `<span class="qui">Membre de démo</span>`;
+        ? `<span class="session"><span data-testid="compte">${esc(identite)}</span><button class="quiet" type="button" data-action="deconnexion" data-testid="deconnexion">Se déconnecter</button></span>`
+        : `<span class="qui">${esc(identite)}</span>`;
       return `<header class="top"><button class="mark" type="button" data-action="aller" data-ecran="membre">Club Ligne</button><nav class="nav">${nav}</nav>${qui}</header>`;
     }
     function flash() {
@@ -677,8 +690,35 @@
       const rows = lignes.map(([nom, texte]) => `<article class="slot" data-testid="formule-${nom.split(" ")[0].toLowerCase()}"><span><strong>${esc(nom)}</strong><span class="meta">${esc(texte)}</span></span></article>`).join("");
       return `<div class="corps"><h1>Les formules</h1><p class="lead">Les formules de Club Ligne.</p><div>${rows}</div><p class="meta" data-testid="option-paire">Essayer une paire pendant le cours est une option. Le cours se fait aussi sans paire.</p><div class="actions"><button class="quiet" type="button" data-action="aller" data-ecran="salle" data-testid="retour-salle">Retour</button></div></div>`;
     }
+    function entrer() {
+      const champ = document.getElementById("email");
+      if (champ) state.email = champ.value;
+      const saisi = state.email.trim().toLowerCase();
+      if (!saisi) {
+        state.loginErreur = "Indiquez un e-mail.";
+        draw();
+        return;
+      }
+      if (saisi !== "lea@ligne.club") {
+        state.loginErreur = "Cet e-mail n’est pas un compte du club.";
+        draw();
+        return;
+      }
+      state.compte = saisi;
+      state.email = "";
+      state.loginErreur = "";
+      setScreen("membre", true);
+    }
+    function deconnexion() {
+      state.compte = "";
+      state.email = "";
+      state.loginErreur = "";
+      setScreen("salle");
+    }
     function ecranConnexion() {
-      return `<div class="corps"><h1>Se connecter</h1><button class="quiet" type="button" data-action="aller" data-ecran="salle" data-testid="retour-salle">Retour</button></div>`;
+      const erreur = state.loginErreur ? `<p class="meta" role="alert" data-testid="login-erreur">${esc(state.loginErreur)}</p>` : "";
+      const inactif = state.email.trim() ? "" : " disabled";
+      return `<div class="corps"><h1>Se connecter</h1><p class="lead">Un e-mail déjà connu entre. Pas de mot de passe.</p><form class="studio" data-testid="form-login"><label>E-mail <input id="email" type="email" autocomplete="off" value="${esc(state.email)}" data-testid="email" /></label>${erreur}<p class="meta">Compte de démo : lea@ligne.club</p><div class="actions"><button class="primary" type="button" data-action="entrer" data-testid="entrer"${inactif}>Entrer</button><button class="quiet" type="button" data-action="aller" data-ecran="salle" data-testid="retour-salle">Retour</button></div></form></div>`;
     }
     function ecranEntree() {
       if (state.etat === "vide") {
@@ -898,6 +938,8 @@
       else if (action === "ouvrir-deplacer") ouvrirDeplacer(node.dataset.reservation);
       else if (action === "confirmer-deplacer") confirmerDeplacer(node.dataset.seance);
       else if (action === "retour-gestion") setScreen(state.retour || "seances");
+      else if (action === "entrer") entrer();
+      else if (action === "deconnexion") deconnexion();
       else if (action === "confirmer-annulation") confirmerAnnulation();
       else if (action === "ouvrir-fiche") {
         state.produitId = node.dataset.produit;
@@ -918,6 +960,15 @@
     }
 
     appareil.addEventListener("click", onClick);
+    appareil.addEventListener("input", (event) => {
+      if (event.target.id !== "email") return;
+      state.email = event.target.value;
+      state.loginErreur = "";
+      const bouton = document.getElementById("entrer") || appareil.querySelector("[data-testid='entrer']");
+      if (bouton) bouton.disabled = !state.email.trim();
+      const alerte = appareil.querySelector("[data-testid='login-erreur']");
+      if (alerte) alerte.remove();
+    });
     appareil.addEventListener("change", (event) => {
       if (event.target.id === "jeton") state.brouillon = event.target.value;
     });

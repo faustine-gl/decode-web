@@ -44,3 +44,4 @@
 - 2026-12-03 — La boutique reste dans Club Ligne. Sur une fiche, on loue ou on achète, sans prix — on n'enlève pas la boutique. Le paiement de la démo reste fictif.
 - 2026-12-03 — La location est pour le prochain cours — c'est l'essai pendant le cours — on ne la traite pas comme une paire emportée. La location sur une durée n'est pas tranchée.
 - 2026-12-03 — La location sur une durée reste dehors — ce n'est pas l'essai pendant le cours — on ne l'ajoute pas à cette vitrine.
+- 2026-12-03 — Se connecter ouvre une simulation : un e-mail déjà connu entre, sans mot de passe. Un e-mail inconnu reste dehors — lea@ligne.club est le compte de démo — on n'entre plus directement sur la page du membre.

@@ -272,9 +272,29 @@ test("la salle se visite sans compte, les formules n’ont pas de prix", async (
   await page.getByTestId("retour-salle").click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Club Ligne");
   await page.getByTestId("login").click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Se connecter");
+  await page.getByTestId("retour-salle").click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Club Ligne");
+});
+
+test("un e-mail connu entre, un e-mail inconnu reste dehors", async ({ page }) => {
+  await page.getByTestId("login").click();
+  const entrer = page.getByTestId("entrer");
+  await expect(entrer).toBeDisabled();
+  await page.getByTestId("email").fill("autre@exemple.fr");
+  await expect(entrer).toBeEnabled();
+  await entrer.hover();
+  await expect(entrer).toHaveCSS("background-color", "rgb(28, 27, 25)");
+  await entrer.click();
+  await expect(page.getByTestId("login-erreur")).toHaveText("Cet e-mail n’est pas un compte du club.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Se connecter");
+  await page.getByTestId("email").fill("lea@ligne.club");
+  await page.getByTestId("entrer").click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Prochaine séance");
+  await expect(page.getByTestId("compte")).toHaveText("lea@ligne.club");
   await page.getByTestId("deconnexion").click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Club Ligne");
+  await expect(page.getByTestId("login")).toBeVisible();
 });
 
 test("quelqu’un de connecté voit sa prochaine séance, puis les séances possibles", async ({ page }) => {
