@@ -43,7 +43,7 @@ Une story = un sous-agent = une branche `story/LN-XX-nom` partant de `main` = un
 | Zone | Écrans |
 |---|---|
 | Agence | Accueil (promesse, 5 scénarios, voir la démo), méthode en 3 étapes, page stack et fiche techno, contact |
-| Démo Club Ligne | Entrée et choix du scénario, planning, réservation, mes séances et annulation, boutique, fiche chaussure et pointure, panier, confirmation de commande, avant et après Sanity |
+| Démo Club Ligne | Page de salle, planning, réservation avec ou sans paire, mes séances et annulation, boutique, fiche chaussure et pointure, panier, confirmation de commande, avant et après Sanity |
 | Coulisses | Panneau fermé et ouvert, journal en direct, carte d'une techno avec sa donnée réelle, exécution n8n étape par étape, schéma des flux, chiffres de la semaine |
 | E-mails | Confirmation de réservation, rappel J-1, confirmation de commande, alerte stock bas, accusé de contact, alerte prospect, rapport du lundi, confirmation et rappel de rendez-vous |
 | États | Vide, chargement, erreur, service en pause (Supabase ou n8n) |

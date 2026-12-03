@@ -327,7 +327,7 @@
     const PHRASE_N8N = "n8n est en pause. La machine Oracle ou Docker ne répond pas.";
 
     const state = {
-      screen: "entree",
+      screen: "salle",
       format: "ordinateur",
       etat: "normal",
       suite: "",
@@ -509,7 +509,6 @@
         confirmation: "panier"
       }[state.screen];
       const liens = [
-        ["entree", "Scénarios", "nav-entree"],
         ["planning", "Planning", "nav-planning"],
         ["seances", "Mes séances", "nav-seances"],
         ["boutique", "Boutique", "nav-boutique"],
@@ -519,7 +518,7 @@
         const current = courant === id ? ' aria-current="page"' : "";
         return `<button type="button" data-action="aller" data-ecran="${id}" data-testid="${testid}"${current}>${esc(label)}</button>`;
       }).join("");
-      return `<header class="top"><button class="mark" type="button" data-action="aller" data-ecran="entree">Club Ligne</button><nav class="nav">${nav}</nav><span class="qui">Membre de démo</span></header>`;
+      return `<header class="top"><button class="mark" type="button" data-action="aller" data-ecran="planning">Club Ligne</button><nav class="nav">${nav}</nav><span class="qui">Membre de démo</span></header>`;
     }
     function flash() {
       return state.flash ? `<p class="banner" data-testid="flash">${esc(state.flash)}</p>` : "";

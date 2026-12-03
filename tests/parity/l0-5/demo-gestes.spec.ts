@@ -34,6 +34,7 @@ async function etat(page: Page, id: string) {
 }
 
 test("réserver une séance, puis l’annuler", async ({ page }) => {
+  await ecran(page, "entree");
   await page.getByTestId("scenario-reserver").click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Planning");
   await expect(page.getByTestId("places-sortie")).toContainText("2 places");
@@ -70,6 +71,7 @@ test("réserver une séance, puis l’annuler", async ({ page }) => {
 });
 
 test("commander une pointure, puis annuler la commande", async ({ page }) => {
+  await ecran(page, "entree");
   await page.getByTestId("scenario-acheter").click();
   for (const id of ["route", "force", "piste", "sentier", "tempo", "relais"]) {
     await expect(page.getByTestId(`tuile-${id}`)).toBeVisible();
@@ -112,6 +114,7 @@ test("commander une pointure, puis annuler la commande", async ({ page }) => {
 });
 
 test("le scénario Sanity passe du jeton publié au jeton enregistré", async ({ page }) => {
+  await ecran(page, "entree");
   await page.getByTestId("scenario-apparence").click();
   await expect(page.getByTestId("bandeau")).toHaveAttribute("data-jeton", "cobalt");
   await page.getByTestId("ouvrir-studio").click();
@@ -128,6 +131,7 @@ test("le scénario Sanity passe du jeton publié au jeton enregistré", async ({
 });
 
 test("les scénarios 3 et 4 restent sur l’entrée", async ({ page }) => {
+  await ecran(page, "entree");
   await expect(page.getByTestId("scenario-reserver")).toContainText("Réserver une séance");
   await expect(page.getByTestId("scenario-acheter")).toContainText("Acheter à la boutique");
   await expect(page.getByTestId("scenario-prospect")).toContainText("Un prospect qui ne se perd plus");
@@ -203,6 +207,14 @@ test("le survol d’une séance change le fond", async ({ page }) => {
   const seance = page.getByTestId("seance-sortie");
   await seance.hover();
   await expect(seance).toHaveCSS("background-color", "rgb(243, 241, 236)");
+});
+
+test("la porte est la page de salle, pas le menu des scénarios", async ({ page }) => {
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Club Ligne");
+  await expect(page.getByTestId("login")).toBeVisible();
+  await expect(page.getByTestId("offres")).toBeVisible();
+  await expect(page.getByTestId("scenario-reserver")).toHaveCount(0);
+  await expect(page.getByTestId("nav-entree")).toHaveCount(0);
 });
 
 test("la salle se visite sans compte, les formules n’ont pas de prix", async ({ page }) => {

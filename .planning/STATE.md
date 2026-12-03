@@ -4,7 +4,7 @@
 
 ## Current
 
-Le cours se fait sans paire. Sur la séance, on peut prendre une paire ou la retirer, tant que le cours n'a pas commencé.
+La porte est la page de salle. Le choix de la paire se fait sur la séance, dans les deux sens.
 
 ## Source
 

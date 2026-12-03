@@ -37,3 +37,4 @@
 - 2026-12-03 — Le concept de Club Ligne est l'essai de baskets pendant le cours — c'est le déguisement — on reprend le prêt de chaussures sorti au parking le 2026-12-01. Les formules suivent le marché, sans prix : séance d'essai, carte de séances, abonnement. Chaque formule inclut une paire pendant le cours.
 - 2026-12-03 — Le cours se fait sans paire. Essayer une paire pendant le cours est une option en plus — on abandonne l'idée que chaque formule inclut une paire.
 - 2026-12-03 — L'option se choisit sur la séance, dans les deux sens : prendre une paire, ou ne pas en prendre, y compris après la réservation tant que le cours n'a pas commencé — on ne la met pas dans la formule.
+- 2026-12-03 — La porte de Club Ligne est la page de salle — on abandonne le menu « Choisir un scénario » comme entrée. Le choix sur la séance est relu.
