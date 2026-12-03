@@ -48,3 +48,4 @@
 - 2026-12-03 — PAGE DE CONNEXION RELUE — l'e-mail connu entre, l'e-mail inconnu reste dehors, Retour ramène à la salle.
 - 2026-12-03 — Le Planning reste la page où l'on réserve une séance — la page d'arrivée montre la prochaine séance et les séances possibles, elle ne remplace pas le Planning.
 - 2026-12-03 — Club Ligne a un backoffice, à côté du site du membre — les coulisses restent le journal des outils, pour plus tard — on ne les confond pas. Le premier écran n'est pas encore dessiné.
+- 2026-12-03 — Le backoffice de la salle : les séances (inscrits, déplacer, annuler) et les commandes Medusa, sans montant — salle@ligne.club entre ici, lea@ligne.club reste membre — on ne prend pas la caisse, la liste d'attente, l'appel, ni les rôles de bsport et Mindbody. Les séances sont Supabase. Les commandes sont Medusa.

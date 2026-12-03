@@ -6,7 +6,7 @@ On reconstruit l'app dans `app/`. Les stories de `docs/stories/` restent le dét
 
 ## Phases
 
-- [ ] **Phase 1: App neuve** - Next.js 16 dans `app/`, accueil vide
+- [ ] **Phase 1: App neuve** - Next.js 16 dans `app/`, porte Club Ligne
 - [ ] **Phase 2: Comptes** - Supabase, essai ou membre
 - [ ] **Phase 3: Séances** - réserver et annuler, sans e-mail
 - [ ] **Phase 4: Boutique** - Medusa 2 local, catalogue et commande fictive
@@ -15,12 +15,12 @@ On reconstruit l'app dans `app/`. Les stories de `docs/stories/` restent le dét
 ## Phase Details
 
 ### Phase 1: App neuve
-**Goal**: `/` répond dans `app/`, sans toucher `web/`
+**Goal**: `/` répond dans `app/` avec la porte de Club Ligne, sans toucher `web/`
 **Depends on**: Nothing
 **Requirements**: APP-01, APP-02
 **Success Criteria** (what must be TRUE):
   1. `npm run build --prefix app` passe sur Node 24
-  2. L'accueil vide affiche la notice, les trois étapes, et les deux boutons inactifs
+  2. La porte est la page de salle : le nom du club, la photo, les séances à venir, Se connecter, Découvrir nos offres
   3. `web/` n'a pas changé
 **Plans**: 1 plan
 

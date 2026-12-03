@@ -313,6 +313,52 @@ test("quelqu’un de connecté voit sa prochaine séance, puis les séances poss
   await expect(page.getByTestId("avec-paire")).toBeVisible();
 });
 
+test("la salle voit les inscrits, déplace ou annule, et lit les commandes", async ({ page }) => {
+  await page.getByTestId("login").click();
+  await page.getByTestId("email").fill("salle@ligne.club");
+  await page.getByTestId("entrer").click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Séances");
+  await expect(page.getByTestId("compte")).toHaveText("salle@ligne.club");
+  const renfo = page.getByTestId("bureau-renfo");
+  await renfo.hover();
+  await expect(renfo).toHaveCSS("background-color", "rgb(243, 241, 236)");
+  await expect(renfo).toContainText("3 inscrits");
+  await renfo.click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Renfo");
+  await expect(page.getByTestId("inscrit-r-renfo")).toContainText("Léa");
+  await expect(page.getByTestId("autres")).toHaveText("2 autres inscrits");
+  await page.getByTestId("deplacer-seance").click();
+  await page.getByTestId("garder-horaire").click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Renfo");
+  await expect(page.getByText("Jeudi 3 décembre, 12 h 15.")).toBeVisible();
+  await page.getByTestId("deplacer-seance").click();
+  await page.getByTestId("horaire-ven-12").click();
+  await expect(page.getByText("Vendredi 4 décembre, 12 h 15.")).toBeVisible();
+  await expect(page.getByTestId("inscrit-r-renfo")).toBeVisible();
+  await page.getByTestId("annuler-seance").click();
+  await page.getByTestId("garder-seance-salle").click();
+  await expect(page.getByText("Vendredi 4 décembre, 12 h 15.")).toBeVisible();
+  await page.getByTestId("annuler-seance").click();
+  await page.getByTestId("confirmer-annulation-salle").click();
+  await expect(page.getByTestId("flash")).toContainText("Les inscrits perdent la place");
+  await expect(page.getByTestId("bureau-renfo")).toHaveCount(0);
+  await page.getByTestId("nav-commandes").click();
+  await expect(page.getByTestId("vide")).toHaveText("Aucune commande.");
+  await page.getByTestId("deconnexion").click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Club Ligne");
+});
+
+test("une commande du membre apparaît dans le backoffice", async ({ page }) => {
+  await ecran(page, "fiche");
+  await page.getByTestId("pointure-42").click();
+  await page.getByTestId("louer").click();
+  await page.getByTestId("commander").click();
+  await ecran(page, "bureau-commandes");
+  await expect(page.getByTestId("commande-CL-1042")).toContainText("Location pour Renfo");
+  await expect(page.getByTestId("commande-CL-1042")).toContainText("Confirmée");
+  await expect(page.getByTestId("appareil")).not.toContainText("€");
+});
+
 test("déplacer une séance, ou la garder, puis l’annuler", async ({ page }) => {
   await ecran(page, "membre");
   await page.getByTestId("deplacer").click();

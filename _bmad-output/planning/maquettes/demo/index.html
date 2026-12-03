@@ -256,6 +256,8 @@
           <option value="offres">Formules</option>
           <option value="connexion">Connexion</option>
           <option value="planning">Planning</option>
+          <option value="bureau">Backoffice</option>
+          <option value="bureau-commandes">Commandes salle</option>
           <option value="reservation">Réservation</option>
           <option value="seances">Mes séances</option>
           <option value="annulation">Annulation</option>
@@ -300,6 +302,10 @@
       { id: "renfo", titre: "Renfo", jour: "Jeudi 3 décembre", heure: "12 h 15", finHeure: "13 h", debut: "2026-12-03T12:15:00+01:00", capacite: 10, autres: 2 },
       { id: "simulation", titre: "Simulation", jour: "Dimanche 6 décembre", heure: "10 h", finHeure: "11 h 30", debut: "2026-12-06T10:00:00+01:00", capacite: 10, autres: 3 }
     ];
+    const HORAIRES = [
+      { id: "ven-12", jour: "Vendredi 4 décembre", heure: "12 h 15", finHeure: "13 h", debut: "2026-12-04T12:15:00+01:00" },
+      { id: "ven-18", jour: "Vendredi 4 décembre", heure: "18 h 30", finHeure: "19 h 15", debut: "2026-12-04T18:30:00+01:00" }
+    ];
     const SCENARIOS = [
       { cle: "reserver", ordre: "1", titre: "Réserver une séance", douleur: "Je gère mes réservations à la main.", vecu: "Dans Club Ligne, il réserve une séance. Il reçoit l’e-mail de confirmation. La veille, un rappel part.", ecran: "planning" },
       { cle: "acheter", ordre: "2", titre: "Acheter à la boutique", douleur: "Je veux vendre en ligne sans passer par une place de marché.", vecu: "Il choisit une paire et une pointure, puis il commande. Il reçoit la confirmation. Le paiement est fictif : c’est une démo.", ecran: "boutique" },
@@ -325,6 +331,11 @@
       offres: "Les formules du marché : séance d'essai, carte, abonnement. La paire est une option. Aucun prix.",
       connexion: "Un e-mail déjà connu entre. Pas de mot de passe. Un e-mail inconnu reste dehors.",
       planning: "Lecture : Supabase, séances à venir. Les places se calculent.",
+      bureau: "La salle voit les séances, les inscrits, et peut annuler ou déplacer.",
+      "bureau-seance": "Les inscrits de la séance. Léa est nommée. Les autres restent un nombre.",
+      "bureau-deplacer": "Choisir un autre horaire. Les inscrits suivent. Garder revient en arrière.",
+      "bureau-annulation": "Annuler la séance retire la place des inscrits.",
+      "bureau-commandes": "Lecture : commandes Medusa, location ou achat. Aucun montant.",
       reservation: "Écriture : Supabase, réservation confirmée, puis l’e-mail par Next.js.",
       seances: "Lecture : Supabase, réservations confirmées du membre.",
       annulation: "Écriture : la ligne passe annulée, puis l’e-mail par Next.js. La place revient.",
@@ -356,6 +367,7 @@
       ],
       panier: [],
       commande: null,
+      commandes: [],
       numero: 1042,
       flash: "",
       email: "",
@@ -379,6 +391,7 @@
     function seanceParId(id) { return SEANCES.find((item) => item.id === id); }
     function produitParId(id) { return PRODUITS.find((item) => item.id === id); }
     function future(seance) { return Date.parse(seance.debut) > MAINTENANT; }
+    function ouverte(seance) { return !!seance && future(seance) && !seance.annulee; }
     function confirmees(seanceId) {
       return state.reservations.filter((item) => item.seanceId === seanceId && item.statut === "confirmee");
     }
@@ -390,14 +403,14 @@
       return n === 1 ? "1 place" : n + " places";
     }
     function bloqueSupabase() {
-      return ["planning", "reservation", "seances", "annulation", "deplacer", "salle", "membre"].includes(state.screen);
+      return ["planning", "reservation", "seances", "annulation", "deplacer", "salle", "membre", "bureau", "bureau-seance", "bureau-deplacer", "bureau-annulation"].includes(state.screen);
     }
     function qtePanier() {
       return state.panier.reduce((sum, line) => sum + line.qte, 0);
     }
     function prochaineReservation() {
       return state.reservations
-        .filter((item) => item.statut === "confirmee" && future(seanceParId(item.seanceId)))
+        .filter((item) => item.statut === "confirmee" && ouverte(seanceParId(item.seanceId)))
         .sort((a, b) => Date.parse(seanceParId(a.seanceId).debut) - Date.parse(seanceParId(b.seanceId).debut))[0] || null;
     }
     function libellePaire(reservation) {
@@ -536,6 +549,7 @@
         lignes: state.panier.map((ligne) => ({ ...ligne })),
         statut: "payee"
       };
+      state.commandes.unshift(state.commande);
       state.numero += 1;
       state.panier = [];
       state.flash = "Paiement fictif, marqué payé, sans carte. L’e-mail de confirmation part.";
@@ -603,6 +617,18 @@
         : `<span class="qui">${esc(identite)}</span>`;
       return `<header class="top"><button class="mark" type="button" data-action="aller" data-ecran="membre">Club Ligne</button><nav class="nav">${nav}</nav>${qui}</header>`;
     }
+    function enteteBureau() {
+      const courant = state.screen === "bureau-commandes" ? "bureau-commandes" : "bureau";
+      const liens = [
+        ["bureau", "Séances", "nav-bureau"],
+        ["bureau-commandes", "Commandes", "nav-commandes"]
+      ];
+      const nav = liens.map(([id, label, testid]) => {
+        const current = courant === id ? ' aria-current="page"' : "";
+        return `<button type="button" data-action="aller" data-ecran="${id}" data-testid="${testid}"${current}>${esc(label)}</button>`;
+      }).join("");
+      return `<header class="top"><button class="mark" type="button" data-action="aller" data-ecran="bureau">Salle</button><nav class="nav">${nav}</nav><span class="session"><span data-testid="compte">${esc(state.compte || "Salle")}</span><button class="quiet" type="button" data-action="deconnexion" data-testid="deconnexion">Se déconnecter</button></span></header>`;
+    }
     function flash() {
       return state.flash ? `<p class="banner" data-testid="flash">${esc(state.flash)}</p>` : "";
     }
@@ -610,6 +636,11 @@
       entree: "Choisir un scénario",
       salle: "Club Ligne",
       membre: "Prochaine séance",
+      bureau: "Séances",
+      "bureau-seance": "Séance",
+      "bureau-deplacer": "Déplacer",
+      "bureau-annulation": "Annuler la séance",
+      "bureau-commandes": "Commandes",
       deplacer: "Déplacer",
       offres: "Les formules",
       connexion: "Se connecter",
@@ -644,7 +675,9 @@
       return "";
     }
     function coquille(corps) {
-      const tete = ["salle", "offres", "connexion"].includes(state.screen) ? enteteSalle() : entete();
+      const tete = ["salle", "offres", "connexion"].includes(state.screen)
+        ? enteteSalle()
+        : state.screen.startsWith("bureau") ? enteteBureau() : entete();
       if (state.etat === "chargement") return tete + squelette();
       if (state.etat === "erreur") return tete + erreur();
       if (state.etat === "pause-supabase" && bloqueSupabase()) return tete + pauseBloquante();
@@ -659,7 +692,7 @@
         .sort((a, b) => Date.parse(a.seance.debut) - Date.parse(b.seance.debut));
       const prochaine = confirmeesFutures[0];
       const deja = new Set(confirmeesFutures.map((item) => item.seance.id));
-      const possibles = SEANCES.filter((item) => future(item) && !deja.has(item.id));
+      const possibles = SEANCES.filter((item) => ouverte(item) && !deja.has(item.id));
       const blocProchaine = prochaine
         ? `<article class="ligne" data-testid="prochaine"><span><strong>${esc(prochaine.seance.titre)}</strong><span class="meta">${esc(prochaine.seance.jour)}, ${esc(prochaine.seance.heure)}. ${esc(libellePaire(prochaine))}</span></span><span class="actions"><button class="quiet" type="button" data-action="basculer-paire" data-reservation="${prochaine.id}" data-testid="paire-${prochaine.seance.id}">${prochaine.paire ? "Retirer la paire" : "Essayer une paire"}</button><button class="quiet" type="button" data-action="ouvrir-deplacer" data-reservation="${prochaine.id}" data-testid="deplacer">Déplacer</button><button class="quiet" type="button" data-action="ouvrir-annulation" data-reservation="${prochaine.id}" data-retour="membre" data-testid="annuler-prochaine">Annuler</button></span></article>`
         : `<p class="lead" data-testid="vide">Aucune séance confirmée.</p>`;
@@ -678,7 +711,7 @@
       if (state.etat === "vide") {
         return `<div class="corps"><h1>Club Ligne</h1><p class="lead" data-testid="vide">Aucune séance à venir.</p><button class="primary" type="button" data-action="aller" data-ecran="offres" data-testid="offres">Découvrir nos offres</button></div>`;
       }
-      const rows = SEANCES.filter(future).map((item) => {
+      const rows = SEANCES.filter(ouverte).map((item) => {
         const meta = `${item.jour}, ${item.heure}. ${libellePlaces(places(item))}`;
         return `<div class="slot" data-testid="seance-publique-${item.id}"><span class="when">${esc(item.heure)}</span><span><strong>${esc(item.titre)}</strong><span class="meta">${esc(meta)}</span></span></div>`;
       }).join("");
@@ -702,7 +735,8 @@
         draw();
         return;
       }
-      if (saisi !== "lea@ligne.club") {
+      const destination = saisi === "lea@ligne.club" ? "membre" : (saisi === "salle@ligne.club" ? "bureau" : "");
+      if (!destination) {
         state.loginErreur = "Cet e-mail n’est pas un compte du club.";
         draw();
         return;
@@ -710,7 +744,7 @@
       state.compte = saisi;
       state.email = "";
       state.loginErreur = "";
-      setScreen("membre", true);
+      setScreen(destination, true);
     }
     function deconnexion() {
       state.compte = "";
@@ -721,7 +755,7 @@
     function ecranConnexion() {
       const erreur = state.loginErreur ? `<p class="meta" role="alert" data-testid="login-erreur">${esc(state.loginErreur)}</p>` : "";
       const inactif = state.email.trim() ? "" : " disabled";
-      return `<div class="corps"><h1>Se connecter</h1><p class="lead">Un e-mail déjà connu entre. Pas de mot de passe.</p><form class="studio" data-testid="form-login"><label>E-mail <input id="email" type="email" autocomplete="off" value="${esc(state.email)}" data-testid="email" /></label>${erreur}<p class="meta">Compte de démo : lea@ligne.club</p><div class="actions"><button class="primary" type="button" data-action="entrer" data-testid="entrer"${inactif}>Entrer</button><button class="quiet" type="button" data-action="aller" data-ecran="salle" data-testid="retour-salle">Retour</button></div></form></div>`;
+      return `<div class="corps"><h1>Se connecter</h1><p class="lead">Un e-mail déjà connu entre. Pas de mot de passe.</p><form class="studio" data-testid="form-login"><label>E-mail <input id="email" type="email" autocomplete="off" value="${esc(state.email)}" data-testid="email" /></label>${erreur}<p class="meta">Membre : lea@ligne.club. Salle : salle@ligne.club</p><div class="actions"><button class="primary" type="button" data-action="entrer" data-testid="entrer"${inactif}>Entrer</button><button class="quiet" type="button" data-action="aller" data-ecran="salle" data-testid="retour-salle">Retour</button></div></form></div>`;
     }
     function ecranEntree() {
       if (state.etat === "vide") {
@@ -732,11 +766,88 @@
       const suite = choisi && choisi.suite ? `<div class="suite" data-testid="suite"><p>${esc(choisi.vecu)}</p><p class="meta">${esc(choisi.suite)}</p></div>` : "";
       return `<section class="hero"><div><div class="corps"><h1>Choisir un scénario</h1><p class="lead">Cinq scénarios. Vous jouez le club, puis vous revenez ici.</p></div><div>${rows}</div>${suite}</div><img src="../ligne-cours.jpg" alt="La salle Club Ligne, en journée." /></section>`;
     }
+    function ouvrirBureau(id) {
+      state.seanceId = id;
+      setScreen("bureau-seance");
+    }
+    function confirmerDeplacerSalle(horaireId) {
+      if (state.etat === "pause-supabase" || state.etat === "erreur" || state.etat === "chargement" || state.etat === "vide") return;
+      const seance = seanceParId(state.seanceId);
+      const horaire = HORAIRES.find((item) => item.id === horaireId);
+      if (!seance || !ouverte(seance) || !horaire) return;
+      seance.jour = horaire.jour;
+      seance.heure = horaire.heure;
+      seance.finHeure = horaire.finHeure;
+      seance.debut = horaire.debut;
+      state.flash = "Séance déplacée. Les inscrits suivent.";
+      setScreen("bureau-seance", true);
+    }
+    function confirmerAnnulationSalle() {
+      if (state.etat === "pause-supabase" || state.etat === "erreur" || state.etat === "chargement" || state.etat === "vide") return;
+      const seance = seanceParId(state.seanceId);
+      if (!seance || !ouverte(seance)) return;
+      seance.annulee = true;
+      for (const reservation of state.reservations) {
+        if (reservation.seanceId === seance.id && reservation.statut === "confirmee") reservation.statut = "annulee";
+      }
+      state.flash = "Séance annulée. Les inscrits perdent la place.";
+      setScreen("bureau", true);
+    }
+    function ecranBureau() {
+      if (state.etat === "vide") {
+        return `<div class="corps"><h1>Séances</h1><p class="lead" data-testid="vide">Aucune séance à venir.</p></div>`;
+      }
+      const rows = SEANCES.filter(ouverte).map((item) => {
+        const inscrits = item.autres + confirmees(item.id).length;
+        const meta = `${item.jour}, ${item.heure}. ${inscrits} inscrits. ${libellePlaces(places(item))}`;
+        return `<button class="slot" type="button" data-action="ouvrir-bureau" data-seance="${item.id}" data-testid="bureau-${item.id}"><span class="when">${esc(item.heure)}</span><span><strong>${esc(item.titre)}</strong><span class="meta">${esc(meta)}</span></span></button>`;
+      }).join("");
+      return `<div><div class="corps"><h1>Séances</h1><p class="lead">Les séances à venir. Ouvrir une séance pour voir les inscrits.</p></div><div>${rows || `<p class="lead" data-testid="vide">Aucune séance à venir.</p>`}</div></div>`;
+    }
+    function ecranBureauSeance() {
+      const seance = seanceParId(state.seanceId);
+      if (!seance || !ouverte(seance)) {
+        return `<div class="corps"><h1>Séance</h1><p class="lead" data-testid="vide">Séance annulée, ou déjà commencée.</p><button class="quiet" type="button" data-action="aller" data-ecran="bureau" data-testid="retour-bureau">Retour</button></div>`;
+      }
+      const lignes = confirmees(seance.id).map((item) => `<div class="ligne" data-testid="inscrit-${item.id}"><span><strong>Léa</strong><span class="meta">lea@ligne.club. ${esc(libellePaire(item))}</span></span></div>`).join("");
+      const autres = seance.autres ? `<p class="meta" data-testid="autres">${seance.autres} autres inscrits</p>` : "";
+      const vide = !lignes && !seance.autres ? `<p class="lead" data-testid="vide">Aucun inscrit.</p>` : "";
+      return `<div><div class="corps"><h1>${esc(seance.titre)}</h1><p class="lead">${esc(seance.jour)}, ${esc(seance.heure)}. ${esc(libellePlaces(places(seance)))}.</p><div class="actions"><button class="quiet" type="button" data-action="aller" data-ecran="bureau-deplacer" data-testid="deplacer-seance">Déplacer</button><button class="quiet" type="button" data-action="aller" data-ecran="bureau-annulation" data-testid="annuler-seance">Annuler la séance</button><button class="quiet" type="button" data-action="aller" data-ecran="bureau" data-testid="retour-bureau">Retour</button></div></div><div>${lignes}${autres}${vide}</div></div>`;
+    }
+    function ecranBureauDeplacer() {
+      const seance = seanceParId(state.seanceId);
+      if (!seance || !ouverte(seance)) {
+        return `<div class="corps"><h1>Déplacer</h1><p class="lead">Cette séance n’est plus à venir.</p></div>`;
+      }
+      const rows = HORAIRES.map((item) => `<button class="slot" type="button" data-action="confirmer-deplacer-salle" data-horaire="${item.id}" data-testid="horaire-${item.id}"><span class="when">${esc(item.heure)}</span><span><strong>${esc(item.jour)}</strong><span class="meta">Les inscrits suivent</span></span></button>`).join("");
+      return `<div><div class="corps"><h1>Déplacer</h1><p class="lead">${esc(seance.titre)}, ${esc(seance.jour)}, ${esc(seance.heure)}. Choisir un autre horaire, ou garder celui-ci.</p><button class="quiet" type="button" data-action="aller" data-ecran="bureau-seance" data-testid="garder-horaire">Garder cet horaire</button></div><div>${rows}</div></div>`;
+    }
+    function ecranBureauAnnulation() {
+      const seance = seanceParId(state.seanceId);
+      if (!seance || !ouverte(seance)) {
+        return `<div class="corps"><h1>Annuler la séance</h1><p class="lead" data-testid="vide">Déjà annulée, ou séance commencée. Le bouton est inactif.</p><button class="primary" type="button" disabled data-testid="confirmer-annulation-salle">Annuler la séance</button></div>`;
+      }
+      return `<div class="corps"><h1>Annuler la séance</h1><p class="lead">${esc(seance.titre)}, ${esc(seance.jour)}, ${esc(seance.heure)}. Les inscrits perdent la place.</p><div class="actions"><button class="primary" type="button" data-action="confirmer-annulation-salle" data-testid="confirmer-annulation-salle">Annuler la séance</button><button class="quiet" type="button" data-action="aller" data-ecran="bureau-seance" data-testid="garder-seance-salle">Garder la séance</button></div></div>`;
+    }
+    function ecranBureauCommandes() {
+      if (state.etat === "vide" || !state.commandes.length) {
+        return `<div class="corps"><h1>Commandes</h1><p class="lead" data-testid="vide">Aucune commande.</p></div>`;
+      }
+      const rows = state.commandes.map((commande) => {
+        const lignes = commande.lignes.map((ligne) => {
+          const produit = produitParId(ligne.produitId);
+          return `<span class="meta">${esc(produit.nom)}, pointure ${esc(ligne.pointure)}. ${esc(libelleLigne(ligne))}</span>`;
+        }).join("");
+        const statut = commande.statut === "annulee" ? "Annulée" : "Confirmée";
+        return `<div class="ligne" data-testid="commande-${commande.id}"><span><strong>${esc(commande.id)}</strong>${lignes}<span class="meta">${statut}</span></span></div>`;
+      }).join("");
+      return `<div><div class="corps"><h1>Commandes</h1><p class="lead">Locations et achats. Aucun montant.</p></div><div>${rows}</div></div>`;
+    }
     function ecranPlanning() {
       if (state.etat === "vide") {
         return `<div class="corps"><h1>Planning</h1><p class="lead" data-testid="vide">Aucune séance à venir.</p></div>`;
       }
-      const rows = SEANCES.filter(future).map((item) => {
+      const rows = SEANCES.filter(ouverte).map((item) => {
         const reste = places(item);
         const deja = confirmees(item.id).length > 0;
         const meta = `${item.jour}, ${item.heure}. ${libellePlaces(reste)}${deja ? ". Déjà réservée" : ""}`;
@@ -803,7 +914,7 @@
         return `<div class="corps"><h1>Déplacer</h1><p class="lead">Choisissez une séance confirmée.</p></div>`;
       }
       const actuelle = seanceParId(reservation.seanceId);
-      const cibles = SEANCES.filter((item) => future(item) && item.id !== actuelle.id);
+      const cibles = SEANCES.filter((item) => ouverte(item) && item.id !== actuelle.id);
       const rows = cibles.map((item) => {
         const reste = places(item);
         const meta = `${item.jour}, ${item.heure}. ${libellePlaces(reste)}`;
@@ -896,6 +1007,11 @@
       offres: ecranOffres,
       connexion: ecranConnexion,
       planning: ecranPlanning,
+      bureau: ecranBureau,
+      "bureau-seance": ecranBureauSeance,
+      "bureau-deplacer": ecranBureauDeplacer,
+      "bureau-annulation": ecranBureauAnnulation,
+      "bureau-commandes": ecranBureauCommandes,
       reservation: ecranReservation,
       seances: ecranSeances,
       annulation: ecranAnnulation,
@@ -942,6 +1058,9 @@
       else if (action === "confirmer-deplacer") confirmerDeplacer(node.dataset.seance);
       else if (action === "retour-gestion") setScreen(state.retour || "seances");
       else if (action === "entrer") entrer();
+      else if (action === "ouvrir-bureau") ouvrirBureau(node.dataset.seance);
+      else if (action === "confirmer-deplacer-salle") confirmerDeplacerSalle(node.dataset.horaire);
+      else if (action === "confirmer-annulation-salle") confirmerAnnulationSalle();
       else if (action === "deconnexion") deconnexion();
       else if (action === "confirmer-annulation") confirmerAnnulation();
       else if (action === "ouvrir-fiche") {
