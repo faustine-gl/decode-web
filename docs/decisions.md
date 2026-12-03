@@ -41,3 +41,4 @@
 - 2026-12-03 — Quelqu'un de connecté arrive sur sa prochaine séance, puis les séances encore possibles — on abandonne le planning comme page d'arrivée du membre.
 - 2026-12-03 — Sur la séance confirmée : annuler, ou déplacer vers une autre séance. Garder la séance est le retour. La place ancienne revient. La paire suit le déplacement.
 - 2026-12-03 — Les coulisses se regardent après — la page de salle, la page connectée et la gestion de séance sont relues d'abord — on ne les ouvre pas maintenant.
+- 2026-12-03 — La boutique reste dans Club Ligne. Sur une fiche, on loue ou on achète, sans prix — on n'enlève pas la boutique. Le paiement de la démo reste fictif.
