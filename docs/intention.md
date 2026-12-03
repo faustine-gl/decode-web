@@ -12,7 +12,7 @@ Relu le 2026-12-03.
 - Pas un site qui vend : c'est une vitrine et une démo technique. La vente se fait par le site de l'agence. Pas d'offres ni de prix, aucun client cité.
 
 ## Par qui / quoi on commence
-Le scénario 1 : réserver une séance, recevoir l'e-mail, et voir la réservation apparaître dans les coulisses.
+Le visiteur ouvre Club Ligne et se balade : planning, séances, boutique. Il ne lance pas un scénario.
 
 ## Pour plus tard
 - Le prêt de chaussures.
@@ -21,4 +21,4 @@ Le scénario 1 : réserver une séance, recevoir l'e-mail, et voir la réservati
 - Des offres avec des prix, un cas client nommé.
 
 ## Prochain pas
-La phrase vitrine est relue. Prochain point : la première page de Club Ligne.
+La phrase vitrine est relue. Le menu des scénarios sort. Prochain point : la page sur laquelle le visiteur arrive.

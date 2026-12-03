@@ -4,7 +4,7 @@
 
 ## Current
 
-Relecture depuis la base. La phrase vitrine est relue le 2026-12-03. Prochain point : la première page de Club Ligne.
+Relecture depuis la base. La phrase vitrine est relue. Le 2026-12-03, le menu « Choisir un scénario » sort : le visiteur se balade. Prochain point : la page d'arrivée.
 
 ## Source
 
