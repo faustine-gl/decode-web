@@ -21,15 +21,12 @@ export default function Porte() {
         </div>
       </section>
       <section className="porte-lieu" data-testid="porte-paire">
-        <img src="/ligne-paire.jpg" alt="Une paire posée avant le cours." />
-        <div>
-          <h2>Essayer une paire</h2>
-          <p>
-            Pendant le cours, essayer une paire est une option. Le cours se fait aussi sans paire. Ça se choisit sur la
-            séance, jusqu’au début du cours.
-          </p>
-          <p>Séance d’essai, carte de séances, abonnement.</p>
-        </div>
+        <h2>Essayer une paire</h2>
+        <p>
+          Pendant le cours, essayer une paire est une option. Le cours se fait aussi sans paire. Ça se choisit sur la
+          séance, jusqu’au début du cours.
+        </p>
+        <p>Séance d’essai, carte de séances, abonnement.</p>
       </section>
       <section className="porte-seances" aria-labelledby="seances-titre">
         <h2 id="seances-titre">Séances</h2>
