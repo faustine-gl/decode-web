@@ -1,3 +1,15 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--cobalt);
+  --color-primary-foreground: var(--card);
+  --color-border: var(--line);
+  --font-sans: Inter, system-ui, sans-serif;
+}
+
 :root {
   --paper: #f3f1ec;
   --card: #ffffff;
@@ -6,6 +18,12 @@
   --line: #e3dfd6;
   --cobalt: #3d48ff;
   --cobalt-hover: #2f39db;
+  --background: var(--card);
+  --foreground: var(--ink);
+  --muted-foreground: var(--muted);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
 }
 
 * { box-sizing: border-box; }
