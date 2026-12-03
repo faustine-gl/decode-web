@@ -2,7 +2,7 @@
 
 ## What This Is
 
-Le site vitrine de Decode montre à un dirigeant de PME son problème réglé sous ses yeux, dans le club fictif Club Ligne, puis les coulisses. La vente et le rendez-vous se font sur le site de l'agence. La source du quoi est `docs/brief.md`, `docs/textes.md`, `docs/stories/` et `docs/decisions.md`. Ce fichier ne les remplace pas.
+Le site montre à un dirigeant de PME son problème réglé sous ses yeux. Il le voit dans un club fictif, Club Ligne, puis il ouvre les coulisses. Le rendez-vous et la vente se font sur le site de l'agence, pas ici. Phrase relue le 2026-12-03. La source du quoi est `docs/intention.md`, `docs/brief.md`, `docs/textes.md`, `docs/stories/` et `docs/decisions.md`. Ce fichier ne les remplace pas.
 
 ## Core Value
 

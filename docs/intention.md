@@ -3,7 +3,7 @@
 <!-- Reportée depuis la Page de cadrage du 1er décembre 2026 (onglet Vitrine Decode). -->
 
 ## L'idée
-Le site vitrine de Decode montre à un dirigeant de PME son problème réglé sous ses yeux. Il joue un scénario métier dans l'univers d'un club fictif, Club Ligne, puis ouvre les coulisses pour voir les outils qui le font tourner pour de vrai. Le rendez-vous et la vente se font sur le site de l'agence.
+Relue le 2026-12-03. Le site montre à un dirigeant de PME son problème réglé sous ses yeux. Il le voit dans un club fictif, Club Ligne, puis il ouvre les coulisses. Le rendez-vous et la vente se font sur le site de l'agence, pas ici.
 
 ## Ce que ce n'est pas
 - Pas une vitrine de toute notre stack : seules les technos montrées dans la démo sont branchées, les autres ont une fiche.
@@ -20,4 +20,4 @@ Le scénario 1 : réserver une séance, recevoir l'e-mail, et voir la réservati
 - Des offres avec des prix, un cas client nommé.
 
 ## Prochain pas
-Les textes sont validés. Prochain pas : les maquettes du lot 0 (L0-3 architecture et L0-4 maquettes agence ; L0-4 dépend de ces textes).
+Relecture depuis la base, une chose à la fois. L'idée est relue. Ensuite : ce que le site n'est pas, puis les textes, puis les pages. Le reste des « validé » ne compte pas tant qu'il n'a pas été relu.

@@ -4,7 +4,7 @@
 
 ## Current
 
-Phase 1, plan 01-01. L'accueil vide est dans `app/`, avec « Voir la démo » inactif. Le rendez-vous de 30 minutes n'est pas sur cette vitrine.
+Relecture depuis la base. L'idée est relue le 2026-12-03. La discussion GSD sur l'accueil est en pause. Prochain point : ce que le site n'est pas.
 
 ## Source
 
