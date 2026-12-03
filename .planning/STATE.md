@@ -4,7 +4,7 @@
 
 ## Current
 
-Relecture depuis la base. Les deux arrivées sont relues le 2026-12-03. Non connecté : nom, photo, prochaines séances, un moyen d'entrer. Connecté : sa prochaine séance, puis les séances possibles. Prochain point : le mot du bouton pour entrer.
+Relecture depuis la base. Page de salle : connexion en haut à droite, bouton « Découvrir nos offres » (2026-12-03). Ce que le bouton ouvre n'est pas tranché.
 
 ## Source
 
