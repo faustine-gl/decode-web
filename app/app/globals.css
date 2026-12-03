@@ -252,11 +252,10 @@ a.slot:hover { background: var(--paper); }
   pointer-events: none;
   background:
     linear-gradient(to bottom, color-mix(in oklab, var(--ink) 42%, transparent) 0%, color-mix(in oklab, var(--ink) 8%, transparent) 24%, transparent 46%),
-    linear-gradient(to top, color-mix(in oklab, var(--ink) 72%, transparent) 0%, color-mix(in oklab, var(--ink) 28%, transparent) 28%, transparent 52%);
+    linear-gradient(to top, color-mix(in oklab, var(--ink) 78%, transparent) 0%, color-mix(in oklab, var(--ink) 48%, transparent) 34%, transparent 62%);
 }
 .porte .top,
-.porte h1,
-.porte-offres { position: absolute; z-index: 2; }
+.porte-bas { position: absolute; z-index: 2; }
 .porte .top {
   top: 0;
   right: 0;
@@ -286,9 +285,17 @@ a.slot:hover { background: var(--paper); }
 }
 .porte a.quiet:hover { background: transparent; text-decoration: underline; text-underline-offset: 4px; }
 .porte a:focus-visible { outline: 2px solid var(--card); outline-offset: 4px; }
-.porte h1 {
+.porte-bas {
   left: 32px;
-  bottom: 72px;
+  right: 32px;
+  bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 40rem;
+}
+.porte h1 {
   margin: 0;
   max-width: 14ch;
   color: var(--card);
@@ -299,15 +306,57 @@ a.slot:hover { background: var(--paper); }
   line-height: 0.92;
   text-transform: none;
 }
-.porte-offres {
-  left: 32px;
-  bottom: 28px;
+.porte-lead {
+  margin: 0;
+  max-width: 36rem;
   color: var(--card);
+  font-size: 18px;
+  line-height: 1.35;
+}
+.porte-offres {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  background: var(--card);
+  color: var(--ink);
   font-size: 15px;
+  font-weight: 500;
   line-height: 1.2;
   text-decoration: none;
 }
-.porte-offres:hover { text-decoration: underline; text-underline-offset: 4px; }
+.porte-offres:hover { background: var(--ink); color: var(--card); }
+.porte a.porte-offres:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.porte-lieu {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 32px;
+  align-items: end;
+  padding: 32px;
+}
+.porte-lieu img {
+  display: block;
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  object-position: center 60%;
+}
+.porte-lieu h2 {
+  margin: 0 0 12px;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-transform: none;
+}
+.porte-lieu p {
+  margin: 0 0 12px;
+  max-width: 36ch;
+  font-size: 18px;
+  line-height: 1.4;
+}
+.porte-lieu p:last-child { margin-bottom: 0; }
 .porte-seances { padding: 32px 32px 64px; }
 .porte-seances h2 {
   margin: 0 0 8px;
@@ -329,11 +378,10 @@ a.slot:hover { background: var(--paper); }
 }
 
 @media (max-width: 800px) {
-  .porte h1,
-  .porte-offres { left: 20px; }
   .porte .top { padding: 16px 20px; }
-  .porte h1 { bottom: 64px; }
-  .porte-offres { bottom: 24px; }
+  .porte-bas { left: 20px; right: 20px; bottom: 24px; }
+  .porte-lieu { grid-template-columns: 1fr; padding: 24px 20px; }
+  .porte-lieu img { height: 280px; }
   .porte-seances { padding: 24px 20px 48px; }
 }
 

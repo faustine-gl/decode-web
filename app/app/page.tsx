@@ -12,10 +12,24 @@ export default function Porte() {
       <section className="porte-hero">
         <img src="/ligne-cours.jpg" alt="La salle Club Ligne, en journée." />
         <EnteteSalle />
-        <h1>Club Ligne</h1>
-        <Link href="/offres" className="porte-offres" data-testid="offres">
-          Découvrir nos offres
-        </Link>
+        <div className="porte-bas">
+          <h1>Club Ligne</h1>
+          <p className="porte-lead">Une salle de cours. On entre sans compte.</p>
+          <Link href="/offres" className="porte-offres" data-testid="offres">
+            Découvrir nos offres
+          </Link>
+        </div>
+      </section>
+      <section className="porte-lieu" data-testid="porte-paire">
+        <img src="/ligne-paire.jpg" alt="Une paire posée avant le cours." />
+        <div>
+          <h2>Essayer une paire</h2>
+          <p>
+            Pendant le cours, essayer une paire est une option. Le cours se fait aussi sans paire. Ça se choisit sur la
+            séance, jusqu’au début du cours.
+          </p>
+          <p>Séance d’essai, carte de séances, abonnement.</p>
+        </div>
       </section>
       <section className="porte-seances" aria-labelledby="seances-titre">
         <h2 id="seances-titre">Séances</h2>
