@@ -46,3 +46,4 @@
 - 2026-12-03 — La location sur une durée reste dehors — ce n'est pas l'essai pendant le cours — on ne l'ajoute pas à cette vitrine.
 - 2026-12-03 — Se connecter ouvre une simulation : un e-mail déjà connu entre, sans mot de passe. Un e-mail inconnu reste dehors — lea@ligne.club est le compte de démo — on n'entre plus directement sur la page du membre.
 - 2026-12-03 — PAGE DE CONNEXION RELUE — l'e-mail connu entre, l'e-mail inconnu reste dehors, Retour ramène à la salle.
+- 2026-12-03 — Le Planning reste la page où l'on réserve une séance — la page d'arrivée montre la prochaine séance et les séances possibles, elle ne remplace pas le Planning.
