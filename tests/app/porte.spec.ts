@@ -9,12 +9,11 @@ test("la porte est la salle, les formules n’ont pas de prix", async ({ page })
   await expect(page.getByTestId("login")).toHaveText("Se connecter");
   await expect(page.getByText("Une salle de cours. On entre sans compte.")).toBeVisible();
   await expect(page.getByTestId("porte-paire")).toContainText("sans paire");
-  await expect(page.locator(".porte-bas")).toHaveCSS("background-color", "rgb(255, 92, 26)");
   const offres = page.getByTestId("offres");
-  await expect(offres).toHaveCSS("background-color", "rgb(28, 27, 25)");
+  await expect(offres).toHaveCSS("background-color", "rgb(61, 72, 255)");
   await offres.hover();
-  await expect(offres).toHaveCSS("background-color", "rgb(255, 255, 255)");
-  await expect(offres).toHaveCSS("color", "rgb(28, 27, 25)");
+  await expect(offres).toHaveCSS("background-color", "rgb(47, 57, 219)");
+  await expect(offres).toHaveCSS("color", "rgb(255, 255, 255)");
   await offres.click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Les formules");
   await expect(page.getByTestId("formule-séance")).toContainText("Un cours.");

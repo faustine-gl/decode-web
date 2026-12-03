@@ -18,7 +18,6 @@
   --line: #e3dfd6;
   --cobalt: #3d48ff;
   --cobalt-hover: #2f39db;
-  --signal: #ff5c1a;
   --background: var(--card);
   --foreground: var(--ink);
   --muted-foreground: var(--muted);
@@ -251,7 +250,9 @@ a.slot:hover { background: var(--paper); }
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(to bottom, color-mix(in oklab, var(--ink) 42%, transparent) 0%, transparent 28%);
+  background:
+    linear-gradient(to bottom, color-mix(in oklab, var(--ink) 40%, transparent) 0%, transparent 24%),
+    linear-gradient(to top, color-mix(in oklab, var(--ink) 55%, transparent) 0%, transparent 42%);
 }
 .porte .top,
 .porte-bas { position: absolute; z-index: 2; }
@@ -285,23 +286,21 @@ a.slot:hover { background: var(--paper); }
 .porte a.quiet:hover { background: transparent; text-decoration: underline; text-underline-offset: 4px; }
 .porte a:focus-visible { outline: 2px solid var(--card); outline-offset: 4px; }
 .porte-bas {
-  left: 0;
-  right: 0;
-  bottom: 0;
+  left: 32px;
+  bottom: 32px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 12px;
-  max-width: none;
-  padding: 28px 32px 32px;
-  background: var(--signal);
-  color: var(--ink);
+  max-width: 36rem;
+  background: transparent;
+  color: var(--card);
 }
 .porte h1 {
   margin: 0;
-  color: var(--ink);
+  color: var(--card);
   font-family: inherit;
-  font-size: clamp(48px, 7vw, 96px);
+  font-size: clamp(56px, 8vw, 104px);
   font-weight: 500;
   letter-spacing: -0.035em;
   line-height: 0.92;
@@ -310,7 +309,7 @@ a.slot:hover { background: var(--paper); }
 .porte-lead {
   margin: 0;
   max-width: 36rem;
-  color: var(--ink);
+  color: var(--card);
   font-size: 18px;
   line-height: 1.35;
 }
@@ -319,16 +318,17 @@ a.slot:hover { background: var(--paper); }
   align-items: center;
   min-height: 44px;
   margin-top: 4px;
-  padding: 0 18px;
-  background: var(--ink);
+  padding: 0 16px;
+  border-radius: 4px;
+  background: var(--cobalt);
   color: var(--card);
   font-size: 15px;
   font-weight: 500;
   line-height: 1.2;
   text-decoration: none;
 }
-.porte-offres:hover { background: var(--card); color: var(--ink); }
-.porte a.porte-offres:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.porte-offres:hover { background: var(--cobalt-hover); color: var(--card); }
+.porte a.porte-offres:focus-visible { outline: 2px solid var(--card); outline-offset: 4px; }
 .porte-lieu { padding: 32px 32px 8px; max-width: 40rem; }
 .porte-lieu h2 {
   margin: 0 0 12px;
@@ -367,7 +367,7 @@ a.slot:hover { background: var(--paper); }
 
 @media (max-width: 800px) {
   .porte .top { padding: 16px 20px; }
-  .porte-bas { padding: 20px 20px 24px; }
+  .porte-bas { left: 20px; bottom: 24px; }
   .porte-lieu { padding: 24px 20px 4px; }
   .porte-seances { padding: 24px 20px 48px; }
 }
