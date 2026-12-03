@@ -4,7 +4,7 @@
 
 ## Current
 
-Relecture depuis la base. Connecté : sa prochaine séance, puis les séances possibles (2026-12-03). Prochain point : la page de salle pour quelqu'un qui n'est pas connecté.
+Relecture depuis la base. Les deux arrivées sont relues le 2026-12-03. Non connecté : nom, photo, prochaines séances, un moyen d'entrer. Connecté : sa prochaine séance, puis les séances possibles. Prochain point : le mot du bouton pour entrer.
 
 ## Source
 
