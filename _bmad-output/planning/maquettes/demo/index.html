@@ -566,7 +566,10 @@
     }
 
     function enteteSalle() {
-      return `<header class="top"><button class="mark" type="button" data-action="aller" data-ecran="salle">Club Ligne</button><button class="quiet login" type="button" data-action="aller" data-ecran="connexion" data-testid="login">Se connecter</button></header>`;
+      const login = state.screen === "connexion"
+        ? ""
+        : `<button class="quiet login" type="button" data-action="aller" data-ecran="connexion" data-testid="login">Se connecter</button>`;
+      return `<header class="top"><button class="mark" type="button" data-action="aller" data-ecran="salle">Club Ligne</button>${login}</header>`;
     }
     function entete() {
       const courant = {
