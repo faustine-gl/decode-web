@@ -22,7 +22,7 @@ Le rendez-vous et la vente se mesurent sur le site de l'agence, pas ici.
 ## MVP
 **Dedans** (5 au maximum)
 - 5 scénarios Club Ligne avec leurs coulisses (réserver, acheter, prospect entrant, rapport du lundi, modifier son site seul)
-- L'essai d'une paire pendant le cours. Les formules : séance d'essai, carte de séances, abonnement. Sans prix.
+- L'essai d'une paire pendant le cours, en option. Le cours se fait aussi sans paire. Les formules : séance d'essai, carte de séances, abonnement. Sans prix.
 - La méthode en 3 étapes et la page stack (une fiche par techno non branchée)
 
 **Dehors**

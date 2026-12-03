@@ -4,7 +4,7 @@
 
 ## Current
 
-Relecture depuis la base. Le concept est l'essai d'une paire pendant le cours (2026-12-03). Formules : séance d'essai, carte, abonnement. Sans prix.
+Relecture depuis la base. Le cours se fait sans paire. Essayer une paire pendant le cours est une option (2026-12-03).
 
 ## Source
 

@@ -206,7 +206,8 @@ test("la salle se visite sans compte, les formules n’ont pas de prix", async (
   await expect(offres).toHaveCSS("background-color", "rgb(28, 27, 25)");
   await offres.click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Les formules");
-  await expect(page.getByTestId("formule-séance")).toContainText("Une paire à essayer pendant le cours.");
+  await expect(page.getByTestId("formule-séance")).toContainText("Un cours.");
+  await expect(page.getByTestId("option-paire")).toContainText("une option");
   await expect(page.getByTestId("formule-carte")).toBeVisible();
   await expect(page.getByTestId("formule-abonnement")).toBeVisible();
   await expect(page.getByTestId("appareil")).not.toContainText("€");

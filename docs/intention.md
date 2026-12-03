@@ -21,4 +21,4 @@ Quelqu'un qui n'est pas connecté arrive sur une page de salle : le nom du club,
 - Des offres avec des prix, un cas client nommé.
 
 ## Prochain pas
-« Découvrir nos offres » ouvre les formules de Club Ligne : séance d'essai, carte de séances, abonnement. Chacune inclut une paire pendant le cours. Aucun prix.
+« Découvrir nos offres » ouvre les formules de Club Ligne : séance d'essai, carte de séances, abonnement. Le cours se fait sans paire. Essayer une paire pendant le cours est une option. Aucun prix.

@@ -35,3 +35,4 @@
 - 2026-12-03 — La page de quelqu'un qui n'est pas connecté : le nom du club, la photo de la salle, les prochaines séances visibles sans compte, et un moyen d'entrer — on n'y met pas la promesse de l'agence, ni les scénarios, ni un prix.
 - 2026-12-03 — « Découvrir nos offres » ouvre les formules de Club Ligne. Les offres de Decode restent sur le site de l'agence. Aucun prix.
 - 2026-12-03 — Le concept de Club Ligne est l'essai de baskets pendant le cours — c'est le déguisement — on reprend le prêt de chaussures sorti au parking le 2026-12-01. Les formules suivent le marché, sans prix : séance d'essai, carte de séances, abonnement. Chaque formule inclut une paire pendant le cours.
+- 2026-12-03 — Le cours se fait sans paire. Essayer une paire pendant le cours est une option en plus — on abandonne l'idée que chaque formule inclut une paire.
