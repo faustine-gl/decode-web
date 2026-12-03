@@ -1,4 +1,18 @@
 @import "tailwindcss";
+@import "../src/styles/atelier/tokens.css";
+@import "../src/styles/atelier/themes/sport.css";
+
+/* Le h1 global (Impact, capitales) est hors couche et gagne sur les classes
+   du hero. Sur l'essai, le titre reprend la taille et la police du thème. */
+[data-theme="sport"] h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 1.2;
+  text-transform: none;
+}
 
 @theme inline {
   --color-background: var(--background);
