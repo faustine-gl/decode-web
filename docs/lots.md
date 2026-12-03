@@ -42,7 +42,7 @@ Une story = un sous-agent = une branche `story/LN-XX-nom` partant de `main` = un
 ### Maquettes à produire
 | Zone | Écrans |
 |---|---|
-| Agence | Accueil (promesse, 5 scénarios, CTA), méthode en 4 étapes, page stack et fiche techno, contact, et prise de rendez-vous (choix d'un créneau, confirmation, annulation) |
+| Agence | Accueil (promesse, 5 scénarios, voir la démo), méthode en 3 étapes, page stack et fiche techno, contact |
 | Démo Club Ligne | Entrée et choix du scénario, planning, réservation, mes séances et annulation, boutique, fiche chaussure et pointure, panier, confirmation de commande, avant et après Sanity |
 | Coulisses | Panneau fermé et ouvert, journal en direct, carte d'une techno avec sa donnée réelle, exécution n8n étape par étape, schéma des flux, chiffres de la semaine |
 | E-mails | Confirmation de réservation, rappel J-1, confirmation de commande, alerte stock bas, accusé de contact, alerte prospect, rapport du lundi, confirmation et rappel de rendez-vous |
@@ -68,19 +68,20 @@ Une story = un sous-agent = une branche `story/LN-XX-nom` partant de `main` = un
 - Objectif : un visiteur comprend ce que fait Decode, joue 2 scénarios et peut écrire via le formulaire de contact
 - Fini quand : scénarios 1 et 2, pages agence et formulaire de contact en ligne. Oui de la propriétaire du projet, puis relecture du tuteur
 - Dates : 4 au 22 janv. 2027
-- Stories (à détailler par /lot-suivant) : L2-1 Medusa Cloud et catalogue · L2-2 Fiche, panier et commande (paiement fictif) · L2-3 E-mail de commande · L2-4 Contenus agence dans Sanity (accueil et méthode) · L2-5 Formulaire de contact (le CTA rendez-vous arrive au lot 3) · L2-6 Coulisses du scénario 2 · L2-7 Recette V1
+- Stories (à détailler par /lot-suivant) : L2-1 Medusa Cloud et catalogue · L2-2 Fiche, panier et commande (paiement fictif) · L2-3 E-mail de commande · L2-4 Contenus agence dans Sanity (accueil et méthode) · L2-5 Formulaire de contact · L2-6 Coulisses du scénario 2 · L2-7 Recette V1
 - Statut : à faire
 
 ## Lot 3 — Automatisations n8n
-- Objectif : les scénarios 3 et 4 tournent seuls, le rappel et l'alerte complètent les scénarios 1 et 2, et la prise de rendez-vous faite maison marche
-- Fini quand : les 4 workflows tournent une semaine sans intervention, chacun montre sa dernière exécution dans les coulisses, et un visiteur réserve puis annule un créneau de 30 minutes
+- Objectif : les scénarios 3 et 4 tournent seuls, le rappel et l'alerte complètent les scénarios 1 et 2
+- Fini quand : les 4 workflows tournent une semaine sans intervention, chacun montre sa dernière exécution dans les coulisses
 - Dates : 25 janv. au 5 févr. 2027
-- Stories (à détailler) : L3-1 Serveur Oracle, Docker et n8n en HTTPS · L3-2 Rappel J-1 · L3-3 Alerte stock bas · L3-4 Prospect entrant · L3-5 Rapport du lundi · L3-6 Coulisses des scénarios 3 et 4 · L3-7 Prise de rendez-vous faite maison (créneaux dans Supabase, confirmation et rappel par n8n et Resend, annulation)
+- Stories (à détailler) : L3-1 Serveur Oracle, Docker et n8n en HTTPS · L3-2 Rappel J-1 · L3-3 Alerte stock bas · L3-4 Prospect entrant · L3-5 Rapport du lundi · L3-6 Coulisses des scénarios 3 et 4
+- L3-7 Prise de rendez-vous faite maison : retirée le 2026-12-03. Le rendez-vous se prend sur le site de l'agence.
 - Statut : à faire
 
 ## Lot 4 — Contenu, page stack et mise en ligne
 - Objectif : le scénario 5 et la page stack sont en ligne, et le test des 3 personnes passe
-- Fini quand : 3 personnes jouent un scénario sans aide en moins de 3 minutes et trouvent le rendez-vous. `LOT 4 FINI` est écrit
+- Fini quand : 3 personnes jouent un scénario sans aide en moins de 3 minutes. `LOT 4 FINI` est écrit
 - Dates : 8 au 12 févr. 2027
 - Stories (à détailler) : L4-1 Scénario 5 : modifier le thème dans Sanity · L4-2 Page stack (16 fiches) · L4-3 Finitions · L4-4 Test et mise en ligne
 - Statut : à faire

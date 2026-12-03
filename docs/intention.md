@@ -3,7 +3,7 @@
 <!-- Reportée depuis la Page de cadrage du 1er décembre 2026 (onglet Vitrine Decode). -->
 
 ## L'idée
-Le site vitrine de Decode montre à un dirigeant de PME son problème réglé sous ses yeux. Il joue un scénario métier dans l'univers d'un club fictif, Club Ligne, puis ouvre les coulisses pour voir les outils qui le font tourner pour de vrai. Le but est qu'il prenne un rendez-vous de 30 minutes.
+Le site vitrine de Decode montre à un dirigeant de PME son problème réglé sous ses yeux. Il joue un scénario métier dans l'univers d'un club fictif, Club Ligne, puis ouvre les coulisses pour voir les outils qui le font tourner pour de vrai. Le rendez-vous et la vente se font sur le site de l'agence.
 
 ## Ce que ce n'est pas
 - Pas une vitrine de toute notre stack : seules les technos montrées dans la démo sont branchées, les autres ont une fiche.

@@ -2,7 +2,7 @@
 
 ## What This Is
 
-Le site vitrine de Decode montre à un dirigeant de PME son problème réglé sous ses yeux, dans le club fictif Club Ligne, puis les coulisses. Le but est un rendez-vous de 30 minutes. La source du quoi est `docs/brief.md`, `docs/textes.md`, `docs/stories/` et `docs/decisions.md`. Ce fichier ne les remplace pas.
+Le site vitrine de Decode montre à un dirigeant de PME son problème réglé sous ses yeux, dans le club fictif Club Ligne, puis les coulisses. La vente et le rendez-vous se font sur le site de l'agence. La source du quoi est `docs/brief.md`, `docs/textes.md`, `docs/stories/` et `docs/decisions.md`. Ce fichier ne les remplace pas.
 
 ## Core Value
 
@@ -12,7 +12,7 @@ Votre problème, réglé sous vos yeux.
 
 - **Customer**: dirigeants de PME, sans connaissance technique
 - **Revenue model**: la vente se fait par le site de l'agence, pas ici
-- **Success metric**: des rendez-vous de 30 minutes pris
+- **Success metric**: 3 personnes jouent un scénario sans aide en moins de 3 minutes
 - **Strategy notes**: `docs/brief.md`
 
 ## Requirements
@@ -32,6 +32,7 @@ Votre problème, réglé sous vos yeux.
 - Reprendre `web/`
 - Medusa Cloud à 29 $, Medusa v1, Sanity v2, routeur Pages, Node 22 comme cible
 - Prix, offres, cas client nommé
+- Le bouton « Réserver 30 minutes » et la prise de rendez-vous sur cette vitrine
 - Achat de `decodons.fr` et vérification Resend tant que Faustine n'a pas dit d'acheter
 - Oracle jusqu'à la mise en ligne
 

@@ -4,7 +4,7 @@
 
 ## Current
 
-Phase 1, plan 01-01. L'accueil vide est posé dans `app/`. Le serveur Playwright et la CI lancent encore `web/`, le temps que les tests de réservation de ce dossier restent verts.
+Phase 1, plan 01-01. L'accueil vide est dans `app/`, avec « Voir la démo » inactif. Le rendez-vous de 30 minutes n'est pas sur cette vitrine.
 
 ## Source
 
