@@ -256,3 +256,23 @@ test("quelqu’un de connecté voit sa prochaine séance, puis les séances poss
   await page.getByTestId("possible-sortie").click();
   await expect(page.getByTestId("avec-paire")).toBeVisible();
 });
+
+test("déplacer une séance, ou la garder, puis l’annuler", async ({ page }) => {
+  await ecran(page, "membre");
+  await page.getByTestId("deplacer").click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Déplacer");
+  await page.getByTestId("garder-seance").click();
+  await expect(page.getByTestId("prochaine")).toContainText("Renfo");
+  await page.getByTestId("deplacer").click();
+  await page.getByTestId("cible-sortie").click();
+  await expect(page.getByTestId("prochaine")).toContainText("Sortie longue");
+  await expect(page.getByTestId("possible-renfo")).toBeVisible();
+  await expect(page.getByTestId("flash")).toContainText("Séance déplacée");
+  await page.getByTestId("annuler-prochaine").click();
+  await page.getByTestId("garder").click();
+  await expect(page.getByTestId("prochaine")).toContainText("Sortie longue");
+  await page.getByTestId("annuler-prochaine").click();
+  await page.getByTestId("confirmer-annulation").click();
+  await expect(page.getByTestId("vide")).toHaveText("Aucune séance confirmée.");
+  await expect(page.getByTestId("possible-sortie")).toBeVisible();
+});

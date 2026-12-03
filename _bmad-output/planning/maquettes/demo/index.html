@@ -243,6 +243,7 @@
           <option value="entree">Entrée</option>
           <option value="salle">Salle</option>
           <option value="membre">Chez moi</option>
+          <option value="deplacer">Déplacer</option>
           <option value="offres">Formules</option>
           <option value="connexion">Connexion</option>
           <option value="planning">Planning</option>
@@ -311,6 +312,7 @@
       entree: "Lecture : Sanity, scénarios, ordre 1 à 5.",
       salle: "Lecture : le nom du club, la photo, les séances à venir. Pas de compte.",
       membre: "La prochaine séance confirmée, puis les séances encore possibles.",
+      deplacer: "Choisir une autre séance. L’ancienne place revient.",
       offres: "Les formules du marché : séance d'essai, carte, abonnement. La paire est une option. Aucun prix.",
       connexion: "Le bouton de connexion. Le formulaire n’est pas sur cette page.",
       planning: "Lecture : Supabase, séances à venir. Les places se calculent.",
@@ -336,6 +338,7 @@
       seanceId: "sortie",
       paire: false,
       reservationId: "r-renfo",
+      retour: "seances",
       produitId: "route",
       pointure: "",
       reservations: [
@@ -375,7 +378,7 @@
       return n === 1 ? "1 place" : n + " places";
     }
     function bloqueSupabase() {
-      return ["planning", "reservation", "seances", "annulation", "salle", "membre"].includes(state.screen);
+      return ["planning", "reservation", "seances", "annulation", "deplacer", "salle", "membre"].includes(state.screen);
     }
     function qtePanier() {
       return state.panier.reduce((sum, line) => sum + line.qte, 0);
@@ -427,9 +430,25 @@
       state.flash = reservation.paire ? "Paire ajoutée pour ce cours." : "Paire retirée. Le cours reste.";
       draw();
     }
-    function ouvrirAnnulation(id) {
+    function ouvrirAnnulation(id, retour) {
       state.reservationId = id;
+      state.retour = retour || "seances";
       setScreen("annulation");
+    }
+    function ouvrirDeplacer(id) {
+      state.reservationId = id;
+      state.retour = "membre";
+      setScreen("deplacer");
+    }
+    function confirmerDeplacer(seanceId) {
+      if (state.etat === "pause-supabase" || state.etat === "erreur" || state.etat === "chargement" || state.etat === "vide") return;
+      const reservation = state.reservations.find((item) => item.id === state.reservationId);
+      const cible = seanceParId(seanceId);
+      if (!reservation || reservation.statut !== "confirmee" || !cible || !future(cible) || places(cible) <= 0) return;
+      if (cible.id === reservation.seanceId) return;
+      reservation.seanceId = cible.id;
+      state.flash = "Séance déplacée. L’ancienne place est revenue.";
+      setScreen(state.retour || "membre", true);
     }
     function confirmerAnnulation() {
       if (state.etat === "pause-supabase" || state.etat === "erreur" || state.etat === "chargement" || state.etat === "vide") return;
@@ -439,7 +458,7 @@
       if (!seance || !future(seance)) return;
       reservation.statut = "annulee";
       state.flash = "Séance annulée. La place est revenue au planning. L’e-mail d’annulation part.";
-      setScreen("seances", true);
+      setScreen(state.retour || "seances", true);
     }
     function ajouter() {
       const produit = produitParId(state.produitId);
@@ -533,6 +552,7 @@
       entree: "Choisir un scénario",
       salle: "Club Ligne",
       membre: "Prochaine séance",
+      deplacer: "Déplacer",
       offres: "Les formules",
       connexion: "Se connecter",
       planning: "Planning",
@@ -583,7 +603,7 @@
       const deja = new Set(confirmeesFutures.map((item) => item.seance.id));
       const possibles = SEANCES.filter((item) => future(item) && !deja.has(item.id));
       const blocProchaine = prochaine
-        ? `<article class="ligne" data-testid="prochaine"><span><strong>${esc(prochaine.seance.titre)}</strong><span class="meta">${esc(prochaine.seance.jour)}, ${esc(prochaine.seance.heure)}. ${prochaine.paire ? "Avec une paire" : "Sans paire"}</span></span><button class="quiet" type="button" data-action="basculer-paire" data-reservation="${prochaine.id}" data-testid="paire-${prochaine.seance.id}">${prochaine.paire ? "Retirer la paire" : "Essayer une paire"}</button></article>`
+        ? `<article class="ligne" data-testid="prochaine"><span><strong>${esc(prochaine.seance.titre)}</strong><span class="meta">${esc(prochaine.seance.jour)}, ${esc(prochaine.seance.heure)}. ${prochaine.paire ? "Avec une paire" : "Sans paire"}</span></span><span class="actions"><button class="quiet" type="button" data-action="basculer-paire" data-reservation="${prochaine.id}" data-testid="paire-${prochaine.seance.id}">${prochaine.paire ? "Retirer la paire" : "Essayer une paire"}</button><button class="quiet" type="button" data-action="ouvrir-deplacer" data-reservation="${prochaine.id}" data-testid="deplacer">Déplacer</button><button class="quiet" type="button" data-action="ouvrir-annulation" data-reservation="${prochaine.id}" data-retour="membre" data-testid="annuler-prochaine">Annuler</button></span></article>`
         : `<p class="lead" data-testid="vide">Aucune séance confirmée.</p>`;
       const rows = possibles.map((item) => {
         const reste = places(item);
@@ -690,7 +710,24 @@
       const seance = seanceParId(reservation.seanceId);
       const inactif = reservation.statut !== "confirmee" || !future(seance);
       const raison = reservation.statut !== "confirmee" ? "Déjà annulée. Le bouton est inactif." : (!future(seance) ? "Séance commencée. Le bouton est inactif." : "La place revient au planning.");
-      return `<div class="corps"><h1>Annuler la séance</h1><p class="lead">${esc(seance.titre)}, ${esc(seance.jour)}, ${esc(seance.heure)}.</p><p class="meta">${esc(raison)}</p><div class="actions"><button class="primary" type="button" data-action="confirmer-annulation" data-testid="confirmer-annulation"${inactif ? " disabled" : ""}>Annuler la séance</button><button class="quiet" type="button" data-action="aller" data-ecran="seances" data-testid="garder">Garder la place</button></div></div>`;
+      return `<div class="corps"><h1>Annuler la séance</h1><p class="lead">${esc(seance.titre)}, ${esc(seance.jour)}, ${esc(seance.heure)}.</p><p class="meta">${esc(raison)}</p><div class="actions"><button class="primary" type="button" data-action="confirmer-annulation" data-testid="confirmer-annulation"${inactif ? " disabled" : ""}>Annuler la séance</button><button class="quiet" type="button" data-action="retour-gestion" data-testid="garder">Garder la place</button></div></div>`;
+    }
+    function ecranDeplacer() {
+      const reservation = state.reservations.find((item) => item.id === state.reservationId && item.statut === "confirmee");
+      if (!reservation) {
+        return `<div class="corps"><h1>Déplacer</h1><p class="lead">Choisissez une séance confirmée.</p></div>`;
+      }
+      const actuelle = seanceParId(reservation.seanceId);
+      const cibles = SEANCES.filter((item) => future(item) && item.id !== actuelle.id);
+      const rows = cibles.map((item) => {
+        const reste = places(item);
+        const meta = `${item.jour}, ${item.heure}. ${libellePlaces(reste)}`;
+        if (reste <= 0) {
+          return `<div class="slot is-full" data-testid="cible-${item.id}"><span class="when">${esc(item.heure)}</span><span><strong>${esc(item.titre)}</strong><span class="meta">${esc(meta)}</span></span></div>`;
+        }
+        return `<button class="slot" type="button" data-action="confirmer-deplacer" data-seance="${item.id}" data-testid="cible-${item.id}"><span class="when">${esc(item.heure)}</span><span><strong>${esc(item.titre)}</strong><span class="meta">${esc(meta)}</span></span></button>`;
+      }).join("");
+      return `<div><div class="corps"><h1>Déplacer</h1><p class="lead">${esc(actuelle.titre)}, ${esc(actuelle.jour)}, ${esc(actuelle.heure)}. Choisir une autre séance, ou garder celle-ci.</p><button class="quiet" type="button" data-action="retour-gestion" data-testid="garder-seance">Garder cette séance</button></div><div>${rows}</div></div>`;
     }
     function ecranBoutique() {
       if (state.etat === "vide") {
@@ -765,6 +802,7 @@
       entree: ecranEntree,
       salle: ecranSalle,
       membre: ecranMembre,
+      deplacer: ecranDeplacer,
       offres: ecranOffres,
       connexion: ecranConnexion,
       planning: ecranPlanning,
@@ -809,7 +847,10 @@
         state.paire = node.dataset.paire === "oui";
         draw();
       } else if (action === "basculer-paire") basculerPaire(node.dataset.reservation); else if (action === "reserver") reserver();
-      else if (action === "ouvrir-annulation") ouvrirAnnulation(node.dataset.reservation);
+      else if (action === "ouvrir-annulation") ouvrirAnnulation(node.dataset.reservation, node.dataset.retour);
+      else if (action === "ouvrir-deplacer") ouvrirDeplacer(node.dataset.reservation);
+      else if (action === "confirmer-deplacer") confirmerDeplacer(node.dataset.seance);
+      else if (action === "retour-gestion") setScreen(state.retour || "seances");
       else if (action === "confirmer-annulation") confirmerAnnulation();
       else if (action === "ouvrir-fiche") {
         state.produitId = node.dataset.produit;

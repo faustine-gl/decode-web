@@ -39,3 +39,4 @@
 - 2026-12-03 — L'option se choisit sur la séance, dans les deux sens : prendre une paire, ou ne pas en prendre, y compris après la réservation tant que le cours n'a pas commencé — on ne la met pas dans la formule.
 - 2026-12-03 — La porte de Club Ligne est la page de salle — on abandonne le menu « Choisir un scénario » comme entrée. Le choix sur la séance est relu.
 - 2026-12-03 — Quelqu'un de connecté arrive sur sa prochaine séance, puis les séances encore possibles — on abandonne le planning comme page d'arrivée du membre.
+- 2026-12-03 — Sur la séance confirmée : annuler, ou déplacer vers une autre séance. Garder la séance est le retour. La place ancienne revient. La paire suit le déplacement.

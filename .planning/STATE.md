@@ -4,7 +4,7 @@
 
 ## Current
 
-La porte est la page de salle. Quelqu'un de connecté arrive sur sa prochaine séance, puis les séances possibles.
+La porte est la page de salle. Quelqu'un de connecté gère sa prochaine séance : paire, déplacer, annuler.
 
 ## Source
 
