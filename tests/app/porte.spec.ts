@@ -9,7 +9,7 @@ test("la porte est la salle, les formules n’ont pas de prix", async ({ page })
   await expect(page.getByTestId("login")).toHaveText("Se connecter");
   const offres = page.getByTestId("offres");
   await offres.hover();
-  await expect(offres).toHaveCSS("background-color", "rgb(28, 27, 25)");
+  await expect(offres).toHaveCSS("text-decoration-line", "underline");
   await offres.click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Les formules");
   await expect(page.getByTestId("formule-séance")).toContainText("Un cours.");
