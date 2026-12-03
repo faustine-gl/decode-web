@@ -12,15 +12,14 @@ export default defineConfig({
   workers: 1,
   reporter: "list",
   use: {
-    baseURL: process.env.PLAYWRIGHT_BASE_URL || "http://127.0.0.1:3000",
+    baseURL: process.env.PLAYWRIGHT_BASE_URL || "http://127.0.0.1:3001",
     trace: "on-first-retry",
   },
   webServer: {
-    command: "npm run dev --prefix web",
-    url: process.env.PLAYWRIGHT_BASE_URL || "http://127.0.0.1:3000",
+    command: "npm run dev --prefix app -- --port 3001",
+    url: process.env.PLAYWRIGHT_BASE_URL || "http://127.0.0.1:3001",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
-    env: { DEMO_RESET: "1" },
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
 });
