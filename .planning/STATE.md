@@ -4,7 +4,7 @@
 
 ## Current
 
-Relecture depuis la base. L'accueil agence sort le 2026-12-03. Prochain point : confirmer la phrase vitrine, déguisements, coulisses.
+Relecture depuis la base. La phrase vitrine est relue le 2026-12-03. Prochain point : la première page de Club Ligne.
 
 ## Source
 
