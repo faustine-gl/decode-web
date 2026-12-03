@@ -4,7 +4,7 @@
 
 ## Current
 
-Relecture depuis la base. La phrase vitrine est relue. Le 2026-12-03, le menu « Choisir un scénario » sort : le visiteur se balade. Prochain point : la page d'arrivée.
+Relecture depuis la base. L'arrivée dépend du compte (2026-12-03). Non connecté : accueil de salle. Connecté : séances, ou accueil personnel. À trancher.
 
 ## Source
 
