@@ -12,7 +12,7 @@ Relu le 2026-12-03.
 - Pas un site qui vend : c'est une vitrine et une démo technique. La vente se fait par le site de l'agence. Pas d'offres ni de prix, aucun client cité.
 
 ## Par qui / quoi on commence
-Quelqu'un qui n'est pas connecté arrive sur une page d'accueil de salle. Quelqu'un de connecté arrive sur ses séances, ou sur une page d'accueil à lui. Ensuite il se balade. Pas de menu de scénarios.
+Quelqu'un qui n'est pas connecté arrive sur une page d'accueil de salle. Quelqu'un de connecté arrive sur sa prochaine séance, et en dessous les séances encore possibles. Ensuite il se balade. Pas de menu de scénarios.
 
 ## Pour plus tard
 - Le prêt de chaussures.
@@ -21,4 +21,4 @@ Quelqu'un qui n'est pas connecté arrive sur une page d'accueil de salle. Quelqu
 - Des offres avec des prix, un cas client nommé.
 
 ## Prochain pas
-La phrase vitrine est relue. Le menu des scénarios sort. L'arrivée dépend du compte. Prochain point : la page de quelqu'un de connecté.
+La phrase vitrine est relue. Le menu des scénarios sort. L'arrivée dépend du compte. La page connectée est relue : prochaine séance, puis séances possibles. Prochain point : la page de salle du visiteur nouveau.

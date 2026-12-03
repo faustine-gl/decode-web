@@ -4,7 +4,7 @@
 
 ## Current
 
-Relecture depuis la base. L'arrivée dépend du compte (2026-12-03). Non connecté : accueil de salle. Connecté : séances, ou accueil personnel. À trancher.
+Relecture depuis la base. Connecté : sa prochaine séance, puis les séances possibles (2026-12-03). Prochain point : la page de salle pour quelqu'un qui n'est pas connecté.
 
 ## Source
 
