@@ -11,9 +11,9 @@
 
 ## Problème et cible
 Un prospect lit une liste de technos sans voir ce qu'elles font pour son métier.
-Nature du site : une vitrine et une démo technique. La vente se fait par le site de l'agence ; la vitrine sera peut-être achetée ensuite.
+Nature du site : la vitrine peut porter plusieurs déguisements. Club Ligne est celui qu'on construit. Les coulisses se mettent par-dessus. L'accueil, la méthode, les outils, les fiches et le contact sont le site de l'agence.
 Cible : dirigeants de PME, responsables marketing ou opérations, sur téléphone ou ordinateur, sans connaissance technique.
-Promesse : « Votre problème, réglé sous vos yeux. Puis les coulisses : les outils que nous utilisons vraiment. »
+La promesse « Votre problème, réglé sous vos yeux » est sur le site de l'agence, pas ici.
 
 ## Succès mesurable
 3 personnes extérieures jouent un scénario sans aide en moins de 3 minutes.

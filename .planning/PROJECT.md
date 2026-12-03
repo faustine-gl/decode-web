@@ -2,7 +2,7 @@
 
 ## What This Is
 
-Le site montre à un dirigeant de PME son problème réglé sous ses yeux. Il le voit dans un club fictif, Club Ligne, puis il ouvre les coulisses. Le rendez-vous et la vente se font sur le site de l'agence, pas ici. Phrase relue le 2026-12-03. La source du quoi est `docs/intention.md`, `docs/brief.md`, `docs/textes.md`, `docs/stories/` et `docs/decisions.md`. Ce fichier ne les remplace pas.
+Le site qu'on construit est la vitrine. Elle peut porter plusieurs déguisements. Club Ligne est celui qu'on construit. Les coulisses se mettent par-dessus. L'accueil de l'agence n'est pas dans ce dépôt. Phrase corrigée le 2026-12-03. La source du quoi est `docs/intention.md`, `docs/brief.md`, `docs/textes.md`, `docs/stories/` et `docs/decisions.md`. Ce fichier ne les remplace pas.
 
 ## Core Value
 

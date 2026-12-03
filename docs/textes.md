@@ -4,6 +4,8 @@
 
 ## Promesse
 
+Ce bloc est le site de l'agence, pas cette vitrine (2026-12-03). On ne le relit pas ici.
+
 Titre : Votre problème, réglé sous vos yeux.
 
 Sous-titre : Puis les coulisses : les outils que nous utilisons vraiment.

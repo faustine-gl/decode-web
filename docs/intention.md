@@ -3,7 +3,7 @@
 <!-- Reportée depuis la Page de cadrage du 1er décembre 2026 (onglet Vitrine Decode). -->
 
 ## L'idée
-Relue le 2026-12-03. Le site montre à un dirigeant de PME son problème réglé sous ses yeux. Il le voit dans un club fictif, Club Ligne, puis il ouvre les coulisses. Le rendez-vous et la vente se font sur le site de l'agence, pas ici.
+Corrigée le 2026-12-03. On construit la vitrine. Elle peut porter plusieurs déguisements. Club Ligne est celui qu'on construit. Les coulisses se mettent par-dessus. L'accueil, la méthode, les outils, les fiches et le contact sont le site de l'agence, pas ici.
 
 ## Ce que ce n'est pas
 Relu le 2026-12-03.
@@ -21,4 +21,4 @@ Le scénario 1 : réserver une séance, recevoir l'e-mail, et voir la réservati
 - Des offres avec des prix, un cas client nommé.
 
 ## Prochain pas
-Relecture depuis la base, une chose à la fois. L'idée et les limites sont relues. Prochain point : la promesse. Le reste des « validé » ne compte pas tant qu'il n'a pas été relu.
+Relecture depuis la base. L'accueil agence sort : c'est le site de l'agence. Prochain point : la phrase corrigée, vitrine à déguisements et coulisses par-dessus.

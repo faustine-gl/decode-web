@@ -34,7 +34,7 @@ Une story = un sous-agent = une branche `story/LN-XX-nom` partant de `main` = un
 | L0-1 Brief d'une page | `BRIEF VALIDÉ` daté dans decisions.md | — |
 | L0-2 Textes : promesse, 5 scénarios, méthode | Relus et validés par la propriétaire du projet | L0-1 |
 | L0-3 Architecture : flux des 7 technos, tables Supabase (dont les créneaux), 4 workflows n8n et la prise de rendez-vous | Chaque écran sait d'où vient sa donnée (`docs/architecture.md`) | L0-1 |
-| L0-4 Maquettes des pages agence | Mobile et ordinateur, états compris | L0-2 |
+| L0-4 Maquettes des pages agence | Retirées le 2026-12-03 : ces pages sont le site de l'agence | L0-2 |
 | L0-5 Maquettes de la démo Club Ligne | Réservation, boutique, scénario Sanity | L0-3 |
 | L0-6 Maquettes des coulisses et des e-mails | Chaque scénario a sa vue coulisses | L0-3 |
 | L0-7 Comptes et stories des lots 1 et 2 | Vercel, Supabase, Medusa Cloud, Sanity, Resend (domaine vérifié), Oracle | L0-4 à L0-6 |
@@ -68,7 +68,7 @@ Une story = un sous-agent = une branche `story/LN-XX-nom` partant de `main` = un
 - Objectif : un visiteur comprend ce que fait Decode, joue 2 scénarios et peut écrire via le formulaire de contact
 - Fini quand : scénarios 1 et 2, pages agence et formulaire de contact en ligne. Oui de la propriétaire du projet, puis relecture du tuteur
 - Dates : 4 au 22 janv. 2027
-- Stories (à détailler par /lot-suivant) : L2-1 Medusa Cloud et catalogue · L2-2 Fiche, panier et commande (paiement fictif) · L2-3 E-mail de commande · L2-4 Contenus agence dans Sanity (accueil et méthode) · L2-5 Formulaire de contact · L2-6 Coulisses du scénario 2 · L2-7 Recette V1
+- Stories (à détailler par /lot-suivant) : L2-1 Medusa Cloud et catalogue · L2-2 Fiche, panier et commande (paiement fictif) · L2-3 E-mail de commande · L2-4 Contenus agence dans Sanity : retiré le 2026-12-03, c'est le site de l'agence · L2-5 Formulaire de contact : retiré le 2026-12-03, c'est le site de l'agence · L2-6 Coulisses du scénario 2 · L2-7 Recette V1
 - Statut : à faire
 
 ## Lot 3 — Automatisations n8n

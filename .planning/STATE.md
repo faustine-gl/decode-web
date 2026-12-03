@@ -4,7 +4,7 @@
 
 ## Current
 
-Relecture depuis la base. L'idée et les limites sont relues le 2026-12-03. La discussion GSD sur l'accueil est en pause. Prochain point : la promesse.
+Relecture depuis la base. L'accueil agence sort le 2026-12-03. Prochain point : confirmer la phrase vitrine, déguisements, coulisses.
 
 ## Source
 
