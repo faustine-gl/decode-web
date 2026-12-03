@@ -41,11 +41,21 @@ test("réserver une séance, puis l’annuler", async ({ page }) => {
   expect(await page.getByTestId("seance-force").evaluate((node) => node.tagName)).toBe("DIV");
 
   await page.getByTestId("seance-sortie").click();
+  await page.getByTestId("avec-paire").click();
+  await expect(page.getByTestId("avec-paire")).toHaveAttribute("aria-pressed", "true");
+  await page.getByTestId("sans-paire").click();
+  await expect(page.getByTestId("sans-paire")).toHaveAttribute("aria-pressed", "true");
+  await page.getByTestId("avec-paire").click();
   await expect(page.getByTestId("reserver")).toBeEnabled();
   await page.getByTestId("reserver").click();
 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Mes séances");
   await expect(page.getByTestId("flash")).toContainText("Place confirmée");
+  await expect(page.getByTestId("etat-paire-sortie")).toContainText("Avec une paire");
+  await page.getByTestId("paire-sortie").click();
+  await expect(page.getByTestId("etat-paire-sortie")).toContainText("Sans paire");
+  await page.getByTestId("paire-sortie").click();
+  await expect(page.getByTestId("etat-paire-sortie")).toContainText("Avec une paire");
   await expect(page.getByText("Sortie longue")).toBeVisible();
   await expect(page.getByTestId("annuler-footing")).toBeDisabled();
 

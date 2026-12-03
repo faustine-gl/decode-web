@@ -4,7 +4,7 @@
 
 ## Current
 
-Relecture depuis la base. Le cours se fait sans paire. Essayer une paire pendant le cours est une option (2026-12-03).
+Le cours se fait sans paire. Sur la séance, on peut prendre une paire ou la retirer, tant que le cours n'a pas commencé.
 
 ## Source
 

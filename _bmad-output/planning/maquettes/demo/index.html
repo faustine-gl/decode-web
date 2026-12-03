@@ -332,6 +332,7 @@
       etat: "normal",
       suite: "",
       seanceId: "sortie",
+      paire: false,
       reservationId: "r-renfo",
       produitId: "route",
       pointure: "",
@@ -411,9 +412,18 @@
       if (state.etat === "pause-supabase" || state.etat === "erreur" || state.etat === "chargement" || state.etat === "vide") return;
       const seance = seanceParId(state.seanceId);
       if (!seance || !future(seance) || places(seance) <= 0 || confirmees(seance.id).length) return;
-      state.reservations.push({ id: "r-" + seance.id + "-" + (state.reservations.length + 1), seanceId: seance.id, statut: "confirmee" });
+      state.reservations.push({ id: "r-" + seance.id + "-" + (state.reservations.length + 1), seanceId: seance.id, statut: "confirmee", paire: state.paire });
       state.flash = "Place confirmée. L’e-mail de confirmation part.";
       setScreen("seances", true);
+    }
+    function basculerPaire(id) {
+      const reservation = state.reservations.find((item) => item.id === id);
+      if (!reservation || reservation.statut !== "confirmee") return;
+      const seance = seanceParId(reservation.seanceId);
+      if (!seance || !future(seance)) return;
+      reservation.paire = !reservation.paire;
+      state.flash = reservation.paire ? "Paire ajoutée pour ce cours." : "Paire retirée. Le cours reste.";
+      draw();
     }
     function ouvrirAnnulation(id) {
       state.reservationId = id;
@@ -613,7 +623,8 @@
       const raison = state.etat === "vide" || reste <= 0 ? "Séance complète. Le bouton est inactif." : (deja ? "Déjà réservée. Le bouton est inactif." : "");
       const bouton = `<button class="primary" type="button" data-action="reserver" data-testid="reserver"${inactif ? " disabled" : ""}>Réserver</button>`;
       const marque = state.etat === "vide" ? ' data-testid="vide"' : "";
-      return `<div class="corps"><h1>${esc(seance.titre)}</h1><p class="lead">${esc(seance.jour)}, ${esc(seance.heure)} à ${esc(seance.finHeure)}. <span data-testid="places-reservation">${esc(libellePlaces(reste))}</span></p>${raison ? `<p class="meta"${marque}>${esc(raison)}</p>` : ""}<div class="actions">${bouton}<button class="quiet" type="button" data-action="aller" data-ecran="planning">Retour au planning</button></div></div>`;
+      const choix = `<div class="pointures" data-testid="choix-paire"><button type="button" data-action="paire" data-paire="non" aria-pressed="${state.paire ? "false" : "true"}" data-testid="sans-paire">Sans paire</button><button type="button" data-action="paire" data-paire="oui" aria-pressed="${state.paire ? "true" : "false"}" data-testid="avec-paire">Essayer une paire</button></div>`;
+      return `<div class="corps"><h1>${esc(seance.titre)}</h1><p class="lead">${esc(seance.jour)}, ${esc(seance.heure)} à ${esc(seance.finHeure)}. <span data-testid="places-reservation">${esc(libellePlaces(reste))}</span></p>${raison ? `<p class="meta"${marque}>${esc(raison)}</p>` : ""}${inactif ? "" : choix}<div class="actions">${bouton}<button class="quiet" type="button" data-action="aller" data-ecran="planning">Retour au planning</button></div></div>`;
     }
     function ecranSeances() {
       if (state.etat === "vide") {
@@ -628,11 +639,14 @@
       }
       const rows = lignes.map((item) => {
         const passee = !future(item.seance);
-        const meta = `${item.seance.jour}, ${item.seance.heure}${passee ? ". Séance commencée" : ""}`;
+        const meta = `${item.seance.jour}, ${item.seance.heure}. ${item.paire ? "Avec une paire" : "Sans paire"}${passee ? ". Séance commencée" : ""}`;
+        const paire = passee
+          ? ""
+          : `<button class="quiet" type="button" data-action="basculer-paire" data-reservation="${item.id}" data-testid="paire-${item.seance.id}">${item.paire ? "Retirer la paire" : "Essayer une paire"}</button>`;
         const bouton = passee
           ? `<button class="quiet" type="button" disabled data-testid="annuler-${item.seance.id}">Séance commencée</button>`
           : `<button class="quiet" type="button" data-action="ouvrir-annulation" data-reservation="${item.id}" data-testid="annuler-${item.seance.id}">Annuler</button>`;
-        return `<div class="ligne${passee ? " is-off" : ""}"><span><strong>${esc(item.seance.titre)}</strong><span class="meta">${esc(meta)}</span></span>${bouton}</div>`;
+        return `<div class="ligne${passee ? " is-off" : ""}"><span><strong>${esc(item.seance.titre)}</strong><span class="meta" data-testid="etat-paire-${item.seance.id}">${esc(meta)}</span></span><span class="actions">${paire}${bouton}</span></div>`;
       }).join("");
       return `<div><div class="corps"><h1>Mes séances</h1><p class="lead">Les séances confirmées. Annuler retire la place, si elle n’a pas commencé.</p></div><div>${rows}</div></div>`;
     }
@@ -757,10 +771,14 @@
         const scenario = SCENARIOS.find((item) => item.cle === node.dataset.scenario);
         if (scenario.ecran) setScreen(scenario.ecran);
         else { state.suite = scenario.cle; draw(); }
-      } else if (action === "choisir-seance") {
+      }       else if (action === "choisir-seance") {
         state.seanceId = node.dataset.seance;
+        state.paire = false;
         setScreen("reservation");
-      } else if (action === "reserver") reserver();
+      } else if (action === "paire") {
+        state.paire = node.dataset.paire === "oui";
+        draw();
+      } else if (action === "basculer-paire") basculerPaire(node.dataset.reservation); else if (action === "reserver") reserver();
       else if (action === "ouvrir-annulation") ouvrirAnnulation(node.dataset.reservation);
       else if (action === "confirmer-annulation") confirmerAnnulation();
       else if (action === "ouvrir-fiche") {
