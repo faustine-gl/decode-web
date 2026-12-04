@@ -1,0 +1,15 @@
+---
+description: Règles Decode Pro, identiques dans chaque dépôt. Lire AGENTS.md, DECODE_PRO.md et STATUS.md.
+alwaysApply: true
+---
+
+Lire `AGENTS.md`, puis `DECODE_PRO.md` et `STATUS.md`, avant de modifier le dépôt.
+
+- Faustine ne touche pas à git. L'agent commit, ouvre la pull request et la fusionne. Deux pull requests ouvertes au maximum.
+- Ne la solliciter que pour un blocage ou une décision.
+- Chaque compte rendu finit par « Prochaines étapes » (qui fait quoi, ou « aucune »).
+- Un lot commence quand le précédent est fini.
+- Pas de code d'interface avant des maquettes validées.
+- Une idée nouvelle va dans `docs/parking.md`.
+- Petite tâche : modèle léger. Gros lot : modèle plus puissant.
+- Budget hebdomadaire serré : pause et compte rendu.
