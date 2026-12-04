@@ -250,15 +250,15 @@ L'adresse d'envoi est `RESEND_FROM` (domaine vérifié au lot 0). La boîte Deco
 | E-mail | Qui l'envoie | Destinataire | Données |
 |---|---|---|---|
 | Confirmation de réservation | Next.js, après l'insert `confirmee` | `comptes.email` | Titre et heure de la séance |
-| Annulation de séance | Next.js, après le passage à `annulee` | `comptes.email` | Titre et heure. Exigé par L1-4. Absent de la liste des 9 e-mails de L0-6 |
+| Annulation de séance | Next.js, après le passage à `annulee` | `comptes.email` | Titre et heure. Exigé par L1-4. Absent de la liste des 7 e-mails de L0-6 |
 | Rappel J-1 | n8n, workflow 1 | `comptes.email` | Titre et heure |
 | Confirmation de commande | Next.js, après la commande Medusa | E-mail saisi au panier | Modèles et pointures. Pas de montant dans cet e-mail |
 | Alerte stock bas | n8n, workflow 2 | `DECODE_ALERT_EMAIL` | Modèle, pointure, stock |
 | Accusé de contact | Next.js, après l'insert `prospects` | `prospects.email` | Le fait que le message est enregistré |
 | Alerte prospect | n8n, workflow 3 | `DECODE_ALERT_EMAIL` | Nom, e-mail, message |
 | Rapport du lundi | n8n, workflow 4 | `DECODE_ALERT_EMAIL` | Les chiffres décrits au workflow 4 |
-| Confirmation de rendez-vous | n8n, export rendez-vous | `creneaux.email` | Heure et lien du `jeton` |
-| Rappel de rendez-vous | n8n, export rendez-vous | `creneaux.email` | Heure |
+
+Confirmation de rendez-vous et rappel de rendez-vous : supprimés le 2026-12-04. Le rendez-vous se prend sur le site de l'agence.
 
 ## Contenus Sanity
 

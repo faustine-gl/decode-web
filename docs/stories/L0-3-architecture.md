@@ -12,7 +12,7 @@ On sait, pour chaque écran, d'où vient sa donnée et quelle techno la produit.
 - [x] Schéma des flux entre Next.js, Supabase, Medusa, Sanity, Resend, n8n et Docker
 - [x] Tables Supabase listées (comptes, séances, réservations, prospects, créneaux de rendez-vous, compteurs)
 - [x] Les 4 workflows n8n décrits (déclencheur, étapes, sortie)
-- [x] La prise de rendez-vous faite maison décrite : table des créneaux, réservation, confirmation et rappel par n8n (construite au lot 3)
+- [x] La prise de rendez-vous faite maison décrite : table des créneaux et réservation (construite au lot 3, puis retirée le 2026-12-03). Les e-mails de confirmation et de rappel de rendez-vous sont supprimés le 2026-12-04
 - [x] Chaque écran du lot 0 a sa source de données
 
 ## Jusqu'au bout

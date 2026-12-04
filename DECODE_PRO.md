@@ -32,7 +32,7 @@ Pas de page HTML de suivi tant que ce n'est pas demandé. Ici : pas avant le lun
 - Site : https://decode-web.vercel.app
 - Produit : vitrine Decode. Cadrage A : une démo jouable et fonctionnelle, avec de vraies stacks, derrière le site de l'agence. La démo Club Ligne est dans `app/`.
 - Étape BMAD : architecture.
-- Maquettes : lot 0 à refaire dans Figma. Validation visée du 9 au 11 décembre 2026. Les HTML du dépôt ne font plus foi pour le design.
+- Maquettes : lot 0 à refaire dans Figma, https://www.figma.com/design/huP4VpVw12HC7HiQxF2CYP. Validation visée du 9 au 11 décembre 2026. Les HTML du dépôt ne font plus foi pour le design.
 - Échéance : V1 le 22 janvier 2027.
 - Jetons : `#3D48FF` et Barlow. Le dessin noté dans `_bmad-output/planning/maquettes/DESIGN.md` précise Barlow Condensed et le cobalt `#3D48FF`.
 - Brief de Glass : aucune copie dans le dépôt.
