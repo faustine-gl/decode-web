@@ -11,7 +11,7 @@ Les comptes existent et les stories des lots 1 et 2 sont prêtes à confier.
 - [ ] Comptes créés : Vercel, Supabase, Medusa Cloud, Sanity, Resend (domaine vérifié), Oracle
 - [ ] Aucun secret dans le dépôt (variables d'environnement seulement)
 - [ ] Stories L1-1 à L1-5 relues, L2-1 à L2-7 écrites
-- [ ] `MAQUETTES LOT 0 VALIDÉES` écrit dans `decisions.md`
+- [ ] Les maquettes du lot 0 sont refaites dans Figma et validées (cible 9-11 déc. 2026). On n'écrit pas `MAQUETTES LOT 0 VALIDÉES`.
 
 ## Jusqu'au bout
 1. **Geste et inverse** — créer un compte / noter comment le fermer

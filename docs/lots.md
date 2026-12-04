@@ -24,7 +24,7 @@ Une story = un sous-agent = une branche `story/LN-XX-nom` partant de `main` = un
 ## Lot 0 — Maquettes et specs
 - Objectif : tout est décidé et dessiné avant la première ligne de code
 - Périmètre : voir « Maquettes à produire » ci-dessous, en mobile et en ordinateur
-- Fini quand : `BRIEF VALIDÉ` et `MAQUETTES LOT 0 VALIDÉES` sont écrits dans decisions.md, les 6 comptes existent, et les stories des lots 1 et 2 sont prêtes
+- Fini quand : `BRIEF VALIDÉ` est écrit, les maquettes du lot 0 sont refaites dans Figma et validées (cible 9-11 déc. 2026), les 6 comptes existent, et les stories des lots 1 et 2 sont prêtes. On n'écrit pas `MAQUETTES LOT 0 VALIDÉES`.
 - Dates : 2 au 11 déc. 2026
 - Stories : L0-1 à L0-7 (`docs/stories/`)
 - Statut : à faire
