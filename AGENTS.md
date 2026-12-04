@@ -4,9 +4,9 @@ Replace placeholders before the first agent session. Never put secrets, password
 
 - **Projet** : `PROJECT_KIND=lab`. Démo Club Ligne. Primary frame = **Projet**, not only the app folder. Cadrage : `_bmad-output/party-mode/cadrage-demo.md`.
 - **BMAD** : root = this repo (`_bmad/`). Output → `_bmad-output/`. Méthode : `docs/METHODE.md`.
-- **App** : `web` · `npm run dev --prefix web` → `http://127.0.0.1:3000`. Ce site n’est pas le dessin. La démo visuelle est la maquette `_bmad-output/planning/maquettes/` → `http://127.0.0.1:8765`.
-- **Auth** : pas de mot de passe. Un e-mail déjà connu dans les membres a le tarif membre. L’accueil du club est une page ouverte, pour la démo.
-- **DB** : fichier local `web/data/runtime.json` via le module `web/src/lib/orders.ts`. Medusa + Neon remplaceront ce fichier. Une seule base.
+- **App** : `app` · `npm run dev --prefix app -- --port 3001` → `http://127.0.0.1:3001`. Club Ligne : la porte, les formules, la connexion, le membre, le bureau.
+- **Auth** : pas de mot de passe. Un e-mail déjà connu entre. `lea@ligne.club` est membre, `salle@ligne.club` ouvre le bureau.
+- **DB** : les séances et les comptes de démo sont dans `app/lib/club.ts`. Pas de prix.
 - **jcode** : parallel builds = jcode + ownership + worktree — never N Cursor agents on the same checkout. Rule: `.cursor/rules/parallel-builds.mdc` · map `docs/jcode-fanout.md` · launchers `scripts/jcode-fanout/`. Fill `HOTSPOTS=` in the rule and the ownership table before any fan-out.
 - **Playwright** : `npm test` at repo root.
 - **Language** : talk to the owner in the project language (default: French).

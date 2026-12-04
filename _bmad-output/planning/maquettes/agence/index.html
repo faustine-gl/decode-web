@@ -310,13 +310,7 @@
     const TEXTS = {
       titre: "Votre problème, réglé sous vos yeux.",
       sousTitre: "Puis les coulisses : les outils que nous utilisons vraiment.",
-      cta: "Réserver 30 minutes",
       demo: "Voir la démo",
-      beats: [
-        "Vous choisissez un créneau de 30 minutes.",
-        "Vous recevez la confirmation.",
-        "On regarde votre problème, pas une liste d’outils."
-      ],
       scenarios: [
         {
           douleur: "Je gère mes réservations à la main.",
@@ -347,8 +341,7 @@
       methode: [
         ["Le problème.", "On le dit avec vos mots, pas avec une liste d’outils."],
         ["La démo.", "Vous le voyez réglé, sur un métier concret."],
-        ["Les coulisses.", "Vous voyez les outils vraiment branchés, et pourquoi ceux-là."],
-        ["30 minutes.", "On regarde ce que ça donnerait chez vous."]
+        ["Les coulisses.", "Vous voyez les outils vraiment branchés, et pourquoi ceux-là."]
       ]
     }
 
@@ -511,7 +504,6 @@
       }
       return `<header class="top">
         <button class="mark" type="button" data-act="go" data-screen="accueil">Decode</button>
-        <button class="primary book" type="button" data-act="open-panel" data-testid="cta-reserver">${esc(TEXTS.cta)}</button>
         <nav class="nav" aria-label="Pages">
           ${item("accueil", "Accueil")}
           ${item("methode", "Méthode")}
@@ -519,10 +511,6 @@
           ${item("contact", "Contact")}
         </nav>
       </header>`
-    }
-
-    function beats() {
-      return `<ol class="beats">${TEXTS.beats.map((line, index) => `<li><b>${index + 1}</b><span>${esc(line)}</span></li>`).join("")}</ol>`
     }
 
     function homeFilled() {
@@ -537,10 +525,8 @@
         <h1>${esc(TEXTS.titre)}</h1>
         <p class="lead">${esc(TEXTS.sousTitre)}</p>
         <div class="actions">
-          <button class="primary" type="button" data-act="open-panel" data-testid="cta-hero">${esc(TEXTS.cta)}</button>
-          <button class="quiet" type="button" data-act="go" data-screen="demo" data-testid="cta-demo">${esc(TEXTS.demo)}</button>
+          <button class="primary" type="button" data-act="go" data-screen="demo" data-testid="cta-demo">${esc(TEXTS.demo)}</button>
         </div>
-        ${beats()}
         <section class="block">
           <h2>Les scénarios</h2>
           ${rows}
@@ -552,10 +538,8 @@
       return `<div class="wrap">
         <div class="notice" role="status"><p>La promesse n’est pas encore publiée.</p></div>
         <div class="actions after">
-          <button class="primary" type="button" data-act="open-panel" data-testid="cta-hero">${esc(TEXTS.cta)}</button>
-          <button class="quiet" type="button" data-act="go" data-screen="demo">${esc(TEXTS.demo)}</button>
+          <button class="primary" type="button" data-act="go" data-screen="demo" data-testid="cta-demo">${esc(TEXTS.demo)}</button>
         </div>
-        ${beats()}
       </div>`
     }
 
@@ -756,16 +740,16 @@
       }
       const table = {
         accueil: {
-          rempli: "Promesse, cinq scénarios, réserver 30 minutes.",
-          vide: "Le titre et la promesse ne sont pas publiés. Le bouton et les trois étapes restent.",
+          rempli: "Promesse, cinq scénarios, voir la démo.",
+          vide: "Le titre et la promesse ne sont pas publiés. Voir la démo reste.",
           chargement: "Squelette, sans texte inventé.",
           erreur: "La page ne s’affiche pas. Rien n’a été changé.",
-          "pause-sb": "La page reste. Réserver 30 minutes ouvre l’écran en pause.",
+          "pause-sb": "La page reste.",
           "pause-n8n": "La page reste."
         },
         methode: {
-          rempli: "Les quatre étapes validées.",
-          vide: "Les quatre étapes manquent.",
+          rempli: "Les trois étapes validées.",
+          vide: "Les trois étapes manquent.",
           chargement: "Squelette, sans texte inventé.",
           erreur: "La page ne s’affiche pas. Rien n’a été changé.",
           "pause-sb": "La page reste.",

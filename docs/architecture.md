@@ -4,7 +4,7 @@
      Fait foi avec le brief du 1er décembre 2026. Pas de code dans cette story.
      Le brouillon `_bmad-output/planning/architecture.md` (27 novembre) ne s'applique plus. -->
 
-L'app est une seule Next.js. Elle tourne sur Vercel Hobby. Les sept technos branchées sont Next.js, Supabase, Medusa (Medusa Cloud), Sanity, Resend, n8n et Docker. Docker ne fait tourner que n8n, sur la machine Oracle Always Free.
+L'app est une seule Next.js 16, routeur App, sur Node 24. Elle tourne sur Vercel Hobby. Les sept technos branchées sont Next.js, Supabase, Medusa 2 (Docker local, pas Medusa Cloud), Sanity 6, Resend, n8n 2 et Docker. Docker fait tourner Medusa pendant le développement, et n8n. Oracle reste en attente jusqu'à la mise en ligne. Le dossier `web/` est abandonné. L'app neuve est dans `app/`. Les pages agence (accueil, méthode, outils, fiches, contact) ne sont pas dans cette app : elles sont le site de l'agence (2026-12-03).
 
 Les heures ci-dessous sont en Europe/Paris. Les instants sont stockés en UTC.
 
@@ -17,7 +17,7 @@ flowchart TB
     next[Next.js]
   end
   supabase[Supabase]
-  medusa[Medusa Cloud]
+  medusa[Medusa 2, Docker local]
   sanity[Sanity]
   resend[Resend]
   subgraph oracle [Machine Oracle Always Free]
@@ -43,10 +43,10 @@ flowchart TB
 |---|---|
 | Next.js | Pages agence, démo Club Ligne, coulisses, formulaires. Seule porte d'écriture des actions du visiteur |
 | Supabase | Comptes, séances, réservations, prospects, créneaux, compteurs, limite anti-spam. Le temps réel alimente le journal |
-| Medusa | Boutique : 6 modèles, pointures, stock, panier, commande. Sa base est celle de Medusa Cloud |
+| Medusa 2 | Boutique : 6 modèles, pointures, stock, panier, commande. Docker local pendant le développement. La question Cloud se revoit à la mise en ligne |
 | Sanity | Tous les textes et le thème que le scénario 5 modifie |
 | Resend | Tous les e-mails |
-| n8n | Les 4 workflows, plus la confirmation et le rappel de rendez-vous |
+| n8n | Les 4 workflows. La confirmation et le rappel de rendez-vous ne sont pas sur cette vitrine |
 | Docker | Fait tourner n8n. `docker/docker-compose.yml` est versionné au lot 3. Docker n'a pas de donnée métier |
 
 Le navigateur parle à Next.js. Une seule exception : le journal ouvert s'abonne au temps réel Supabase sur `reservations` et `seances`, pour apparaître en moins de 3 secondes.
@@ -142,6 +142,8 @@ Il n'y a pas d'écran pour retirer un message. La ligne reste. C'est l'inverse p
 
 ### `creneaux`
 
+Hors vitrine depuis le 2026-12-03. Cette table ne se construit pas ici. Le rendez-vous se prend sur le site de l'agence. Le détail ci-dessous reste comme trace, il n'est plus à coder.
+
 Un créneau dure 30 minutes. Une ligne = un créneau. Le rendez-vous de l'agence n'exige pas un compte Club Ligne.
 
 | Champ | Type | Règle |
@@ -225,6 +227,8 @@ Si n8n est arrêté, aucun de ces quatre ne part. Les lignes déjà écrites par
 
 ## Prise de rendez-vous
 
+Hors vitrine depuis le 2026-12-03. Ne pas construire les exports ni les écrans décrits ensuite.
+
 Construite au lot 3. Elle n'est pas l'un des 4 workflows. Deux exports à part : `n8n/workflows/rendez-vous-confirmation.json` et `n8n/workflows/rendez-vous-rappel.json`.
 
 Le visiteur ouvre les créneaux `libre` (Next.js ne renvoie que `id`, `debut`, `fin`, `statut`). Il envoie son nom et son e-mail. Le champ piège et la limite IP sont les mêmes que pour le contact. Next.js réserve la ligne comme décrit dans `creneaux`.
@@ -260,14 +264,14 @@ L'adresse d'envoi est `RESEND_FROM` (domaine vérifié au lot 0). La boîte Deco
 |---|---|---|---|
 | `accueil` | 1 | `titre`, `promesse` | Accueil |
 | `scenario` | 5 | `cle` (`reserver`, `acheter`, `prospect`, `rapport`, `apparence`), `ordre` (1 à 5), `douleur`, `vecu`, `coulisses` | Accueil, entrée de la démo |
-| `methode` | 1 | `etapes` : 4 éléments, chacun `ordre` (1 à 4), `titre`, `texte` | Méthode |
+| `methode` | 1 | `etapes` : 3 éléments, chacun `ordre` (1 à 3), `titre`, `texte` | Méthode |
 | `technoBranchee` | 7 | `cle` (`next`, `supabase`, `medusa`, `sanity`, `resend`, `n8n`, `docker`), `nom`, `texte` | Page stack, les sept branchées |
 | `ficheTechno` | 16 | `slug`, `nom`, `texte` | Fiche d'une techno non branchée |
 | `apparence` | 1 | `jeton` : nom d'un jeton déjà présent dans le projet | Avant / après du scénario 5 |
 
 Les 16 fiches, et rien d'autre : Webflow, Payload, Strapi, Shopify, Squarespace, Vendure, Make, Zapier, Power Automate, HubSpot, Twenty, Airtable, Pennylane, Neon, Metabase, Cloudflare.
 
-Le libellé du bouton d'accueil est fixe : « Réserver 30 minutes ».
+Le bouton d'accueil est « Voir la démo ». Il n'y a pas de bouton de rendez-vous.
 
 Scénario 5 : le visiteur édite `apparence` dans le Studio Sanity (sans code dans le dépôt). « Avant » lit le document publié. « Après » lit la valeur qu'il vient d'enregistrer. Le compte Studio n'est pas un compte `comptes`.
 
@@ -285,8 +289,8 @@ Chargement : le squelette de l'écran, sans donnée inventée. Erreur (réseau, 
 
 | Écran | Lecture | Écriture | Vide | Supabase en pause | n8n en pause |
 |---|---|---|---|---|---|
-| Accueil | Sanity `accueil`, `scenario`. Le bouton pointe vers le choix de créneau | — | Promesse absente : le texte de L0-2 n'est pas encore publié | La page reste. Le bouton de rendez-vous mène à l'écran en pause | La page reste |
-| Méthode | Sanity `methode` | — | Les 4 étapes manquent | La page reste | La page reste |
+| Accueil | Sanity `accueil`, `scenario`. Le bouton ouvre la démo | — | Promesse absente : le texte de L0-2 n'est pas encore publié | La page reste | La page reste |
+| Méthode | Sanity `methode` | — | Les 3 étapes manquent | La page reste | La page reste |
 | Page stack | Sanity `technoBranchee` et la liste des 16 `ficheTechno` | — | Une des deux listes est vide | La page reste | La page reste. Le lien vers une exécution n8n mènera à l'écran en pause |
 | Fiche techno | Un document `ficheTechno` par `slug` | — | Slug inconnu : erreur | La page reste | La page reste |
 | Contact | — | Insert `prospects`, ligne `limites`, accusé Resend | Formulaire vide, prêt à écrire | Message de pause. Rien n'est écrit | L'accusé part quand même. L'alerte Decode attend le workflow 3 |

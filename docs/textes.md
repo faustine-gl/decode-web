@@ -1,22 +1,18 @@
 # Textes — lot 0
 
-Validés le 2026-12-01, parce que la ligne `TEXTES VALIDÉS` est dans `docs/decisions.md`. Aucun prix, aucune offre, aucun client nommé.
+Écrits le 2026-12-01. Relecture en cours depuis le 2026-12-03 : l'ancien « validé » ne compte plus tant que chaque bloc n'a pas été relu. Aucun prix, aucune offre, aucun client nommé.
 
 ## Promesse
+
+Ce bloc est le site de l'agence, pas cette vitrine (2026-12-03). On ne le relit pas ici.
 
 Titre : Votre problème, réglé sous vos yeux.
 
 Sous-titre : Puis les coulisses : les outils que nous utilisons vraiment.
 
-Bouton principal : Réserver 30 minutes.
+Bouton : Voir la démo.
 
-Bouton secondaire : Voir la démo.
-
-Ce qui suit le bouton principal :
-
-1. Vous choisissez un créneau de 30 minutes.
-2. Vous recevez la confirmation.
-3. On regarde votre problème, pas une liste d’outils.
+Le rendez-vous de 30 minutes n'est pas sur cette vitrine. Il se prend sur le site de l'agence.
 
 ## Les 5 scénarios
 
@@ -65,4 +61,3 @@ Coulisses : Sanity tient les mots et les photos. Next.js les affiche.
 1. Le problème. On le dit avec vos mots, pas avec une liste d’outils.
 2. La démo. Vous le voyez réglé, sur un métier concret.
 3. Les coulisses. Vous voyez les outils vraiment branchés, et pourquoi ceux-là.
-4. 30 minutes. On regarde ce que ça donnerait chez vous.

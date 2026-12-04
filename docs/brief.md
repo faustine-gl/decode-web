@@ -11,23 +11,22 @@
 
 ## Problème et cible
 Un prospect lit une liste de technos sans voir ce qu'elles font pour son métier.
-Nature du site : une vitrine et une démo technique. La vente se fait par le site de l'agence ; la vitrine sera peut-être achetée ensuite.
+Nature du site : la vitrine peut porter plusieurs déguisements. Club Ligne est celui qu'on construit. Les coulisses se mettent par-dessus. L'accueil, la méthode, les outils, les fiches et le contact sont le site de l'agence.
 Cible : dirigeants de PME, responsables marketing ou opérations, sur téléphone ou ordinateur, sans connaissance technique.
-Promesse : « Votre problème, réglé sous vos yeux. Puis les coulisses : les outils que nous utilisons vraiment. »
+La promesse « Votre problème, réglé sous vos yeux » est sur le site de l'agence, pas ici.
 
 ## Succès mesurable
-Des rendez-vous de 30 minutes pris.
-Test avant mise en ligne : 3 personnes extérieures jouent un scénario sans aide en moins de 3 minutes, puis trouvent le bouton de rendez-vous.
+3 personnes extérieures jouent un scénario sans aide en moins de 3 minutes.
+Le rendez-vous et la vente se mesurent sur le site de l'agence, pas ici.
 
 ## MVP
 **Dedans** (5 au maximum)
 - 5 scénarios Club Ligne avec leurs coulisses (réserver, acheter, prospect entrant, rapport du lundi, modifier son site seul)
-- La méthode en 4 étapes et la page stack (une fiche par techno non branchée)
-- Le CTA « Réserver 30 minutes », avec des créneaux faits maison (Supabase et n8n, lot 3)
+- L'essai d'une paire pendant le cours, en option. Le cours se fait aussi sans paire. Les formules : séance d'essai, carte de séances, abonnement. Sans prix.
+- La méthode en 3 étapes et la page stack (une fiche par techno non branchée)
 
 **Dehors**
 - Les offres et les prix d'appel : Decode ne vend rien pour l'instant
-- Le prêt de chaussures
 - Le calculateur de temps perdu
 - Un vrai paiement
 - Brancher les 16 technos qui restent en fiche
@@ -45,7 +44,7 @@ Pourquoi : 7 outils cohérents qu'une personne seule peut tenir, qui couvrent si
 | Vercel | Héberge l'app, une prévisualisation par PR, Web Analytics (pages vues) | 1 |
 | Medusa | La boutique : chaussures, pointures, stock, panier, commande avec paiement fictif | 2 |
 | Sanity | Tous les contenus ; scénario 5 : on modifie le site sans code | 2 |
-| n8n | Les 4 automatisations (rappel J-1, alerte stock bas, prospect entrant, rapport du lundi) et la prise de rendez-vous faite maison | 3 |
+| n8n | Les 4 automatisations (rappel J-1, alerte stock bas, prospect entrant, rapport du lundi) | 3 |
 | Docker | Fait tourner n8n sur un serveur Oracle Always Free, docker-compose versionné dans le dépôt | 3 |
 
 En fiche seulement (page stack, lot 4) : Webflow, Payload, Strapi, Shopify, Squarespace, Vendure, Make, Zapier, Power Automate, HubSpot, Twenty, Airtable, Pennylane, Neon, Metabase, Cloudflare.
@@ -63,8 +62,8 @@ Comptes à créer au lot 0 : Vercel, Supabase, Medusa Cloud, Sanity, Resend (ave
 - Textes de la promesse, des 5 scénarios et de la méthode : à écrire au lot 0 (L0-2).
 
 ## Ce qui manque à la stack (à prévoir)
-1. La prise de rendez-vous : aucun outil de la stack ne gère un agenda tout fait. Décidé le 1/12 : créneaux faits maison avec Supabase et n8n, au lot 3.
-2. La mesure : Vercel Web Analytics en Hobby compte les pages vues, pas les événements. Rendez-vous et prospects sont comptés par n8n dans Supabase.
+1. La prise de rendez-vous n'est pas sur cette vitrine. Elle se fait sur le site de l'agence (décision du 2026-12-03).
+2. La mesure : Vercel Web Analytics en Hobby compte les pages vues, pas les événements. Les prospects sont comptés par n8n dans Supabase.
 3. Un seul point de panne : les 4 automatisations tiennent sur un seul serveur gratuit. Workflows exportés dans le dépôt, dernière exécution visible dans les coulisses.
 4. Pas de CRM : les prospects vont dans une table Supabase.
 5. Anti-spam : un champ piège et une limite par adresse IP dans Next.js.
