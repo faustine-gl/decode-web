@@ -6,6 +6,10 @@
 
 L'app est une seule Next.js 16, routeur App, sur Node 24. Elle tourne sur Vercel Hobby. Les sept technos branchées sont Next.js, Supabase, Medusa 2 (Docker local, pas Medusa Cloud), Sanity 6, Resend, n8n 2 et Docker. Docker fait tourner Medusa pendant le développement, et n8n. Oracle reste en attente jusqu'à la mise en ligne. Le dossier `web/` est abandonné. L'app neuve est dans `app/`. Les pages agence (accueil, méthode, outils, fiches, contact) ne sont pas dans cette app : elles sont le site de l'agence (2026-12-03).
 
+## Déguisement
+
+Décision du 2026-12-04, cadrage A. Une seule démo : Club Ligne, jouable, avec les stacks branchées, derrière le site de l'agence. Son déguisement est un paquet : les mots, les photos, et les modules allumés ou éteints. Le code ne cite pas son nom. Il n'y a pas de second métier. Le scénario 5 change ce paquet dans Sanity. Il n'en ajoute pas un autre.
+
 Les heures ci-dessous sont en Europe/Paris. Les instants sont stockés en UTC.
 
 ## Flux

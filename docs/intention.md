@@ -3,7 +3,7 @@
 <!-- Reportée depuis la Page de cadrage du 1er décembre 2026 (onglet Vitrine Decode). -->
 
 ## L'idée
-Relue le 2026-12-03. On construit la vitrine. Elle peut porter plusieurs déguisements. Club Ligne est celui qu'on construit. Les coulisses se mettent par-dessus. L'accueil, la méthode, les outils, les fiches et le contact sont le site de l'agence, pas ici.
+Relue le 2026-12-04. Cadrage A : une seule démo jouable et fonctionnelle, avec de vraies stacks, derrière le site de l'agence. Club Ligne est cette démo. Les coulisses se mettent par-dessus. L'accueil, la méthode, les outils, les fiches et le contact restent le site de l'agence. Le fonctionnement des maquettes du lot 0 est validé. Le voile et le design ne sont pas figés.
 
 ## Ce que ce n'est pas
 Relu le 2026-12-03.

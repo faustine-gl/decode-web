@@ -2,7 +2,7 @@
 
 ## What This Is
 
-Le site qu'on construit est la vitrine. Elle peut porter plusieurs déguisements. Club Ligne est celui qu'on construit. Les coulisses se mettent par-dessus. L'accueil de l'agence n'est pas dans ce dépôt. Phrase corrigée le 2026-12-03. La source du quoi est `docs/intention.md`, `docs/brief.md`, `docs/textes.md`, `docs/stories/` et `docs/decisions.md`. Ce fichier ne les remplace pas.
+Le site qu'on construit est la vitrine. Cadrage A, le 2026-12-04 : une seule démo jouable et fonctionnelle, Club Ligne, avec de vraies stacks, derrière le site de l'agence. Les coulisses se mettent par-dessus. L'accueil de l'agence n'est pas dans ce dépôt. La source du quoi est `docs/intention.md`, `docs/brief.md`, `docs/textes.md`, `docs/stories/` et `docs/decisions.md`. Ce fichier ne les remplace pas.
 
 ## Core Value
 
