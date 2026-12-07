@@ -34,7 +34,7 @@ Pas de page HTML de suivi tant que ce n'est pas demandé. Ici : pas avant le lun
 - Étape BMAD : architecture.
 - Maquettes : lot 0 à refaire dans Figma, https://www.figma.com/design/huP4VpVw12HC7HiQxF2CYP. Validation visée du 9 au 11 décembre 2026. Les HTML du dépôt ne font plus foi pour le design.
 - Échéance : V1 le 22 janvier 2027.
-- Jetons : palette provisoire, `#3D48FF`, Barlow, Barlow Condensed, JetBrains Mono. Un seul fichier interchangeable (L1-0). La palette finale et le voile des coulisses attendent un passage Figma de Claude.
+- Jetons : fichier unique `app/app/tokens.css`, palette neutre provisoire (noir, blanc, gris), Barlow, Barlow Condensed, JetBrains Mono. La direction (affiche et plan de salle) et le voile attendent la validation de Faustine.
 - Socle du 7 décembre 2026, avant la validation complète du lot 0 : jetons, Supabase Auth (e-mail et mot de passe, plus « Essayer avec un compte démo »), accueil hero A, page salle. Medusa au lot 2, Docker local, pas de Cloud. n8n au lot 3, hébergement à trancher.
 - Brief de Glass : aucune copie dans le dépôt.
 - Propre à ce dépôt, à garder : `docs/intention.md`, `docs/textes.md`, `docs/stories/`, `docs/METHODE.md`, `docs/jcode-fanout.md`, `.cursor/rules/cadrage.mdc`, `.cursor/rules/story-gate.mdc`, `.cursor/rules/party-must-inventory.mdc`, `.cursor/rules/parallel-builds.mdc`, `.cursor/commands/`.
