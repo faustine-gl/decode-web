@@ -34,8 +34,10 @@ Pas de page HTML de suivi tant que ce n'est pas demandé. Ici : pas avant le lun
 - Étape BMAD : architecture.
 - Maquettes : lot 0 à refaire dans Figma, https://www.figma.com/design/huP4VpVw12HC7HiQxF2CYP. Validation visée du 9 au 11 décembre 2026. Les HTML du dépôt ne font plus foi pour le design.
 - Échéance : V1 le 22 janvier 2027.
-- Jetons : `#3D48FF` et Barlow. Le dessin noté dans `_bmad-output/planning/maquettes/DESIGN.md` précise Barlow Condensed et le cobalt `#3D48FF`.
+- Jetons : palette provisoire, `#3D48FF`, Barlow, Barlow Condensed, JetBrains Mono. Un seul fichier interchangeable (L1-0). La palette finale et le voile des coulisses attendent un passage Figma de Claude.
+- Socle du 7 décembre 2026, avant la validation complète du lot 0 : jetons, Supabase Auth (e-mail et mot de passe, plus « Essayer avec un compte démo »), accueil hero A, page salle. Medusa au lot 2, Docker local, pas de Cloud. n8n au lot 3, hébergement à trancher.
 - Brief de Glass : aucune copie dans le dépôt.
 - Propre à ce dépôt, à garder : `docs/intention.md`, `docs/textes.md`, `docs/stories/`, `docs/METHODE.md`, `docs/jcode-fanout.md`, `.cursor/rules/cadrage.mdc`, `.cursor/rules/story-gate.mdc`, `.cursor/rules/party-must-inventory.mdc`, `.cursor/rules/parallel-builds.mdc`, `.cursor/commands/`.
 - Avant ce profil : `archive/avant-methode-2026-12-04`. L'essai GSD Core : `archive/gsd-core-2026-12-04`.
+- À ignorer : `_bmad-output/planning/` et `tests/parity/`. Obsolètes, gardés pour l'historique. On ne les suit pas.
 - Suite : lire `STATUS.md`.

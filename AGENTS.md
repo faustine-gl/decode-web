@@ -31,3 +31,7 @@ Petite tâche : modèle léger.
 Gros lot : modèle plus puissant.
 
 Si le budget hebdomadaire est serré : pause, puis un compte rendu. On ne lance pas le lot suivant.
+
+## Ce dépôt
+
+`_bmad-output/planning/` et `tests/parity/` sont obsolètes. On les garde pour l'historique. On ne les suit pas. Le détail est dans `DECODE_PRO.md`.

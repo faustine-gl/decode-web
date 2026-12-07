@@ -32,7 +32,7 @@ Le rendez-vous et la vente se mesurent sur le site de l'agence, pas ici.
 - Brancher les 16 technos qui restent en fiche
 
 ## Techno
-7 technos branchées pour de vrai : Next.js, Medusa (sur Medusa Cloud), Sanity, Resend, n8n, Supabase, Docker. Hébergement sur Vercel Hobby.
+7 technos branchées pour de vrai : Next.js, Medusa (Docker local en développement), Sanity, Resend, n8n, Supabase, Docker. Hébergement de l'app sur Vercel Hobby. Pas de Medusa Cloud. L'hébergement de production de Medusa se décide au lot 2 (2026-12-07).
 Viennent avec : React, TypeScript, Node.js, PostgreSQL.
 Pourquoi : 7 outils cohérents qu'une personne seule peut tenir, qui couvrent site, boutique, contenu, e-mail et automatisation.
 
@@ -45,18 +45,18 @@ Pourquoi : 7 outils cohérents qu'une personne seule peut tenir, qui couvrent si
 | Medusa | La boutique : chaussures, pointures, stock, panier, commande avec paiement fictif | 2 |
 | Sanity | Tous les contenus ; scénario 5 : on modifie le site sans code | 2 |
 | n8n | Les 4 automatisations (rappel J-1, alerte stock bas, prospect entrant, rapport du lundi) | 3 |
-| Docker | Fait tourner n8n sur un serveur Oracle Always Free, docker-compose versionné dans le dépôt | 3 |
+| Docker | Fait tourner Medusa en développement, et n8n. L'hébergement de n8n se décide au lot 3 : Oracle a échoué (2026-12-07). | 3 |
 
 En fiche seulement (page stack, lot 4) : Webflow, Payload, Strapi, Shopify, Squarespace, Vendure, Make, Zapier, Power Automate, HubSpot, Twenty, Airtable, Pennylane, Neon, Metabase, Cloudflare.
 
 ## Budget et comptes
-29 $ par mois : Medusa Cloud (offre Develop). Tout le reste en gratuit.
+Pas de Medusa Cloud, pas de 29 $ (2026-12-07). Tout ce qui tourne maintenant est gratuit.
 - Supabase gratuit : le projet se met en pause après 7 jours sans activité.
-- Resend gratuit : 3 000 e-mails par mois, 100 par jour.
-- Oracle Always Free pour Docker et n8n : Oracle peut arrêter une machine jugée inactive. Plan B : n8n en Docker en local pour une démo, ou n8n Cloud (payant), à acter par une décision datée.
+- Resend gratuit : 3 000 e-mails par mois, 100 par jour. Tant que le domaine n'est pas acheté, l'envoi part du domaine de test de Resend, vers une adresse vérifiée seulement.
+- n8n : Oracle a échoué. L'hébergement se décide au lot 3. En développement, Docker local.
 - Vercel Hobby est réservé à un usage non commercial : passage à Pro ou migration quand le site servira commercialement (à décider au lot budget).
 
-Comptes à créer au lot 0 : Vercel, Supabase, Medusa Cloud, Sanity, Resend (avec domaine vérifié), Oracle.
+Comptes à créer : Vercel, Supabase, Sanity, Resend. Pas de compte Medusa Cloud. Pas de compte Oracle tant que le lot 3 n'a pas tranché l'hébergement.
 
 ## Assets
 - Textes de la promesse, des 5 scénarios et de la méthode : à écrire au lot 0 (L0-2).

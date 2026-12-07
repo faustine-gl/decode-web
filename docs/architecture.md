@@ -4,7 +4,9 @@
      Fait foi avec le brief du 1er décembre 2026. Pas de code dans cette story.
      Le brouillon `_bmad-output/planning/architecture.md` (27 novembre) ne s'applique plus. -->
 
-L'app est une seule Next.js 16, routeur App, sur Node 24. Elle tourne sur Vercel Hobby. Les sept technos branchées sont Next.js, Supabase, Medusa 2 (Docker local, pas Medusa Cloud), Sanity 6, Resend, n8n 2 et Docker. Docker fait tourner Medusa pendant le développement, et n8n. Oracle reste en attente jusqu'à la mise en ligne. Le dossier `web/` est abandonné. L'app neuve est dans `app/`. Les pages agence (accueil, méthode, outils, fiches, contact) ne sont pas dans cette app : elles sont le site de l'agence (2026-12-03).
+**Obsolète, ne pas coder.** Les pages agence, les contenus Sanity de l'agence, la table `creneaux` et la prise de rendez-vous restent dans ce fichier comme trace. La source est `docs/decisions.md` (3, 4 et 7 décembre 2026). Le socle du 7 décembre est : jetons, Supabase Auth, accueil hero A, page salle. Medusa reste en Docker local (pas de Cloud, pas de 29 $) ; son hébergement de production se décide au lot 2. L'hébergement de n8n se décide au lot 3 (Oracle a échoué). Ordre : app et Supabase, puis Medusa, puis n8n. Un service absent utilise l'état « service en pause ».
+
+L'app est une seule Next.js 16, routeur App, sur Node 24. Elle tourne sur Vercel Hobby. Les sept technos branchées sont Next.js, Supabase, Medusa 2 (Docker local, pas Medusa Cloud), Sanity 6, Resend, n8n 2 et Docker. Docker fait tourner Medusa pendant le développement, et n8n. L'hébergement de production de Medusa se décide au lot 2. L'hébergement de n8n se décide au lot 3 : Oracle a échoué (2026-12-07). Le dossier `web/` est abandonné. L'app neuve est dans `app/`. Les pages agence (accueil, méthode, outils, fiches, contact) ne sont pas dans cette app : elles sont le site de l'agence (2026-12-03).
 
 Décision du 2026-12-04, cadrage A. Une seule démo, derrière le site de l'agence : Club Ligne, jouable et fonctionnelle, avec les stacks branchées. Il n'y a pas plusieurs déguisements, ni un second métier. La définition du 1er décembre (un paquet de mots, de photos et de modules allumés ou éteints, réutilisable pour un autre métier) est abandonnée. Les maquettes du lot 0 sont à refaire dans Figma.
 
@@ -22,7 +24,7 @@ flowchart TB
   medusa[Medusa 2, Docker local]
   sanity[Sanity]
   resend[Resend]
-  subgraph oracle [Machine Oracle Always Free]
+  subgraph n8nhost [n8n — hébergement à trancher au lot 3]
     subgraph docker [Docker]
       n8n[n8n]
     end
@@ -55,7 +57,7 @@ Le navigateur parle à Next.js. Une seule exception : le journal ouvert s'abonne
 
 Next.js envoie lui-même, via Resend : la confirmation de séance, l'annulation de séance, la confirmation de commande, l'accusé de contact. n8n envoie le reste. Ainsi un n8n arrêté ne bloque pas le scénario 1.
 
-Le plan B (n8n local, ou n8n Cloud) attend une décision datée. Ici, n8n est sur Oracle, dans Docker.
+En développement, n8n est en Docker local. L'hébergement se décide au lot 3. Oracle a échoué (2026-12-07).
 
 ## Les 5 scénarios
 
@@ -79,7 +81,9 @@ Le journal affiche le titre de la séance, l'heure et le statut. Il n'affiche ni
 
 ### `comptes`
 
-Un compte = un utilisateur Supabase Auth (e-mail + mot de passe). Le mot de passe reste dans Auth. Cette table est le profil.
+Un compte = un utilisateur Supabase Auth réel (e-mail + mot de passe). Le mot de passe reste dans Auth. Cette table est le profil. Décision du 2026-12-07 : cela remplace la connexion simulée du 2026-12-03.
+
+En plus du formulaire, le bouton « Essayer avec un compte démo » ouvre la session de `lea@ligne.club` sans saisie. C'est un vrai utilisateur Auth. Son mot de passe n'est pas dans le dépôt.
 
 | Champ | Type | Règle |
 |---|---|---|
@@ -90,7 +94,7 @@ Un compte = un utilisateur Supabase Auth (e-mail + mot de passe). Le mot de pass
 
 L'inscription publique crée un `essai`. Un e-mail déjà présent refuse l'inscription (« compte déjà existant »). Les comptes `membre` sont déposés avec les séances de démo. Leur mot de passe reste hors du dépôt. Le rôle ne change aucun montant : le brief n'en fixe aucun.
 
-Inverse : la déconnexion efface la session. Elle ne supprime pas le compte.
+Inverse : « Se déconnecter » efface la session. Le compte reste. Le bouton démo rouvre la même session.
 
 ### `seances`
 
@@ -98,6 +102,9 @@ Inverse : la déconnexion efface la session. Elle ne supprime pas le compte.
 |---|---|---|
 | `id` | uuid | |
 | `titre` | texte | |
+| `coach` | texte | Nom affiché, ex. Inès |
+| `duree_min` | entier | 30, 40 ou 45 |
+| `niveau` | entier | 1, 2 ou 3 |
 | `debut` | instant | |
 | `fin` | instant | Après `debut` |
 | `capacite` | entier | Supérieur à 0 |
@@ -245,7 +252,7 @@ Annulation : la page du `jeton`, décrite dans `creneaux`. Aucun e-mail d'annula
 
 ## E-mails
 
-L'adresse d'envoi est `RESEND_FROM` (domaine vérifié au lot 0). La boîte Decode est `DECODE_ALERT_EMAIL`. Les deux sont des variables, pas des adresses écrites ici.
+L'adresse d'envoi est `RESEND_FROM`. La boîte Decode est `DECODE_ALERT_EMAIL`. Les deux sont des variables, pas des adresses écrites ici. Tant que le domaine n'est pas acheté (2026-12-07), Resend n'envoie que depuis son domaine de test, et seulement vers une adresse vérifiée.
 
 | E-mail | Qui l'envoie | Destinataire | Données |
 |---|---|---|---|
@@ -287,7 +294,7 @@ Le bouton de commande confirme sans carte bancaire. Medusa enregistre un paiemen
 
 Chargement : le squelette de l'écran, sans donnée inventée. Erreur (réseau, Medusa ou Sanity injoignable) : un message et un nouvel essai. La donnée déjà enregistrée ne change pas.
 
-« Supabase en pause » = le projet gratuit arrêté après 7 jours sans activité. « n8n en pause » = la machine Oracle ou Docker ne répond pas. Les deux messages sont ceux du brief, pas l'erreur générique.
+« Supabase en pause » = le projet gratuit arrêté après 7 jours sans activité. « n8n en pause » = Docker, ou l'hébergement choisi au lot 3, ne répond pas. Les deux messages sont ceux du brief, pas l'erreur générique.
 
 | Écran | Lecture | Écriture | Vide | Supabase en pause | n8n en pause |
 |---|---|---|---|---|---|
@@ -300,7 +307,7 @@ Chargement : le squelette de l'écran, sans donnée inventée. Erreur (réseau, 
 | Confirmation de rendez-vous | La ligne `creneaux` juste réservée | — | — | Message de pause | « Créneau tenu, e-mail en attente » |
 | Annulation de rendez-vous | La ligne dont le `jeton` est dans le lien | Retour à `libre`, comme dans `creneaux` | Jeton inconnu : erreur | Message de pause. Le créneau ne change pas | L'annulation est enregistrée. Le compteur `rendez_vous_annules` attend n8n |
 | Inscription | Auth Supabase + `comptes` | Crée l'utilisateur et une ligne `essai` | — | Message de pause | L'écran n'appelle pas n8n |
-| Connexion | Auth Supabase | Ouvre la session | — | Message de pause. « Mauvais mot de passe » et « compte déjà existant » restent des erreurs distinctes | L'écran n'appelle pas n8n |
+| Connexion | Auth Supabase, e-mail et mot de passe. Bouton « Essayer avec un compte démo » : session de `lea@ligne.club` | Ouvre la session | Champs vides : le bouton du formulaire est inactif. Le bouton démo reste actif | Message de pause. « Mauvais mot de passe » et « compte déjà existant » restent des erreurs distinctes | L'écran n'appelle pas n8n |
 | Entrée des scénarios | Sanity `scenario`, ordre 1 à 5 | — | Aucun scénario publié | La page reste | La page reste |
 | Planning | `seances` à venir, places calculées | — | Aucune séance à venir | Message de pause | L'écran n'appelle pas n8n |
 | Réservation d'une séance | La séance choisie | Insert `reservations` à `confirmee`, puis Resend | Séance complète : le bouton est inactif | Message de pause. Rien n'est écrit | La réservation et son e-mail partent quand même |
@@ -353,7 +360,7 @@ Aucune valeur dans le dépôt. Noms seuls :
 
 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SANITY_PROJECT_ID`, `SANITY_DATASET`, `SANITY_API_TOKEN`, `MEDUSA_BACKEND_URL`, `MEDUSA_PUBLISHABLE_KEY`, `MEDUSA_ADMIN_TOKEN`, `RESEND_API_KEY`, `RESEND_FROM`, `DECODE_ALERT_EMAIL`, `N8N_BASE_URL`, `N8N_API_KEY`, `IP_HASH_SALT`.
 
-`MEDUSA_ADMIN_TOKEN` et les clés n8n vivent sur la machine Oracle, pour les workflows. Ils ne passent pas par le navigateur.
+`MEDUSA_ADMIN_TOKEN` et les clés n8n restent hors du navigateur. En développement ils sont sur la machine locale. Leur hébergement de production se décide au lot 2 (Medusa) et au lot 3 (n8n).
 
 ## Ce document ne décide pas
 

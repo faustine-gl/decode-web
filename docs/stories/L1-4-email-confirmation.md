@@ -9,13 +9,14 @@ Après avoir réservé, la personne reçoit l'e-mail de confirmation.
 
 ## Critères de fin
 - [ ] E-mail reçu en moins d'une minute
-- [ ] Envoyé depuis le domaine Decode
+- [ ] Tant que le domaine n'est pas acheté : envoi depuis le domaine de test de Resend, vers une adresse vérifiée seulement
 
 ## Jusqu'au bout
-1. **Geste et inverse** — réserver envoie la confirmation / annuler envoie l'annulation
-2. **États** — échec d'envoi : la réservation reste enregistrée
-3. **Données** — texte exact de L0-6
-4. **Test** — test du geste et de son inverse
+1. **Geste et inverse** — réserver envoie la confirmation / annuler envoie l'annulation. Les deux partent vers la même adresse vérifiée.
+2. **Icône** — sans interface. L'e-mail n'est pas un écran.
+3. **Couleur** — sans interface.
+4. **Hover et états** — sans interface. Échec d'envoi : la réservation reste enregistrée. Pas d'envoi vers une adresse non vérifiée.
+5. **Test** — réserver, l'e-mail de confirmation part ; annuler, l'e-mail d'annulation part. Les deux viennent du domaine de test.
 
 ## Hors de cette story
 Pas de rappel J-1 (lot 3).

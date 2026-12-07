@@ -12,10 +12,11 @@ Pendant qu'elle réserve, la personne voit la ligne apparaître dans les couliss
 - [ ] L'annulation la retire
 
 ## Jusqu'au bout
-1. **Geste et inverse** — ouvrir / fermer les coulisses
-2. **États** — journal vide, Supabase en pause
-3. **Données** — la vraie ligne Supabase, sans donnée personnelle affichée en clair
-4. **Test** — test Playwright : réserver, voir la ligne, annuler
+1. **Geste et inverse** — ouvrir les coulisses / les fermer. Fermer ramène à la page d'avant, sans effacer la réservation.
+2. **Icône** — pas d'icône, pas d'emoji. Le voile est un cadre, pas un pictogramme.
+3. **Couleur** — fond sombre et `var(--font-mono)` (JetBrains Mono), jetons de L1-0. Aucun hex dans le composant. Le dessin final attend le passage Figma de Claude : on ne fige pas une autre palette ici.
+4. **Hover et états** — ouvrir et fermer. Journal vide : une ligne le dit. Supabase en pause : message de pause, pas une liste inventée. Erreur : message, la réservation déjà écrite ne change pas.
+5. **Test** — Playwright : réserver, la ligne (titre, heure, `confirmee`) apparaît en moins de 3 secondes, sans nom ni e-mail ; annuler, la ligne sort ; fermer le voile ramène à la page d'avant.
 
 ## Hors de cette story
-Pas de coulisses des autres scénarios.
+Pas de coulisses des autres scénarios. On ne code pas cette story avant le passage Figma de Claude sur le voile.
