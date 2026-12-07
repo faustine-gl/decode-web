@@ -14,8 +14,8 @@ Une personne choisit une séance dans le planning et la réserve.
 ## Jusqu'au bout
 1. **Geste et inverse** — « Réserver » ajoute la ligne `reservations` à `confirmee` / « Annuler » la passe à `annulee` et la place revient
 2. **Icône** — pas d'icône. Boutons texte « Réserver » et « Annuler ». Pas d'emoji.
-3. **Couleur** — `var(--cobalt)`, `var(--cobalt-hover)`, `var(--muted)` quand le bouton est inactif. Jetons de L1-0. Aucun hex dans le composant.
-4. **Hover et états** — survol : `--cobalt-hover`. Séance complète (0 place) : bouton inactif, texte `--muted`. Planning vide : « Aucune séance ouverte. » Erreur réseau : message, rien n'est écrit.
+3. **Couleur** — `var(--action)`, `var(--action-hover)`, `var(--muted)` quand le bouton est inactif. Jetons de L1-0. Aucun hex dans le composant.
+4. **Hover et états** — survol : `--action-hover`. Séance complète (0 place) : bouton inactif, texte `--muted`. Planning vide : « Aucune séance ouverte. » Erreur réseau : message, rien n'est écrit.
 5. **Test** — Playwright : réserver la séance Tempo 45, la ligne existe, annuler, la ligne n'est plus `confirmee`. La séance à 0 place ne s'écrit pas.
 
 ## Hors de cette story

@@ -20,8 +20,8 @@ On ouvre l'accueil, on va à la salle, on revient.
 ## Jusqu'au bout
 1. **Geste et inverse** — ouvrir l'accueil, aller à « La salle » / revenir à l'accueil. Le titre « On court ici. » est de nouveau là.
 2. **Icône** — pas d'icône, pas d'emoji. Boutons texte. La marque est le mot « LIGNE ».
-3. **Couleur** — `var(--cobalt)` pour « Réserver une séance », `var(--cobalt-hover)` au survol, `var(--ink)` pour le titre, `var(--paper)` pour le fond, `var(--font-titre)` pour le titre. Jetons de L1-0. Aucun hex dans le composant.
-4. **Hover et états** — survol du bouton principal : `--cobalt-hover`. Le bouton fantôme a un fond transparent et un texte `--ink`. Photo absente : le fond `--paper` reste, les textes et « Image générée – fictive » restent. Pas de second hero.
+3. **Couleur** — `var(--action)` pour « Réserver une séance », `var(--action-hover)` au survol, `var(--ink)` pour le titre, `var(--paper)` pour le fond, `var(--font-titre)` pour le titre. Jetons de L1-0. Aucun hex dans le composant.
+4. **Hover et états** — survol du bouton principal : `--action-hover`. Le bouton fantôme a un fond transparent et un texte `--ink`. Photo absente : le fond `--paper` reste, les textes et « Image générée – fictive » restent. Pas de second hero.
 5. **Test** — Playwright, ordinateur et téléphone : l'accueil montre « On court ici. » ; « La salle » ouvre la salle ; le retour montre encore « On court ici. »
 
 ## Hors de cette story

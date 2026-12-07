@@ -19,8 +19,8 @@ On lit la liste des séances, puis on revient à l'accueil.
 ## Jusqu'au bout
 1. **Geste et inverse** — ouvrir la salle depuis l'accueil / revenir à l'accueil. « Réserver » est visible. Ce clic n'écrit pas de ligne : l'écriture est L1-3.
 2. **Icône** — pas d'icône, pas d'emoji. Bouton texte « Réserver ».
-3. **Couleur** — `var(--cobalt)` et `var(--cobalt-hover)` pour « Réserver », `var(--ink)` pour l'heure, `var(--muted)` pour le bouton inactif, `var(--paper)` et `var(--card)` pour les cartes. Jetons de L1-0. Aucun hex dans le composant. Pas de second bleu.
-4. **Hover et états** — survol de « Réserver » : `--cobalt-hover`. 0 place : bouton inactif, texte `--muted`. Liste vide : « Aucune séance ouverte. » Supabase en pause : message de pause, pas une liste inventée.
+3. **Couleur** — `var(--action)` et `var(--action-hover)` pour « Réserver », `var(--ink)` pour l'heure, `var(--muted)` pour le bouton inactif, `var(--paper)` et `var(--card)` pour les cartes. Jetons de L1-0. Aucun hex dans le composant.
+4. **Hover et états** — survol de « Réserver » : `--action-hover`. 0 place : bouton inactif, texte `--muted`. Liste vide : « Aucune séance ouverte. » Supabase en pause : message de pause, pas une liste inventée.
 5. **Test** — Playwright : la page montre « Choisissez votre séance. », « AUJ. 18:30 », « Coach Inès », « niveau 2 », « 4 places » et « Réserver ». Une séance à 0 place a le bouton inactif. Cliquer « Réserver » n'ajoute pas de ligne `reservations`. Revenir à l'accueil montre « On court ici. »
 
 ## Hors de cette story
