@@ -1,20 +1,31 @@
 # Statut
 
-Mis à jour le 4 décembre 2026.
+Mis à jour le 7 décembre 2026.
 
 | | |
 | --- | --- |
 | Dépôt | `faustine-gl/decode-web` |
-| Étape BMAD | Architecture |
-| Lot en cours | Lot 0, maquettes et specs. Pas de code d'interface avant des maquettes validées. |
-| Dernière action | Profil Decode Pro posé. Cadrage A écrit. Essai GSD Core retiré. |
-| Maquettes | À refaire dans Figma. Validation visée du 9 au 11 décembre 2026. |
+| Étape BMAD | Architecture. Le socle est spécifié, pas encore codé. |
+| Lot en cours | Socle, avant la validation complète du lot 0. |
+| Dernière action | Décisions du 7 décembre écrites. Stories L1-0 à L1-7 complètes. |
+| Maquettes | Fichier https://www.figma.com/design/huP4VpVw12HC7HiQxF2CYP. Hero A et page salle retenus. Le voile des coulisses et la palette finale attendent un passage Figma de Claude. |
 | V1 | 22 janvier 2027 |
 | Site | https://decode-web.vercel.app |
-| Décision ouverte | Achat de decodons.fr, rien n'est acheté sans feu vert. Validation des maquettes Figma. |
-| Bloqué | E-mails : domaine non acheté. Oracle : inscription refusée à la carte, revu à la mise en ligne. |
+| Décision ouverte | Achat de decodons.fr, rien n'est acheté sans feu vert. Hébergement de production de Medusa : lot 2. Hébergement de n8n : lot 3. |
+| Bloqué | E-mails vers n'importe qui : domaine non acheté. En attendant, Resend n'envoie que depuis son domaine de test, vers une adresse vérifiée. Oracle : inscription refusée, on ne le reprend pas. |
 
-Jetons notés : `#3D48FF` et Barlow.
+Périmètre de ce soir, pas encore codé. Grok le demandera à 20 h 45.
+
+1. Jetons dans un seul fichier interchangeable. Barlow, Barlow Condensed, JetBrains Mono. Palette provisoire, bleu `#3D48FF`.
+2. App, Supabase, Auth e-mail et mot de passe, bouton « Essayer avec un compte démo ».
+3. Accueil, hero A : « On court ici. »
+4. Page salle : photo immersive et liste (heure, coach, niveau, places, Réserver).
+
+Medusa reste au lot 2, en Docker local. Pas de Medusa Cloud, pas de 29 $. n8n reste au lot 3. Un service absent affiche « service en pause ».
+
+Du 14 au 18 décembre 2026, Faustine est en semaine d'école. L'agent travaille. Elle relit après.
+
+À ignorer : `_bmad-output/planning/` et `tests/parity/`. Obsolètes, gardés pour l'historique.
 
 Archives :
 
@@ -23,5 +34,5 @@ Archives :
 
 ## Prochaines étapes
 
-- Faustine : aucune, tant que les maquettes Figma ne sont pas à relire.
-- Agent Cursor : aucune. Pas de code d'interface avant la validation des maquettes.
+- Faustine : aucune tant que Grok n'a pas lancé le code. Elle relit après sa semaine d'école.
+- Agent Cursor : aucune. On ne code pas le socle avant 20 h 45.

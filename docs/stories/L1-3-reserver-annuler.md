@@ -2,7 +2,7 @@
 
 <!-- 1 à 2 jours de travail. Un sous-agent, une branche story/L1-3-reserver-annuler partant de main, une PR. -->
 
-**Lot :** 1  **Dépend de :** L1-1, L1-2  **Maquette :** maquettes L0-5
+**Lot :** 1  **Dépend de :** L1-2, L1-7  **Maquette :** page salle, bouton « Réserver »
 
 ## Le geste
 Une personne choisit une séance dans le planning et la réserve.
@@ -12,10 +12,11 @@ Une personne choisit une séance dans le planning et la réserve.
 - [ ] Annuler la retire
 
 ## Jusqu'au bout
-1. **Geste et inverse** — réserver / annuler
-2. **États** — séance complète, planning vide, erreur réseau
-3. **Données** — séances de démo du Club Ligne
-4. **Test** — test Playwright : réserver puis annuler
+1. **Geste et inverse** — « Réserver » ajoute la ligne `reservations` à `confirmee` / « Annuler » la passe à `annulee` et la place revient
+2. **Icône** — pas d'icône. Boutons texte « Réserver » et « Annuler ». Pas d'emoji.
+3. **Couleur** — `var(--cobalt)`, `var(--cobalt-hover)`, `var(--muted)` quand le bouton est inactif. Jetons de L1-0. Aucun hex dans le composant.
+4. **Hover et états** — survol : `--cobalt-hover`. Séance complète (0 place) : bouton inactif, texte `--muted`. Planning vide : « Aucune séance ouverte. » Erreur réseau : message, rien n'est écrit.
+5. **Test** — Playwright : réserver la séance Tempo 45, la ligne existe, annuler, la ligne n'est plus `confirmee`. La séance à 0 place ne s'écrit pas.
 
 ## Hors de cette story
 Pas d'e-mail (L1-4), pas de coulisses (L1-5).
