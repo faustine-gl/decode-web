@@ -133,6 +133,14 @@
   color: var(--text-secondary);
 }
 
+.bientot {
+  max-width: 9.5rem;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.3;
+  text-align: right;
+}
+
 .complet .heure,
 .complet .titre b,
 .complet .places {
@@ -190,9 +198,14 @@
   }
 
   .bouton,
-  .inactif {
+  .inactif,
+  .bientot {
     grid-area: b;
     justify-self: end;
+  }
+
+  .bouton,
+  .inactif {
     width: 112px;
   }
 }

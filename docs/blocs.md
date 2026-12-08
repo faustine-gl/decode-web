@@ -57,9 +57,9 @@ Composants sans contenu Club Ligne. Les textes, liens et données arrivent par l
 - Type : liste
 - Dossier : `app/blocks/liste-seances/`
 - Variantes : `grande` (accueil), `dense` (prête, pas encore posée sur un écran)
-- Props : `groupes` (jour, lignes : heure, titre, type, niveau, places, lien ou complet)
+- Props : `groupes` (jour, lignes : heure, titre, type, niveau, places, lien, libellé « bientôt », ou complet)
 - Jetons : `--text`, `--text-secondary`, `--border`, `--surface`, `--font-titre`, `--font-mono`, `--radius-bouton`
-- États : ligne réservable ; ligne complète (bouton inactif). La liste vide est gérée par la page.
+- États : ligne de course réservable ; ligne complète (bouton inactif) ; séance sans tapis (`href` vide, libellé sans lien). La liste vide est gérée par la page.
 - Écrans : accueil
 
 ## recapitulatif

@@ -29,6 +29,7 @@ export const textes = {
     demain: "Demain",
     complet: "Complet",
     reserverCourt: "Réserver",
+    bientot: "Réservation bientôt disponible",
     fenetres: "Fenêtres",
     entree: "Entrée",
     vestiaires: "Vestiaires →",
