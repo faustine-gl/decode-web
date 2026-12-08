@@ -29,4 +29,4 @@ Archives :
 ## Prochaines étapes
 
 - Faustine : poser `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` dans Vercel quand la clé publique du projet existe. Trancher le thème des autres pages, les prix hors Rase, le texte de FAQ.
-- Agent : écrire les migrations (sans les appliquer), puis l'accueil et le plan de salle.
+- Agent : après fusion, construire l'accueil et le plan de salle. Les migrations restent à appliquer à part, sur le projet hébergé.
