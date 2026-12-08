@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Club Ligne – Se connecter (démo)</title>
+<link rel="stylesheet" href="ligne.css">
+<style>
+.porte{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:760px;background:var(--card)}
+.form{width:100%;max-width:440px;margin:0 auto;padding:48px var(--pad);align-self:center}
+h1{font:700 52px/1.05 var(--h);margin-bottom:20px}
+.onglets{display:flex;border-bottom:1px solid var(--line);margin-bottom:28px}
+.onglets input{position:absolute;opacity:0}
+.onglets label{padding:10px 0;margin-right:28px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer}
+.onglets input:checked+label{color:var(--ink);border-color:var(--action)}
+.champ{display:block;font-weight:600;font-size:14px;margin-bottom:16px}
+.champ input{display:block;width:100%;height:48px;margin-top:6px;padding:0 14px;border:1px solid var(--line);border-radius:5px;background:var(--card);font:400 16px var(--t);color:var(--ink)}
+.champ.ko input{border:2px solid var(--ink)}
+.form .btn,.etats .btn{width:100%}
+.ou{text-align:center;color:var(--muted);font-size:13px;margin:16px 0}
+.form small{display:block;margin-top:10px;color:var(--muted)}
+.inscr,body:has(#creer:checked) .conn{display:none}
+body:has(#creer:checked) .inscr{display:inline}
+.alerte{border-left:3px solid var(--ink);background:var(--bg);padding:10px 14px;font-size:14px;margin-bottom:14px}
+.alerte b{display:block}
+.bloc .pause{border:1px dashed var(--muted);border-radius:8px;padding:10px 14px;font:400 12px/1.6 var(--m)}
+@media (max-width:768px){.porte{grid-template-columns:minmax(0,1fr);min-height:0}.porte .photo{height:200px;order:2}h1{font-size:38px}}
+</style>
+</head>
+<body class="theme-clair">
+<header class="top"><a class="logo" href="01-accueil.html">LIGNE</a><nav aria-label="Principale"><a href="03-planning.html">Planning</a><a href="10-formules.html">Formules</a><a href="11-boutique.html">Boutique</a><a href="02-la-salle.html">La salle</a><a href="07-connexion.html" aria-current="page">Se connecter</a></nav><a class="btn" href="03-planning.html">Réserver une séance</a></header>
+<main>
+<div class="porte">
+  <div class="photo"><img src="hero-photo.jpg" alt="La salle de tapis face aux fenêtres"><span class="gen">Image générée – fictive</span></div>
+  <div class="form"><a class="retour" href="02-la-salle.html">← Retour à la salle</a>
+    <h1><span class="conn">Se connecter.</span><span class="inscr">Créer un compte.</span></h1>
+    <div class="onglets"><input type="radio" name="mode" id="entrer" checked><label for="entrer">Se connecter</label><input type="radio" name="mode" id="creer"><label for="creer">Créer un compte</label></div>
+    <label class="champ">E-mail<input type="email" placeholder="vous@exemple.fr"></label>
+    <label class="champ">Mot de passe<input type="password"></label>
+    <span class="btn off" aria-disabled="true"><span class="conn">Se connecter</span><span class="inscr">Créer mon compte</span></span>
+    <p class="ou">ou</p>
+    <a class="btn alt" href="08-accueil-membre.html">Essayer avec un compte démo</a>
+    <small>Vous entrez comme Léa (lea@ligne.club), sans rien saisir.</small>
+  </div>
+</div>
+<section class="etats"><div class="eyebrow">Variantes de l’écran (pour validation)</div><div>
+  <div class="bloc"><div class="alerte"><b>Mot de passe incorrect.</b>Vérifiez-le et réessayez.</div><label class="champ">E-mail<input value="lea@ligne.club" readonly></label><label class="champ ko">Mot de passe<input type="password" value="xxxxxxxx" readonly></label><span class="btn">Se connecter</span></div>
+  <div class="bloc"><div class="alerte"><b>Un compte existe déjà avec cet e-mail.</b>Connectez-vous plutôt.</div><label class="champ ko">E-mail<input value="lea@ligne.club" readonly></label><label class="champ">Mot de passe<input type="password" value="xxxxxxxx" readonly></label><span class="btn">Aller à la connexion</span></div>
+  <div class="bloc"><p class="pause">Supabase en pause : la connexion ne répond pas pour le moment. Rien n’a été enregistré.</p></div>
+</div></section>
+</main>
+<footer class="foot"><div><div class="logo">LIGNE</div><span>Club de sport en salle · fictif</span></div><span>Démo par Decode</span></footer>
+<a class="pastille" href="#">Voir ce qui vient de se passer</a>
+</body>
+</html>

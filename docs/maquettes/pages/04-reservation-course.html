@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Club Ligne – Réserver un tapis (démo)</title>
+<link rel="stylesheet" href="ligne.css">
+<style>
+.labo{background:var(--bg);color:var(--ink);border-radius:14px;padding:24px}
+.rappel{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px}
+.rappel time{font:700 88px/.85 var(--h)}
+.rappel h2{font-size:34px}
+.rappel p{color:var(--muted)}
+@media (max-width:768px){.labo{padding:16px 6px 6px}.rappel{flex-direction:column-reverse;align-items:flex-start;padding:0 8px}.rappel time{font-size:80px}}
+</style>
+</head>
+<body class="theme-clair">
+<header class="top"><a class="logo" href="08-accueil-membre.html">LIGNE</a><nav aria-label="Principale"><a href="03-planning.html">Planning</a><a href="10-formules.html">Formules</a><a href="11-boutique.html">Boutique</a><a href="02-la-salle.html">La salle</a><a href="08-accueil-membre.html#mes-seances">Mes séances</a></nav><a class="moi" href="08-accueil-membre.html"><i aria-hidden="true">L</i>Léa</a></header>
+<main>
+<div class="tete"><a class="retour" href="03-planning.html">← Retour au planning</a><div class="eyebrow">Course · aujourd’hui, mardi 8 décembre</div><h1>Choisissez votre tapis.</h1></div>
+<div class="duo">
+<div class="pile">
+  <section class="theme-labo labo" aria-label="Plan de salle">
+    <div class="rappel"><div><h2>Tempo 45</h2><p>Mardi 8 décembre · Coach Inès · 45 min · niveau&nbsp;2</p></div><time datetime="2026-12-08T18:30">18:30</time></div>
+    <div class="plan">
+      <div class="room">
+        <span class="windows"></span><span class="tag">Fenêtres</span>
+        <div class="tapis">
+          <div><input type="radio" name="tapis" id="t1" disabled aria-label="Tapis 1, pris"><label class="tm" for="t1"><i></i><b>01</b></label></div>
+          <div><input type="radio" name="tapis" id="t2" aria-label="Tapis 2, libre"><label class="tm" for="t2"><i></i><b>02</b></label></div>
+          <div><input type="radio" name="tapis" id="t3" disabled aria-label="Tapis 3, pris"><label class="tm" for="t3"><i></i><b>03</b></label></div>
+          <div><input type="radio" name="tapis" id="t4" disabled aria-label="Tapis 4, pris"><label class="tm" for="t4"><i></i><b>04</b></label></div>
+          <div><input type="radio" name="tapis" id="t5" disabled aria-label="Tapis 5, pris"><label class="tm" for="t5"><i></i><b>05</b></label></div>
+          <div><input type="radio" name="tapis" id="t6" disabled aria-label="Tapis 6, pris"><label class="tm" for="t6"><i></i><b>06</b></label></div>
+          <div><input type="radio" name="tapis" id="t7" checked aria-label="Tapis 7, libre"><label class="tm" for="t7"><i></i><b>07</b></label></div>
+          <div><input type="radio" name="tapis" id="t8" disabled aria-label="Tapis 8, pris"><label class="tm" for="t8"><i></i><b>08</b></label></div>
+          <div><input type="radio" name="tapis" id="t9" disabled aria-label="Tapis 9, pris"><label class="tm" for="t9"><i></i><b>09</b></label></div>
+          <div><input type="radio" name="tapis" id="t10" aria-label="Tapis 10, libre"><label class="tm" for="t10"><i></i><b>10</b></label></div>
+          <div><input type="radio" name="tapis" id="t11" aria-label="Tapis 11, libre"><label class="tm" for="t11"><i></i><b>11</b></label></div>
+          <div><input type="radio" name="tapis" id="t12" disabled aria-label="Tapis 12, pris"><label class="tm" for="t12"><i></i><b>12</b></label></div>
+        </div>
+        <div class="room-foot"><span class="tag">Entrée</span><span class="coach-spot">Coach Inès</span><span class="tag">Vestiaires →</span></div>
+      </div>
+      <div class="legend"><span><i></i>Libre</span><span><i class="p"></i>Pris</span><span><i class="s"></i>Votre choix</span><em>4 libres sur 12</em></div>
+    </div>
+  </section>
+  <section class="bloc"><h2>Essayer une paire pendant le cours ?</h2><p>Vous pourrez changer d’avis jusqu’au début de la séance.</p>
+    <fieldset class="paire" aria-label="Essayer une paire pendant le cours">
+      <input type="radio" name="paire" id="p-non" checked><label for="p-non"><b>Non, sans paire d’essai</b><span>Le cours se fait très bien sans.</span></label>
+      <input type="radio" name="paire" id="p-oui"><label for="p-oui"><b>Oui, essayer une paire</b><span>Le temps du cours, rendue à la fin.</span></label>
+    </fieldset>
+  </section>
+</div>
+<aside class="ticket"><div class="eyebrow">Récapitulatif</div><h3>Tapis <span class="n"></span></h3><p>Aujourd’hui, mardi 8 décembre à 18:30</p>
+  <dl><div><dt>Séance</dt><dd>Tempo 45</dd></div><div><dt>Coach</dt><dd>Inès</dd></div><div><dt>Durée</dt><dd>45 min</dd></div><div><dt>Niveau</dt><dd>2 sur 3</dd></div><div><dt>Paire à l’essai</dt><dd class="pv"></dd></div></dl>
+  <a class="btn" href="06-confirmation.html">Confirmer la réservation</a><small>Démo : aucun paiement, club fictif.</small></aside>
+</div>
+</main>
+<footer class="foot"><div><div class="logo">LIGNE</div><span>Club de sport en salle · fictif</span></div><span>Démo par Decode</span></footer>
+<a class="pastille" href="16-voile-reservation.html">Voir ce qui vient de se passer</a>
+</body>
+</html>

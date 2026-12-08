@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Club Ligne – Réserver une place (démo)</title>
+<link rel="stylesheet" href="ligne.css">
+<style>
+.vue{height:360px;border-radius:10px}
+.reste{display:flex;align-items:center;gap:24px}
+.reste>b{font:700 112px/.85 var(--h)}
+@media (max-width:768px){.vue{height:210px}.reste>b{font-size:88px}}
+</style>
+</head>
+<body class="theme-clair">
+<header class="top"><a class="logo" href="08-accueil-membre.html">LIGNE</a><nav aria-label="Principale"><a href="03-planning.html">Planning</a><a href="10-formules.html">Formules</a><a href="11-boutique.html">Boutique</a><a href="02-la-salle.html">La salle</a><a href="08-accueil-membre.html#mes-seances">Mes séances</a></nav><a class="moi" href="08-accueil-membre.html"><i aria-hidden="true">L</i>Léa</a></header>
+<main>
+<div class="tete"><a class="retour" href="03-planning.html">← Retour au planning</a><div class="eyebrow">Hybride · vendredi 11 décembre à 18:30</div><h1>Hybride 40.</h1><p>Coach Rafik · 40 min · niveau 2</p></div>
+<div class="duo">
+<div class="pile">
+  <div class="photo vue"><img src="photo-hybride.jpg" alt="Entraînement hybride en salle"><span class="gen">Image générée – fictive</span></div>
+  <section class="bloc reste"><b>3</b><div><h2>places restantes</h2><p>Pas de plan à choisir : vous réservez une place.</p></div></section>
+  <section class="bloc"><h2>Essayer une paire pendant le cours ?</h2><p>Vous pourrez changer d’avis jusqu’au début de la séance.</p>
+    <fieldset class="paire" aria-label="Essayer une paire pendant le cours">
+      <input type="radio" name="paire" id="p-non" checked><label for="p-non"><b>Non, sans paire d’essai</b><span>Le cours se fait très bien sans.</span></label>
+      <input type="radio" name="paire" id="p-oui"><label for="p-oui"><b>Oui, essayer une paire</b><span>Le temps du cours, rendue à la fin.</span></label>
+    </fieldset>
+  </section>
+</div>
+<aside class="ticket"><div class="eyebrow">Récapitulatif</div><h3>1 place</h3><p>Vendredi 11 décembre à 18:30</p>
+  <dl><div><dt>Séance</dt><dd>Hybride 40</dd></div><div><dt>Coach</dt><dd>Rafik</dd></div><div><dt>Durée</dt><dd>40 min</dd></div><div><dt>Niveau</dt><dd>2 sur 3</dd></div><div><dt>Paire à l’essai</dt><dd class="pv"></dd></div></dl>
+  <a class="btn" href="06-confirmation.html">Confirmer la réservation</a><small>Démo : aucun paiement, club fictif.</small></aside>
+</div>
+</main>
+<footer class="foot"><div><div class="logo">LIGNE</div><span>Club de sport en salle · fictif</span></div><span>Démo par Decode</span></footer>
+<a class="pastille" href="#">Voir ce qui vient de se passer</a>
+</body>
+</html>

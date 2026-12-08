@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Club Ligne – Espace salle (démo)</title>
+<link rel="stylesheet" href="ligne.css">
+<style>
+.top .logo{margin-right:0}
+.top>.eyebrow{margin-right:auto}
+.onglets{border-bottom:2px solid var(--ink);gap:4px}
+.pastilles.onglets label{height:44px;border-radius:6px 6px 0 0;border-bottom:0;padding:0 22px}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:15px}
+th{text-align:left;font:400 11px var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+th,td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font:400 13px var(--m);white-space:nowrap}
+td .lien{margin-right:14px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);font-size:14px;margin-top:6px}
+#commandes,body:has(#o-c:checked) #seances{display:none}
+body:has(#o-c:checked) #commandes{display:table}
+@media (max-width:768px){
+  thead{display:none}
+  table,tbody,tr,td,body:has(#o-c:checked) #commandes{display:block}
+  #commandes,body:has(#o-c:checked) #seances{display:none}
+  tr{padding:10px 0;border-bottom:2px solid var(--line)}
+  td{display:flex;justify-content:space-between;gap:16px;border:0;padding:4px 14px;text-align:right}
+  td::before{content:attr(data-l);color:var(--muted);font:400 11px var(--m);text-transform:uppercase}
+}
+</style>
+</head>
+<body class="theme-clair">
+<header class="top"><a class="logo" href="15-backoffice-salle.html">LIGNE</a><span class="eyebrow">Espace salle</span><span class="moi"><i aria-hidden="true">S</i>salle@ligne.club</span></header>
+<main>
+<div class="tete"><div class="eyebrow">Mardi 8 décembre</div><h1>La journée de la salle.</h1></div>
+<div class="corps">
+<fieldset class="pastilles onglets" aria-label="Vue"><input type="radio" name="o" id="o-s" checked><label for="o-s">Séances</label><input type="radio" name="o" id="o-c"><label for="o-c">Commandes</label></fieldset>
+<table id="seances">
+<thead><tr><th>Quand</th><th>Séance</th><th>Coach</th><th>Inscrits</th><th>Actions</th></tr></thead>
+<tbody>
+<tr><td data-l="Quand">mar. 8 · 18:30</td><td data-l="Séance"><details open><summary>Tempo 45</summary><p>Léa · tapis 07 · paire 40<br>Hugo · tapis 01<br>Nora · tapis 03 · paire 38<br>et 6 autres</p></details></td><td data-l="Coach">Inès</td><td data-l="Inscrits">9 / 12</td><td data-l="Actions"><span><a class="lien" href="#">Déplacer</a><a class="lien" href="#">Annuler</a></span></td></tr>
+<tr><td data-l="Quand">mer. 9 · 12:30</td><td data-l="Séance">Hybride 40</td><td data-l="Coach">Rafik</td><td data-l="Inscrits">8 / 14</td><td data-l="Actions"><span><a class="lien" href="#">Déplacer</a><a class="lien" href="#">Annuler</a></span></td></tr>
+<tr><td data-l="Quand">mer. 9 · 19:00</td><td data-l="Séance">Côtes</td><td data-l="Coach">Maëlle</td><td data-l="Inscrits">12 / 12</td><td data-l="Actions"><span><a class="lien" href="#">Déplacer</a><a class="lien" href="#">Annuler</a></span></td></tr>
+<tr><td data-l="Quand">jeu. 10 · 18:30</td><td data-l="Séance">Tempo 45</td><td data-l="Coach">Inès</td><td data-l="Inscrits">8 / 12</td><td data-l="Actions"><span><a class="lien" href="#">Déplacer</a><a class="lien" href="#">Annuler</a></span></td></tr>
+<tr><td data-l="Quand">ven. 11 · 07:30</td><td data-l="Séance">Hybride 40</td><td data-l="Coach">Maëlle</td><td data-l="Inscrits">7 / 14</td><td data-l="Actions"><span><a class="lien" href="#">Déplacer</a><a class="lien" href="#">Annuler</a></span></td></tr>
+</tbody>
+</table>
+<table id="commandes">
+<thead><tr><th>Commande</th><th>Membre</th><th>Article</th><th>Type</th><th>État</th></tr></thead>
+<tbody>
+<tr><td data-l="Commande">LG-0214</td><td data-l="Membre">Léa</td><td data-l="Article">Rase blanc · 40</td><td data-l="Type">Achat</td><td data-l="État">À préparer</td></tr>
+<tr><td data-l="Commande">LG-0214</td><td data-l="Membre">Léa</td><td data-l="Article">Cadence gris · 40</td><td data-l="Type">Location · mar. 18:30</td><td data-l="État">À préparer</td></tr>
+<tr><td data-l="Commande">LG-0213</td><td data-l="Membre">Hugo</td><td data-l="Article">Socle gris · 43</td><td data-l="Type">Achat</td><td data-l="État">Prête</td></tr>
+<tr><td data-l="Commande">LG-0211</td><td data-l="Membre">Nora</td><td data-l="Article">Appui gris · 38</td><td data-l="Type">Achat</td><td data-l="État">Remise</td></tr>
+<tr><td data-l="Commande">LG-0209</td><td data-l="Membre">Sami</td><td data-l="Article">Virage blanc · 42</td><td data-l="Type">Achat</td><td data-l="État">Annulée</td></tr>
+</tbody>
+</table>
+</div>
+</main>
+<footer class="foot"><div><div class="logo">LIGNE</div><span>Club de sport en salle · fictif</span></div><span>Démo par Decode</span></footer>
+<a class="pastille" href="#">Voir ce qui vient de se passer</a>
+</body>
+</html>

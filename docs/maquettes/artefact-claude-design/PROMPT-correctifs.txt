@@ -1,0 +1,16 @@
+Corrections demandées par Faustine sur l'artefact « Club Ligne – pages alignées sur l'Accueil ». On garde la DA de l'Accueil, l'Accueil et La salle ne bougent pas. Trois corrections :
+
+1. Hero de la basket : la fiche chaussure (12) a été refaite à partir de l'ancienne version blanche. Il faut reprendre la fiche basket validée (fiche-cobalt-ecran1.png, fiche-braise-ecran1.png et fiche-cobalt-mobile-ecran1.png) : grand hero ton sur ton avec la chaussure en grand et le panneau de la couleur opposée. Le fond et le panneau changent avec le coloris choisi.
+
+2. Mobile 390 : sur toutes les pages, des éléments se chevauchent. Reprends chaque page en mobile pour que rien ne se superpose (titres, photos, boutons, cartes, pastille « Voir ce qui vient de se passer »), en gardant des marges et un rythme propres.
+
+3. Images : remplace toutes les photos par celles jointes. hero-accueil.jpg reste la photo de l'accueil. Chaque page reçoit son hero (hero-planning, hero-reservation-course, hero-reservation-place, hero-accueil-membre, hero-formules, hero-boutique). Pour les autres photos :
+- photo-seance-hybride va sur la page 05 ;
+- photo-paire-ambiance va dans le bloc « Essayer une paire » des Formules ;
+- rase-ambiance et rase-cobalt-detail sont les vignettes de la fiche ;
+- photo-studio-velo et photo-recuperation sont en réserve, à utiliser si un bloc s'y prête.
+
+Boutique et fiche : 6 modèles (rase, cadence, relance, appui, virage, socle), avec plusieurs coloris par modèle (fichiers {modele}-{couleur}.webp, et grille-coloris.jpg en récapitulatif). Chaque carte de la boutique affiche son premier coloris (rase-cobalt, cadence-rose-acide, relance-jaune-violet, appui-orange-bleu, virage-vert-rose, socle-violet-orange) avec des pastilles pour les autres. La Rase a 8 coloris sur sa fiche. Le panier utilise ces mêmes visuels.
+
+À garder : l'étiquette « Image générée – fictive » sur chaque photo, la pastille bleue en bas à droite et « Démo par Decode » dans le pied de page.
+Ne modifie aucun dépôt. Réponds en français, en 3 ou 4 lignes, sur ce que tu as changé.
