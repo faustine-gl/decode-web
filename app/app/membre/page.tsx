@@ -2,8 +2,10 @@ import { EnteteCompte } from "@/components/entete";
 import { RESERVATIONS, SEANCES, libellePlaces, ouverte, placesRestantes, seanceParId } from "@/lib/club";
 import { exiger } from "@/lib/compte";
 
+export const dynamic = "force-dynamic";
+
 export default async function Membre() {
-  const compte = await exiger("lea@ligne.club");
+  const compte = await exiger();
   const prochaine = RESERVATIONS.map((item) => ({ ...item, seance: seanceParId(item.seanceId) })).find(
     (item) => item.seance && ouverte(item.seance),
   );
