@@ -9,7 +9,7 @@ Vitrine de l'agence Decode Pro. La démo Club Ligne est dans `app/` : une seule 
 
 Le site en ligne : [decode-vitrine.vercel.app](https://decode-vitrine.vercel.app).
 
-Les maquettes du lot 0 sont à refaire dans Figma. On ne code pas l'interface avant leur validation.
+Les maquettes validées le 8 décembre 2026 sont dans `docs/maquettes/`. La structure (contenu, thèmes, blocs) est dans [ARCHITECTURE.md](ARCHITECTURE.md). Le brief de construction est `docs/brief-construction-lot1.md`.
 
 Le dépôt est public : [faustine-gl/decode-web](https://github.com/faustine-gl/decode-web).
 

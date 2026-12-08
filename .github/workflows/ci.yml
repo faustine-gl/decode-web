@@ -1,37 +1,20 @@
-# S3 CI budget — smoke on each delivery, full weekly (or manual).
-# Wire PLAYWRIGHT_BASE_URL + webServer in playwright.config.ts for real app checks.
-name: CI (smoke / full)
+name: CI
 
 on:
   push:
     branches: [main]
   pull_request:
-  schedule:
-    - cron: "0 4 * * 1"
   workflow_dispatch:
-    inputs:
-      suite:
-        description: "smoke (fast) or full (all Playwright tests)"
-        required: true
-        default: "full"
-        type: choice
-        options:
-          - smoke
-          - full
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  smoke:
-    name: Smoke
-    if: >-
-      github.event_name == 'push' ||
-      github.event_name == 'pull_request' ||
-      (github.event_name == 'workflow_dispatch' && inputs.suite == 'smoke')
+  verifier:
+    name: Lint, build, tests
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -40,40 +23,23 @@ jobs:
           node-version: "24"
           cache: npm
 
-      - name: Install dependencies
+      - name: Installer
         run: npm ci && npm ci --prefix app
 
-      - name: Install Playwright browsers
+      - name: Audit production
+        run: npm audit --omit=dev --audit-level=high && npm audit --omit=dev --audit-level=high --prefix app
+
+      - name: Jetons
+        run: node scripts/check-tokens.mjs
+
+      - name: Lint et types
+        run: npm run lint --prefix app && npm run typecheck --prefix app && npm test --prefix app
+
+      - name: Build
+        run: npm run build --prefix app
+
+      - name: Navigateurs Playwright
         run: npx playwright install chromium --with-deps
 
-      - name: Smoke tests
-        run: npx playwright test tests/smoke.spec.ts
-        env:
-          # Template stub skips without a live app; set in your fork when wired.
-          PLAYWRIGHT_BASE_URL: ${{ vars.PLAYWRIGHT_BASE_URL }}
-
-  full:
-    name: Full Playwright
-    if: >-
-      github.event_name == 'schedule' ||
-      (github.event_name == 'workflow_dispatch' && inputs.suite == 'full')
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "24"
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci && npm ci --prefix app
-
-      - name: Install Playwright browsers
-        run: npx playwright install chromium --with-deps
-
-      - name: Full suite
+      - name: Playwright sur l'app construite
         run: npx playwright test
-        env:
-          PLAYWRIGHT_BASE_URL: ${{ vars.PLAYWRIGHT_BASE_URL }}
