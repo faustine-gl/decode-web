@@ -9,6 +9,7 @@ const TEXTES: Record<string, string> = {
   existant: "Compte déjà existant.",
   adresse: "Cette adresse n’est pas acceptée.",
   pause: "Supabase est en pause. Rien n’a été créé.",
+  essais: "Trop d’essais pour le moment. Rien n’a été créé.",
   confirme: "Compte créé. Confirmez l’e-mail, puis connectez-vous.",
   court: "Le mot de passe est trop court.",
   echec: "La connexion n’a pas abouti.",

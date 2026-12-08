@@ -1,15 +1,16 @@
-export type CodeErreur = "motdepasse" | "existant" | "adresse" | "confirme" | "pause" | "court" | "echec";
+export type CodeErreur = "motdepasse" | "existant" | "adresse" | "confirme" | "pause" | "court" | "essais" | "echec";
 
 type ErreurAuth = { code?: string; message?: string; status?: number; name?: string };
 
 export function classerErreur(error: ErreurAuth): CodeErreur {
   const code = error.code || "";
   const message = (error.message || "").toLowerCase();
+  if (error.status === 429 || code === "over_request_rate_limit" || message.includes("rate limit")) {
+    return "essais";
+  }
   if (
     error.name === "AuthRetryableFetchError" ||
     error.status === 0 ||
-    error.status === 429 ||
-    code === "over_request_rate_limit" ||
     /fetch failed|failed to fetch|network/.test(message)
   ) {
     return "pause";
