@@ -1,0 +1,46 @@
+/* Thème Labo. Seul endroit, avec clair.css, pour les couleurs, les polices et les rayons. */
+
+[data-theme="labo"] {
+  color-scheme: dark;
+  --bg: #0c0f13;
+  --surface: #151a21;
+  --text: #e8edf2;
+  --text-secondary: #8c97a3;
+  --border: #2a323d;
+  --accent: #3d48ff;
+  --accent-hover: #2c36d9;
+  --on-accent: #ffffff;
+  --accent-soft: color-mix(in srgb, var(--accent) 18%, var(--surface));
+  --success: #3ddc97;
+  --danger: #ff6b7a;
+  --focus: var(--accent);
+  --radius: 10px;
+  --radius-bouton: 5px;
+  --shadow: 0 6px 24px rgb(0 0 0 / 0.3);
+  --font-titre: var(--font-titre-fichier), "Arial Narrow", sans-serif;
+  --font-texte: var(--font-texte-fichier), system-ui, sans-serif;
+  --font-mono: var(--font-mono-fichier), ui-monospace, monospace;
+  --paper: var(--bg);
+  --ink: var(--text);
+  --muted: var(--text-secondary);
+  --line: var(--border);
+  --card: var(--surface);
+  --action: var(--accent);
+  --action-hover: var(--accent-hover);
+  --on-action: var(--on-accent);
+  --on-photo: #ffffff;
+  --on-photo-muted: rgb(255 255 255 / 0.75);
+  --scrim-hero: linear-gradient(
+    180deg,
+    rgb(0 0 0 / 0.55),
+    transparent 22%,
+    transparent 40%,
+    rgb(12 15 19 / 0.92) 90%,
+    var(--bg)
+  );
+  --bouton-fantome: color-mix(in srgb, var(--on-photo) 7%, transparent);
+  --bouton-fantome-bord: color-mix(in srgb, var(--on-photo) 40%, transparent);
+  --bouton-fantome-hover: color-mix(in srgb, var(--on-photo) 18%, transparent);
+  --pad: 56px;
+  --pad-mobile: 16px;
+}

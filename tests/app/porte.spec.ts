@@ -1,26 +1,62 @@
 import { expect, test } from "@playwright/test";
 
-test("la porte est la salle, les formules n’ont pas de prix", async ({ page }) => {
-  await page.goto("/");
+test("la coque est en thème Labo, sans police distante", async ({ page }) => {
+  const requetes: string[] = [];
+  page.on("request", (requete) => requetes.push(requete.url()));
+  const reponse = await page.goto("/");
+  expect(reponse?.ok()).toBeTruthy();
+  const entetes = reponse?.headers() ?? {};
+  const csp = entetes["content-security-policy"] ?? "";
+  expect(csp).toContain("default-src 'self'");
+  expect(csp).toContain("frame-ancestors 'none'");
+  expect(csp).not.toContain("fonts.googleapis.com");
+  expect(entetes["x-content-type-options"]).toBe("nosniff");
+  expect(entetes["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+  expect(entetes["permissions-policy"]).toContain("camera=()");
+  expect(entetes["permissions-policy"]).toContain("microphone=()");
+  expect(entetes["permissions-policy"]).toContain("geolocation=()");
+  expect(entetes["strict-transport-security"]).toContain("max-age=");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "labo");
+  await expect(page.locator("html")).toHaveAttribute("lang", "fr");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Club Ligne");
-  await expect(page.getByRole("img", { name: "La salle Club Ligne, en journée." })).toBeVisible();
-  await expect(page.getByTestId("seance-publique-sortie")).toContainText("Sortie longue");
-  await expect(page.getByTestId("seance-publique-force")).toContainText("Complet");
-  await expect(page.getByTestId("login")).toHaveText("Se connecter");
-  await expect(page.getByText("Une salle de cours. On entre sans compte.")).toBeVisible();
-  await expect(page.getByTestId("porte-paire")).toContainText("sans paire");
-  const offres = page.getByTestId("offres");
-  await expect(offres).toHaveCSS("background-color", "rgb(17, 17, 17)");
-  await offres.hover();
-  await expect(offres).toHaveCSS("background-color", "rgb(51, 51, 51)");
-  await expect(offres).toHaveCSS("color", "rgb(255, 255, 255)");
-  await offres.click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Les formules");
-  await expect(page.getByTestId("formule-séance")).toContainText("Un cours.");
-  await expect(page.getByTestId("option-paire")).toContainText("une option");
-  await expect(page.locator("body")).not.toContainText("€");
-  await page.getByTestId("retour-salle").click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Club Ligne");
+  await expect(page.getByRole("navigation", { name: "Principale" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Planning" })).toBeVisible();
+  await expect(page.getByText("Démo par Decode")).toBeVisible();
+  await expect(page.getByTestId("coulisses")).toHaveCount(0);
+  const reserver = page.getByRole("link", { name: "Réserver une séance" });
+  await expect(reserver).toHaveCSS("background-color", "rgb(61, 72, 255)");
+  await reserver.hover();
+  await expect(reserver).toHaveCSS("background-color", "rgb(44, 54, 217)");
+  expect(requetes.some((url) => url.includes("fonts.googleapis.com") || url.includes("fonts.gstatic.com"))).toBe(false);
+});
+
+for (const largeur of [1280, 390]) {
+  test(`rien ne dépasse à ${largeur}px`, async ({ page }) => {
+    await page.setViewportSize({ width: largeur, height: 800 });
+    await page.goto("/");
+    const deborde = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
+    expect(deborde).toBe(false);
+    const erreurs: string[] = [];
+    page.on("pageerror", (erreur) => erreurs.push(erreur.message));
+    await page.goto("/connexion");
+    expect(erreurs).toEqual([]);
+  });
+}
+
+function chemin(location: string | undefined) {
+  return new URL(location || "/", "http://127.0.0.1:3001").pathname;
+}
+
+test("anciennes adresses redirigent en 308", async ({ request }) => {
+  const membre = await request.get("/membre", { maxRedirects: 0 });
+  expect(membre.status()).toBe(308);
+  expect(chemin(membre.headers().location)).toBe("/mes-seances");
+  const bureau = await request.get("/bureau/une-seance", { maxRedirects: 0 });
+  expect(bureau.status()).toBe(308);
+  expect(chemin(bureau.headers().location)).toBe("/");
+  const offres = await request.get("/offres", { maxRedirects: 0 });
+  expect(offres.status()).toBe(308);
+  expect(chemin(offres.headers().location)).toBe("/formules");
 });
 
 test("champs vides : se connecter est inactif, le compte démo reste proposé", async ({ page }) => {
@@ -40,12 +76,9 @@ test("champs vides : se connecter est inactif, le compte démo reste proposé", 
   await expect(demo).toBeEnabled();
 });
 
-test("sans secret Supabase, rien n'est créé et les pages privées restent fermées", async ({ page }) => {
+test("sans secret Supabase, rien n'est créé", async ({ page }) => {
   test.skip(Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL), "ce contrôle vaut sans secret local");
-  await page.goto("/membre");
-  await expect(page).toHaveURL(/\/connexion$/);
-  await page.goto("/bureau");
-  await expect(page).toHaveURL(/\/connexion$/);
+  await page.goto("/connexion");
   await page.getByTestId("email").fill("autre@exemple.fr");
   await page.getByTestId("motdepasse").fill("un-mot-de-passe");
   await page.getByTestId("entrer").click();

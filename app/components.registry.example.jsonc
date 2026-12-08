@@ -1,0 +1,12 @@
+{
+  // Exemple, non branché. Le jeton DECODE_UI_TOKEN ne va jamais dans git.
+  // Quand le registre privé decode-design existera, ce bloc ira dans components.json :
+  "registries": {
+    "@decode": {
+      "url": "https://ui.decode.example/r/{name}.json",
+      "headers": {
+        "Authorization": "Bearer ${DECODE_UI_TOKEN}"
+      }
+    }
+  }
+}

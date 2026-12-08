@@ -1,20 +1,32 @@
-import { EnteteSalle } from "@/components/entete";
 import { Formulaire } from "@/components/formulaire";
+import { contenu } from "@/lib/content";
+import { lireSuite } from "@/lib/validation";
+import styles from "./connexion.module.css";
 
 export default async function Connexion({
   searchParams,
 }: {
-  searchParams: Promise<{ erreur?: string }>;
+  searchParams: Promise<{ erreur?: string; suite?: string }>;
 }) {
-  const { erreur } = await searchParams;
+  const { erreur, suite } = await searchParams;
+  const { textes } = contenu();
   return (
-    <>
-      <EnteteSalle lien={false} />
-      <div className="corps">
-        <h1>Se connecter</h1>
-        <p className="lead">E-mail et mot de passe.</p>
-        <Formulaire erreur={erreur} />
-      </div>
-    </>
+    <main className={styles.corps}>
+      <h1>{textes.connexion.titre}</h1>
+      <p className={styles.lead}>{textes.connexion.sousTitre}</p>
+      <Formulaire
+        erreur={erreur}
+        messages={textes.connexion.erreurs}
+        suite={lireSuite(suite)}
+        libelles={{
+          email: textes.connexion.email,
+          motDePasse: textes.connexion.motDePasse,
+          entrer: textes.connexion.entrer,
+          inscrire: textes.connexion.inscrire,
+          retour: textes.connexion.retour,
+          demo: textes.connexion.demo,
+        }}
+      />
+    </main>
   );
 }

@@ -21,6 +21,7 @@ Une story = un sous-agent = une branche `story/LN-XX-nom` partant de `main` = un
 - V1 le 22 janvier. Le 15 janvier n'est possible que si le lot 0 est validé le 9 décembre et si les comptes existent avant Noël. Ce n'est pas promis.
 - Le goulot, c'est le temps de la propriétaire du projet : décider, créer les comptes, relire. Compter 2 à 3 jours par semaine.
 - 2026-12-07 : le socle (jetons, Supabase, accueil hero A, page salle) commence avant la validation complète du lot 0. Palette provisoire. Le voile des coulisses et la palette finale attendent un passage Figma de Claude.
+- 2026-12-08 : maquettes validées. Construction selon `docs/brief-construction-lot1.md`. Le voile reste hors lot. Les prix hors Rase, le thème des pages autres que l'accueil et le plan de salle, et la FAQ des formules attendent Faustine.
 - Du 14 au 18 décembre 2026, Faustine est en semaine d'école. L'agent travaille. Elle relit après.
 
 ## Lot 0 — Maquettes et specs
