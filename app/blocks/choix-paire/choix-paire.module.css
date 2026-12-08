@@ -1,0 +1,59 @@
+.bloc {
+  padding: 24px 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.bloc h2 {
+  margin-bottom: 6px;
+  font-size: 28px;
+}
+
+.bloc p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.paire {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  border: 0;
+  padding: 0;
+}
+
+.paire input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.paire label {
+  flex: 1 1 220px;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.paire label b {
+  display: block;
+}
+
+.paire label span {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.paire input:checked + label {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+@media (max-width: 768px) {
+  .bloc {
+    padding: 20px 16px;
+  }
+}

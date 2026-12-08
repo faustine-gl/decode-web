@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("la page du club répond", async ({ page }) => {
   const res = await page.goto("/");
   expect(res?.ok() || res?.status() === 304).toBeTruthy();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Club Ligne");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Courez. Poussez. Tenez.");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "labo");
 });
 

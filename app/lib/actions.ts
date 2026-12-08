@@ -3,7 +3,9 @@
 import { redirect } from "next/navigation";
 import { classerErreur } from "./auth-erreur";
 import { creerClient } from "./supabase";
-import { emailSchema, lireSuite, motDePasseConnexionSchema, motDePasseInscriptionSchema } from "./validation";
+import { lireSeance } from "./agenda";
+import { lireSession } from "./session";
+import { emailSchema, lireSuite, motDePasseConnexionSchema, motDePasseInscriptionSchema, paireSchema, seanceIdSchema, tapisSchema } from "./validation";
 
 function destination(suite: string) {
   return suite || "/";
@@ -63,6 +65,42 @@ export async function essayerDemo(formData: FormData) {
     redirect(`/connexion?erreur=${code === "pause" ? "pause" : "motdepasse"}`);
   }
   redirect(destination(suite));
+}
+
+export async function confirmer(formData: FormData) {
+  const id = seanceIdSchema.safeParse(formData.get("seance"));
+  if (!id.success) redirect("/");
+  const retour = `/reserver/${id.data}`;
+  const supabase = await creerClient();
+  if (!supabase) redirect(`${retour}?erreur=pause`);
+
+  const session = await lireSession();
+  const tapis = tapisSchema.safeParse(formData.get("tapis"));
+  const paire = paireSchema.safeParse(formData.get("paire"));
+  const suite = `${retour}${tapis.success ? `?tapis=${String(tapis.data).padStart(2, "0")}` : ""}`;
+  if (!session) redirect(`/connexion?suite=${encodeURIComponent(suite)}`);
+
+  const seance = await lireSeance(id.data);
+  if (seance.etat === "pause") redirect(`${retour}?erreur=pause`);
+  if (seance.etat === "erreur" || !seance.seance) redirect(`${retour}?erreur=erreur`);
+  if (!seance.seance.avecTapis || !tapis.success) redirect(`${retour}?erreur=erreur`);
+
+  const { error } = await supabase.from("reservations").insert({
+    user_id: session.id,
+    seance_id: id.data,
+    tapis: tapis.data,
+    paire_essai: paire.success && paire.data === "oui",
+    statut: "confirmee",
+  });
+  if (error) {
+    const message = (error.message || "").toLowerCase();
+    if (error.code === "23505" && message.includes("tapis")) redirect(`${retour}?erreur=pris&tapis=${tapis.data}`);
+    if (error.code === "23505") redirect(`${retour}?erreur=deja&tapis=${tapis.data}`);
+    if (message.includes("complete") || message.includes("complète")) redirect(`${retour}?erreur=complet`);
+    if (message.includes("relation") || message.includes("schema cache")) redirect(`${retour}?erreur=pause`);
+    redirect(`${retour}?erreur=erreur`);
+  }
+  redirect(`${retour}?ok=1`);
 }
 
 export async function sortir() {

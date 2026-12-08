@@ -9,6 +9,10 @@ export const motDePasseInscriptionSchema = z.string().min(8).max(200);
 
 export const tapisSchema = z.coerce.number().int().min(1).max(12);
 
+export const seanceIdSchema = z.string().uuid();
+
+export const paireSchema = z.enum(["oui", "non"]);
+
 export const pointureSchema = z.coerce.number().int().min(37).max(44);
 
 export const initialesSchema = z.string().regex(/^[A-Z]{0,3}$/);
