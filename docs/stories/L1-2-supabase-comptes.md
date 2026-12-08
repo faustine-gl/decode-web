@@ -21,4 +21,4 @@ Une personne se connecte avec son e-mail et son mot de passe, ou ouvre la démo 
 5. **Test** — Playwright : inscription puis connexion puis déconnexion ; clic démo, la session est `lea@ligne.club`, puis déconnexion ; mauvais mot de passe reste dehors ; champs vides, le bouton du formulaire est inactif.
 
 ## Hors de cette story
-Pas de réservation. Le mot de passe de `lea@ligne.club` n'est pas dans le dépôt.
+Pas de réservation. Le mot de passe de `lea@ligne.club` n'est pas dans le dépôt. Pas d'écriture dans les tables : `SUPABASE_SERVICE_ROLE_KEY` n'est pas disponible. L'inscription passe par Auth seul.

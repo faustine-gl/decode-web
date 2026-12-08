@@ -7,7 +7,7 @@ Mis à jour le 7 décembre 2026.
 | Dépôt | `faustine-gl/decode-web` |
 | Étape BMAD | Architecture. Le socle est spécifié, pas encore codé. |
 | Lot en cours | Socle, avant la validation complète du lot 0. |
-| Dernière action | Jetons neutres dans `app/app/tokens.css`. Auth Supabase pas commencée : secrets absents. |
+| Dernière action | Connexion Supabase Auth sur l'écran existant, avec le bouton compte démo. Pas d'écriture dans les tables. |
 | Maquettes | Fichier https://www.figma.com/design/huP4VpVw12HC7HiQxF2CYP. Hero A et page salle retenus. Le voile des coulisses et la palette finale attendent un passage Figma de Claude. |
 | V1 | 22 janvier 2027 |
 | Site | https://decode-vitrine.vercel.app |
@@ -17,7 +17,7 @@ Mis à jour le 7 décembre 2026.
 Périmètre de ce soir, pas encore codé. Grok le demandera à 20 h 45.
 
 1. Jetons : faits. Fichier unique, palette neutre. La direction visuelle n'est pas validée.
-2. Auth Supabase et compte démo : bloqués. Il manque les secrets, listés dans le compte rendu du 7 décembre au soir.
+2. Auth Supabase et compte démo : branchés sur l'écran de connexion. Les secrets sont dans Vercel, pas dans le dépôt.
 3. Accueil et page salle : pas commencés. Ils attendent la validation de la direction et des maquettes.
 
 Medusa reste au lot 2, en Docker local. Pas de Medusa Cloud, pas de 29 $. n8n reste au lot 3. Un service absent affiche « service en pause ».
@@ -33,5 +33,5 @@ Archives :
 
 ## Prochaines étapes
 
-- Faustine : fournir les secrets Supabase (voir le compte rendu). Valider la direction visuelle avant l'accueil et la page salle.
-- Agent Cursor : aucune tant que ces secrets ne sont pas là. Pas d'auth simulée.
+- Faustine : essayer la connexion, le compte démo et une inscription hors @ligne.club, sur la preview puis en production. Valider la direction visuelle avant l'accueil et la page salle.
+- Agent Cursor : aucune tant que cet essai n'est pas fait.

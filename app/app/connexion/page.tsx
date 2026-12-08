@@ -12,8 +12,8 @@ export default async function Connexion({
       <EnteteSalle lien={false} />
       <div className="corps">
         <h1>Se connecter</h1>
-        <p className="lead">Un e-mail déjà connu entre. Pas de mot de passe.</p>
-        <Formulaire erreur={erreur === "inconnu"} />
+        <p className="lead">E-mail et mot de passe.</p>
+        <Formulaire erreur={erreur} />
       </div>
     </>
   );

@@ -46,4 +46,12 @@ test.describe("smoke", () => {
     await offres.hover();
     await expect(offres).toHaveCSS("background-color", "rgb(51, 51, 51)");
   });
+
+  test("la connexion demande un mot de passe et garde le bouton démo", async ({ page }) => {
+    await page.goto("/connexion");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Se connecter");
+    await expect(page.getByTestId("entrer")).toBeDisabled();
+    await expect(page.getByTestId("demo")).toBeEnabled();
+    await expect(page.getByTestId("demo")).toHaveText("Essayer avec un compte démo");
+  });
 });

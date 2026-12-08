@@ -3,6 +3,8 @@ import { EnteteCompte } from "@/components/entete";
 import { SEANCES, inscrits, libellePlaces, ouverte, placesRestantes } from "@/lib/club";
 import { exiger } from "@/lib/compte";
 
+export const dynamic = "force-dynamic";
+
 export default async function Bureau() {
   const compte = await exiger("salle@ligne.club");
   const seances = SEANCES.filter(ouverte);

@@ -23,34 +23,32 @@ test("la porte est la salle, les formules n’ont pas de prix", async ({ page })
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Club Ligne");
 });
 
-test("un e-mail connu entre, un e-mail inconnu reste dehors", async ({ page }) => {
+test("champs vides : se connecter est inactif, le compte démo reste proposé", async ({ page }) => {
   await page.goto("/connexion");
   const entrer = page.getByTestId("entrer");
+  const inscrire = page.getByTestId("inscrire");
+  const demo = page.getByTestId("demo");
   await expect(entrer).toBeDisabled();
+  await expect(inscrire).toBeDisabled();
+  await expect(demo).toBeEnabled();
+  await expect(demo).toHaveText("Essayer avec un compte démo");
+  await expect(page.getByTestId("form-demo").locator('input[type="password"], input[name="motdepasse"], input[name="email"]')).toHaveCount(0);
   await page.getByTestId("email").fill("autre@exemple.fr");
-  await entrer.click();
-  await expect(page.getByTestId("login-erreur")).toHaveText("Cet e-mail n’est pas un compte du club.");
-  await page.getByTestId("email").fill("lea@ligne.club");
-  await page.getByTestId("entrer").click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Prochaine séance");
-  await expect(page.getByTestId("prochaine")).toContainText("Renfo");
-  await expect(page.getByTestId("prochaine")).toContainText("Sans paire");
-  await expect(page.getByTestId("possible-sortie")).toBeVisible();
-  await expect(page.getByTestId("compte")).toHaveText("lea@ligne.club");
-  await page.getByTestId("deconnexion").click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Club Ligne");
+  await expect(entrer).toBeDisabled();
+  await page.getByTestId("motdepasse").fill("un-mot-de-passe");
+  await expect(entrer).toBeEnabled();
+  await expect(demo).toBeEnabled();
 });
 
-test("la salle entre sur les séances et voit Léa", async ({ page }) => {
-  await page.goto("/connexion");
-  await page.getByTestId("email").fill("salle@ligne.club");
+test("sans secret Supabase, rien n'est créé et les pages privées restent fermées", async ({ page }) => {
+  test.skip(Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL), "ce contrôle vaut sans secret local");
+  await page.goto("/membre");
+  await expect(page).toHaveURL(/\/connexion$/);
+  await page.goto("/bureau");
+  await expect(page).toHaveURL(/\/connexion$/);
+  await page.getByTestId("email").fill("autre@exemple.fr");
+  await page.getByTestId("motdepasse").fill("un-mot-de-passe");
   await page.getByTestId("entrer").click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Séances");
-  await expect(page.getByTestId("bureau-renfo")).toContainText("3 inscrits");
-  await page.getByTestId("bureau-renfo").click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Renfo");
-  await expect(page.getByTestId("inscrit-r-renfo")).toContainText("Léa");
-  await expect(page.getByTestId("autres")).toHaveText("2 autres inscrits");
-  await page.getByTestId("retour-bureau").click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Séances");
+  await expect(page.getByTestId("login-erreur")).toHaveText("Supabase est en pause. Rien n’a été créé.");
+  await expect(page.getByTestId("compte")).toHaveCount(0);
 });

@@ -4,6 +4,8 @@ import { EnteteCompte } from "@/components/entete";
 import { RESERVATIONS, libellePlaces, ouverte, placesRestantes, seanceParId } from "@/lib/club";
 import { exiger } from "@/lib/compte";
 
+export const dynamic = "force-dynamic";
+
 export default async function SeanceSalle({ params }: { params: Promise<{ id: string }> }) {
   const compte = await exiger("salle@ligne.club");
   const { id } = await params;
