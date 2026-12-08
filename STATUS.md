@@ -7,7 +7,7 @@ Mis à jour le 8 décembre 2026.
 | Dépôt | `faustine-gl/decode-web` |
 | Étape BMAD | Construction des écrans validés. |
 | Lot en cours | Socle du brief `docs/brief-construction-lot1.md` : thèmes, contenu, en-têtes, validation. |
-| Dernière action | Thèmes Labo et Clair, couche de contenu, polices auto-hébergées, en-têtes de sécurité, zod. Les migrations Supabase ne sont pas encore dans le dépôt. |
+| Dernière action | Migrations Supabase écrites, avec le RLS sur chaque table. Elles ne sont pas appliquées sur le projet hébergé. |
 | Maquettes | `docs/maquettes/`, validées le 8 décembre 2026. Le voile est hors lot. |
 | V1 | 22 janvier 2027 |
 | Site | https://decode-vitrine.vercel.app |
@@ -29,4 +29,4 @@ Archives :
 ## Prochaines étapes
 
 - Faustine : poser `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` dans Vercel quand la clé publique du projet existe. Trancher le thème des autres pages, les prix hors Rase, le texte de FAQ.
-- Agent : écrire les migrations (sans les appliquer), puis l'accueil et le plan de salle.
+- Agent : après fusion, construire l'accueil et le plan de salle. Les migrations restent à appliquer à part, sur le projet hébergé.
