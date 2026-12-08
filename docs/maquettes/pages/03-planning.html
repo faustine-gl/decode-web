@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Club Ligne – Planning (démo)</title>
+<link rel="stylesheet" href="ligne.css">
+<style>
+.barre{position:sticky;top:0;z-index:4;background:var(--bg);padding:0 var(--pad) 14px}
+.jours{display:grid;grid-template-columns:repeat(7,1fr);background:var(--card);border-block:2px solid var(--ink)}
+.jours a{display:flex;align-items:baseline;justify-content:center;gap:10px;padding:10px 4px;border-left:1px solid var(--line);font:400 12px var(--m);text-transform:uppercase}
+.jours a:first-child{border:0;background:var(--ink);color:var(--card)}
+.jours b{font:700 28px/1 var(--h)}
+.filtres{display:flex;flex-wrap:wrap;gap:12px 40px;padding-top:14px}
+.liste{padding:0 var(--pad) 72px}
+.jour{scroll-margin-top:140px;padding-top:28px}
+.jour h2{font-size:26px;margin-bottom:8px}
+.jour h2 span{font:400 12px var(--m);color:var(--muted);margin-left:12px}
+.rien{display:none;padding-top:28px;color:var(--muted)}
+.note{margin-top:28px;color:var(--muted);font-size:14px}
+@media (max-width:768px){
+  .barre{position:static;padding-bottom:4px}
+  .jours a{flex-direction:column;align-items:center;gap:2px;font-size:10px}
+  .jours b{font-size:22px}
+  .filtres{flex-direction:column}
+  .jour{scroll-margin-top:0}
+}
+/* filtres sans JavaScript : séances masquées, puis jours devenus vides */
+body:has(#f-course:checked) .seance:not(.course),
+body:has(#f-hybride:checked) .seance:not(.hybride),
+body:has(#f-renfo:checked) .seance:not(.renfo),
+body:has(#l1:checked) .seance:not(.n1),
+body:has(#l2:checked) .seance:not(.n2),
+body:has(#l3:checked) .seance:not(.n3),
+body:has(#f-course:checked) .jour:not(:has(.course)),
+body:has(#f-hybride:checked) .jour:not(:has(.hybride)),
+body:has(#f-renfo:checked) .jour:not(:has(.renfo)),
+body:has(#l1:checked) .jour:not(:has(.n1)),
+body:has(#l2:checked) .jour:not(:has(.n2)),
+body:has(#l3:checked) .jour:not(:has(.n3)),
+body:has(#f-course:checked):has(#l1:checked) .jour:not(:has(.course.n1)),
+body:has(#f-course:checked):has(#l2:checked) .jour:not(:has(.course.n2)),
+body:has(#f-course:checked):has(#l3:checked) .jour:not(:has(.course.n3)),
+body:has(#f-hybride:checked):has(#l1:checked) .jour,
+body:has(#f-hybride:checked):has(#l3:checked) .jour,
+body:has(#f-renfo:checked):has(#l2:checked) .jour,
+body:has(#f-renfo:checked):has(#l3:checked) .jour{display:none}
+body:has(#f-hybride:checked):has(#l1:checked) .rien,
+body:has(#f-hybride:checked):has(#l3:checked) .rien,
+body:has(#f-renfo:checked):has(#l2:checked) .rien,
+body:has(#f-renfo:checked):has(#l3:checked) .rien{display:block}
+</style>
+</head>
+<body class="theme-clair">
+<header class="top"><a class="logo" href="01-accueil.html">LIGNE</a><nav aria-label="Principale"><a href="03-planning.html" aria-current="page">Planning</a><a href="10-formules.html">Formules</a><a href="11-boutique.html">Boutique</a><a href="02-la-salle.html">La salle</a><a href="07-connexion.html">Se connecter</a></nav><a class="btn" href="03-planning.html">Réserver une séance</a></header>
+<main>
+<div class="tete"><div class="eyebrow">Du mardi 8 au lundi 14 décembre</div><h1>Le planning.</h1></div>
+<div class="barre">
+  <nav class="jours" aria-label="Jours"><a href="#mar">mar<b>8</b></a><a href="#mer">mer<b>9</b></a><a href="#jeu">jeu<b>10</b></a><a href="#ven">ven<b>11</b></a><a href="#sam">sam<b>12</b></a><a href="#dim">dim<b>13</b></a><a href="#lun">lun<b>14</b></a></nav>
+  <form class="filtres">
+    <fieldset class="pastilles"><legend>Séance</legend><input type="radio" name="type" id="f-tout" checked><label for="f-tout">Tout</label><input type="radio" name="type" id="f-course"><label for="f-course">Course</label><input type="radio" name="type" id="f-hybride"><label for="f-hybride">Hybride</label><input type="radio" name="type" id="f-renfo"><label for="f-renfo">Renfo</label></fieldset>
+    <fieldset class="pastilles"><legend>Niveau</legend><input type="radio" name="niveau" id="l0" checked><label for="l0">Tous</label><input type="radio" name="niveau" id="l1"><label for="l1">1</label><input type="radio" name="niveau" id="l2"><label for="l2">2</label><input type="radio" name="niveau" id="l3"><label for="l3">3</label></fieldset>
+  </form>
+</div>
+<div class="liste">
+<section class="jour" id="mar"><h2>Aujourd’hui<span>mardi 8 décembre</span></h2><ul class="seances dense">
+  <li class="seance course n2"><time class="heure">18:30</time><div class="titre"><b>Tempo 45</b><span>Coach Inès · 45 min</span></div><span class="type">Course</span><div class="niv"><i class="f"></i><i class="f"></i><i></i><span>niveau 2</span></div><span class="places">4 tapis</span><a class="btn line" href="04-reservation-course.html">Réserver</a></li>
+  <li class="seance renfo n1"><time class="heure">19:15</time><div class="titre"><b>Renfo bas du corps</b><span>Coach Maëlle · 45 min</span></div><span class="type">Renfo</span><div class="niv"><i class="f"></i><i></i><i></i><span>niveau 1</span></div><span class="places">5 places</span><a class="btn line" href="05-reservation-place.html">Réserver</a></li>
+  <li class="seance course n3"><time class="heure">20:00</time><div class="titre"><b>Fractionné court</b><span>Coach Rafik · 40 min</span></div><span class="type">Course</span><div class="niv"><i class="f"></i><i class="f"></i><i class="f"></i><span>niveau 3</span></div><span class="places">2 tapis</span><a class="btn line" href="04-reservation-course.html">Réserver</a></li>
+</ul></section>
+<section class="jour" id="mer"><h2>Demain<span>mercredi 9 décembre</span></h2><ul class="seances dense">
+  <li class="seance course n1"><time class="heure">07:30</time><div class="titre"><b>Footing en salle</b><span>Coach Inès · 30 min</span></div><span class="type">Course</span><div class="niv"><i class="f"></i><i></i><i></i><span>niveau 1</span></div><span class="places">9 tapis</span><a class="btn line" href="04-reservation-course.html">Réserver</a></li>
+  <li class="seance hybride n2"><time class="heure">12:30</time><div class="titre"><b>Hybride 40</b><span>Coach Rafik · 40 min</span></div><span class="type">Hybride</span><div class="niv"><i class="f"></i><i class="f"></i><i></i><span>niveau 2</span></div><span class="places">6 places</span><a class="btn line" href="05-reservation-place.html">Réserver</a></li>
+  <li class="seance course n3 full"><time class="heure">19:00</time><div class="titre"><b>Côtes</b><span>Coach Maëlle · 40 min</span></div><span class="type">Course</span><div class="niv"><i class="f"></i><i class="f"></i><i class="f"></i><span>niveau 3</span></div><span class="places">0 tapis</span><span class="btn line off" aria-disabled="true">Complet</span></li>
+</ul></section>
+<section class="jour" id="jeu"><h2>Jeudi<span>10 décembre</span></h2><ul class="seances dense">
+  <li class="seance course n3"><time class="heure">07:30</time><div class="titre"><b>Fractionné court</b><span>Coach Rafik · 40 min</span></div><span class="type">Course</span><div class="niv"><i class="f"></i><i class="f"></i><i class="f"></i><span>niveau 3</span></div><span class="places">5 tapis</span><a class="btn line" href="04-reservation-course.html">Réserver</a></li>
+  <li class="seance renfo n1"><time class="heure">12:30</time><div class="titre"><b>Renfo bas du corps</b><span>Coach Maëlle · 45 min</span></div><span class="type">Renfo</span><div class="niv"><i class="f"></i><i></i><i></i><span>niveau 1</span></div><span class="places">8 places</span><a class="btn line" href="05-reservation-place.html">Réserver</a></li>
+  <li class="seance course n2"><time class="heure">18:30</time><div class="titre"><b>Tempo 45</b><span>Coach Inès · 45 min</span></div><span class="type">Course</span><div class="niv"><i class="f"></i><i class="f"></i><i></i><span>niveau 2</span></div><span class="places">4 tapis</span><a class="btn line" href="04-reservation-course.html">Réserver</a></li>
+</ul></section>
+<section class="jour" id="ven"><h2>Vendredi<span>11 décembre</span></h2><ul class="seances dense">
+  <li class="seance hybride n2"><time class="heure">07:30</time><div class="titre"><b>Hybride 40</b><span>Coach Maëlle · 40 min</span></div><span class="type">Hybride</span><div class="niv"><i class="f"></i><i class="f"></i><i></i><span>niveau 2</span></div><span class="places">7 places</span><a class="btn line" href="05-reservation-place.html">Réserver</a></li>
+  <li class="seance course n2"><time class="heure">12:30</time><div class="titre"><b>Tempo 45</b><span>Coach Inès · 45 min</span></div><span class="type">Course</span><div class="niv"><i class="f"></i><i class="f"></i><i></i><span>niveau 2</span></div><span class="places">6 tapis</span><a class="btn line" href="04-reservation-course.html">Réserver</a></li>
+  <li class="seance hybride n2"><time class="heure">18:30</time><div class="titre"><b>Hybride 40</b><span>Coach Rafik · 40 min</span></div><span class="type">Hybride</span><div class="niv"><i class="f"></i><i class="f"></i><i></i><span>niveau 2</span></div><span class="places">3 places</span><a class="btn line" href="05-reservation-place.html">Réserver</a></li>
+</ul></section>
+<section class="jour" id="sam"><h2>Samedi<span>12 décembre</span></h2><ul class="seances dense">
+  <li class="seance course n1"><time class="heure">09:00</time><div class="titre"><b>Footing en salle</b><span>Coach Inès · 30 min</span></div><span class="type">Course</span><div class="niv"><i class="f"></i><i></i><i></i><span>niveau 1</span></div><span class="places">3 tapis</span><a class="btn line" href="04-reservation-course.html">Réserver</a></li>
+  <li class="seance hybride n2 full"><time class="heure">10:00</time><div class="titre"><b>Hybride 40</b><span>Coach Rafik · 40 min</span></div><span class="type">Hybride</span><div class="niv"><i class="f"></i><i class="f"></i><i></i><span>niveau 2</span></div><span class="places">0 place</span><span class="btn line off" aria-disabled="true">Complet</span></li>
+  <li class="seance renfo n1"><time class="heure">11:15</time><div class="titre"><b>Renfo bas du corps</b><span>Coach Maëlle · 45 min</span></div><span class="type">Renfo</span><div class="niv"><i class="f"></i><i></i><i></i><span>niveau 1</span></div><span class="places">6 places</span><a class="btn line" href="05-reservation-place.html">Réserver</a></li>
+</ul></section>
+<section class="jour" id="dim"><h2>Dimanche<span>13 décembre</span></h2><ul class="seances dense">
+  <li class="seance course n1"><time class="heure">09:30</time><div class="titre"><b>Footing en salle</b><span>Coach Maëlle · 30 min</span></div><span class="type">Course</span><div class="niv"><i class="f"></i><i></i><i></i><span>niveau 1</span></div><span class="places">8 tapis</span><a class="btn line" href="04-reservation-course.html">Réserver</a></li>
+  <li class="seance renfo n1"><time class="heure">11:00</time><div class="titre"><b>Renfo bas du corps</b><span>Coach Inès · 45 min</span></div><span class="type">Renfo</span><div class="niv"><i class="f"></i><i></i><i></i><span>niveau 1</span></div><span class="places">10 places</span><a class="btn line" href="05-reservation-place.html">Réserver</a></li>
+</ul></section>
+<section class="jour" id="lun"><h2>Lundi<span>14 décembre</span></h2><ul class="seances dense">
+  <li class="seance course n2"><time class="heure">07:30</time><div class="titre"><b>Tempo 45</b><span>Coach Inès · 45 min</span></div><span class="type">Course</span><div class="niv"><i class="f"></i><i class="f"></i><i></i><span>niveau 2</span></div><span class="places">10 tapis</span><a class="btn line" href="04-reservation-course.html">Réserver</a></li>
+  <li class="seance course n3"><time class="heure">12:30</time><div class="titre"><b>Fractionné court</b><span>Coach Rafik · 40 min</span></div><span class="type">Course</span><div class="niv"><i class="f"></i><i class="f"></i><i class="f"></i><span>niveau 3</span></div><span class="places">7 tapis</span><a class="btn line" href="04-reservation-course.html">Réserver</a></li>
+  <li class="seance hybride n2"><time class="heure">19:00</time><div class="titre"><b>Hybride 40</b><span>Coach Maëlle · 40 min</span></div><span class="type">Hybride</span><div class="niv"><i class="f"></i><i class="f"></i><i></i><span>niveau 2</span></div><span class="places">9 places</span><a class="btn line" href="05-reservation-place.html">Réserver</a></li>
+</ul></section>
+<p class="rien">Aucune séance ne correspond à ces filtres cette semaine.</p>
+<p class="note">Course : vous choisissez votre tapis. Hybride et renfo : vous réservez une place.</p>
+</div>
+</main>
+<footer class="foot"><div><div class="logo">LIGNE</div><span>Club de sport en salle · fictif</span></div><span>Démo par Decode</span></footer>
+<a class="pastille" href="#">Voir ce qui vient de se passer</a>
+</body>
+</html>

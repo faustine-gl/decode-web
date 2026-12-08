@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Club Ligne – Rase (démo)</title>
+<link rel="stylesheet" href="ligne.css">
+<style>
+.fiche{display:grid;grid-template-columns:minmax(0,1fr) 520px;gap:48px;padding:28px var(--pad) 72px;align-items:start}
+.fiche>.photo{aspect-ratio:1;width:100%;border-radius:10px;background:#eee}
+.fiche h1{font:700 52px/1.05 var(--h);margin:10px 0}
+.fiche p{color:var(--muted)}
+.tailles{border:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:28px 0}
+.tailles legend{font-weight:600;margin-bottom:10px}
+.tailles input{position:absolute;opacity:0;pointer-events:none}
+.tailles label{display:grid;justify-items:center;padding:10px 4px;background:var(--card);border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.tailles b{font:700 28px/1.1 var(--h)}
+.tailles span{font:400 10px var(--m);color:var(--muted)}
+.tailles input:checked+label{border-color:var(--action);box-shadow:inset 0 0 0 2px var(--action)}
+.tailles input:disabled+label{background:transparent;border-style:dashed;color:var(--muted);cursor:not-allowed}
+.tailles input:disabled+label b{text-decoration:line-through}
+.choix{display:grid;gap:12px}
+.choix .btn{width:100%;margin-top:16px;white-space:pre}
+.pt::after{content:"40"}
+body:has(#s37:checked) .pt::after{content:"37"}
+body:has(#s38:checked) .pt::after{content:"38"}
+body:has(#s39:checked) .pt::after{content:"39"}
+body:has(#s42:checked) .pt::after{content:"42"}
+body:has(#s43:checked) .pt::after{content:"43"}
+body:has(#s44:checked) .pt::after{content:"44"}
+@media (max-width:768px){.fiche{grid-template-columns:minmax(0,1fr);gap:20px}.fiche h1{font-size:38px}}
+</style>
+</head>
+<body class="theme-clair">
+<header class="top"><a class="logo" href="08-accueil-membre.html">LIGNE</a><nav aria-label="Principale"><a href="03-planning.html">Planning</a><a href="10-formules.html">Formules</a><a href="11-boutique.html" aria-current="page">Boutique</a><a href="02-la-salle.html">La salle</a><a href="08-accueil-membre.html#mes-seances">Mes séances</a></nav><a class="lien" href="13-panier.html">Panier (2)</a><a class="moi" href="08-accueil-membre.html"><i aria-hidden="true">L</i>Léa</a></header>
+<main>
+<div class="fiche">
+<div class="photo"><img src="chaussure-blanche.jpg" alt="Chaussure Rase, coloris blanc"><span class="gen">Image générée – fictive</span></div>
+<div><a class="retour" href="11-boutique.html">← Retour à la boutique</a><div class="eyebrow">Course · légère</div><h1>Rase</h1><p>Coloris blanc. Modèle fictif, pensé pour les séances rapides sur tapis.</p>
+  <fieldset class="tailles"><legend>Pointure</legend>
+    <input type="radio" name="pt" id="s37"><label for="s37"><b>37</b><span>2 en stock</span></label>
+    <input type="radio" name="pt" id="s38"><label for="s38"><b>38</b><span>4 en stock</span></label>
+    <input type="radio" name="pt" id="s39"><label for="s39"><b>39</b><span>1 en stock</span></label>
+    <input type="radio" name="pt" id="s40" checked><label for="s40"><b>40</b><span>3 en stock</span></label>
+    <input type="radio" name="pt" id="s41" disabled><label for="s41"><b>41</b><span>épuisée</span></label>
+    <input type="radio" name="pt" id="s42"><label for="s42"><b>42</b><span>5 en stock</span></label>
+    <input type="radio" name="pt" id="s43"><label for="s43"><b>43</b><span>2 en stock</span></label>
+    <input type="radio" name="pt" id="s44"><label for="s44"><b>44</b><span>1 en stock</span></label>
+  </fieldset>
+  <div class="choix">
+    <section class="bloc"><h2>L’essayer au prochain cours</h2><p>Tempo 45 · aujourd’hui à 18:30. Rendue à la fin.</p><a class="btn" href="13-panier.html">Louer en <span class="pt"></span></a></section>
+    <section class="bloc"><h2>La garder</h2><p>Paiement fictif : c’est une démo.</p><a class="btn alt" href="13-panier.html">Acheter en <span class="pt"></span></a></section>
+  </div>
+</div>
+</div>
+</main>
+<footer class="foot"><div><div class="logo">LIGNE</div><span>Club de sport en salle · fictif</span></div><span>Démo par Decode</span></footer>
+<a class="pastille" href="#">Voir ce qui vient de se passer</a>
+</body>
+</html>

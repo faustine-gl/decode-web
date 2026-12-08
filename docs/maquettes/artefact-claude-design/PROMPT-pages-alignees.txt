@@ -1,0 +1,9 @@
+Crée une maquette Claude Design (artefact design, modifiable sur le canevas) qui aligne le reste du site Club Ligne sur la direction artistique de l'Accueil.
+
+La référence, c'est l'Accueil (01-accueil.png, 01-accueil.html) et La salle (02-la-salle.png, 02-la-salle.html) : Faustine préfère leur DA et trouve que les autres pages n'y ressemblent pas. Ne modifie pas l'accueil ni la salle : ce sont eux qui donnent le ton (photo immersive, couleurs, typos Barlow / Barlow Condensed / JetBrains Mono, en-tête, pied de page, boutons, rythme et espacements).
+
+Refais dans cette DA les pages suivantes, en gardant leur contenu et leur fonction (PNG joints) : 03-planning, 04-reservation-course, 05-reservation-place, 08-accueil-membre, 10-formules, 11-boutique, 12-fiche-chaussure, 13-panier. Version ordinateur d'abord, mobile ensuite si possible. ligne.css est la feuille de style actuelle commune.
+
+À garder partout (voir contexte.md et decisions.md) : la pastille bleue discrète « Voir ce qui vient de se passer » en bas à droite, l'étiquette « Image générée – fictive » sur chaque photo, la signature « Démo par Decode » dans le pied de page. Hero A (hero-A-24-207.jpg) et la salle Mix 1+3 (salle-mix13.jpg) sont validés.
+
+Une seule proposition. Ne modifie aucun dépôt de code. Réponds en français et liste en 3 ou 4 lignes ce que tu as changé.

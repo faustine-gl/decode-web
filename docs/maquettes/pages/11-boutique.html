@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Club Ligne – Boutique (démo)</title>
+<link rel="stylesheet" href="ligne.css">
+<style>
+.filtres{display:flex;flex-wrap:wrap;gap:12px 40px;margin-bottom:24px}
+.grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.p{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.p .photo{display:block;aspect-ratio:1;background:#eee}
+.p .miroir img{transform:scaleX(-1)}
+.p>div{display:grid;gap:8px;padding:20px}
+.p h2{font-size:30px}
+.p p{color:var(--muted);margin-bottom:8px}
+.rien{display:none;color:var(--muted)}
+@media (max-width:768px){.grille{grid-template-columns:minmax(0,1fr)}}
+body:has(#u-course:checked) .p:not(.course),body:has(#u-hybride:checked) .p:not(.hybride),body:has(#u-renfo:checked) .p:not(.renfo),body:has(#c-blanc:checked) .p:not(.blanc),body:has(#c-gris:checked) .p:not(.gris){display:none}
+body:has(#u-renfo:checked):has(#c-blanc:checked) .rien{display:block}
+</style>
+</head>
+<body class="theme-clair">
+<header class="top"><a class="logo" href="08-accueil-membre.html">LIGNE</a><nav aria-label="Principale"><a href="03-planning.html">Planning</a><a href="10-formules.html">Formules</a><a href="11-boutique.html" aria-current="page">Boutique</a><a href="02-la-salle.html">La salle</a><a href="08-accueil-membre.html#mes-seances">Mes séances</a></nav><a class="lien" href="13-panier.html">Panier (2)</a><a class="moi" href="08-accueil-membre.html"><i aria-hidden="true">L</i>Léa</a></header>
+<main>
+<div class="tete"><div class="eyebrow">Boutique · modèles fictifs</div><h1>Essayez en courant, achetez ensuite.</h1><p>Prochain cours : Tempo 45, aujourd’hui, mardi 8 décembre à 18:30.</p></div>
+<div class="corps">
+<div class="filtres">
+  <fieldset class="pastilles"><legend>Usage</legend><input type="radio" name="u" id="u-tous" checked><label for="u-tous">Tous</label><input type="radio" name="u" id="u-course"><label for="u-course">Course</label><input type="radio" name="u" id="u-hybride"><label for="u-hybride">Hybride</label><input type="radio" name="u" id="u-renfo"><label for="u-renfo">Renfo</label></fieldset>
+  <fieldset class="pastilles"><legend>Coloris</legend><input type="radio" name="c" id="c-tous" checked><label for="c-tous">Tous</label><input type="radio" name="c" id="c-blanc"><label for="c-blanc">Blanc</label><input type="radio" name="c" id="c-gris"><label for="c-gris">Gris</label></fieldset>
+</div>
+<div class="grille">
+  <article class="p course blanc"><a class="photo" href="12-fiche-chaussure.html"><img src="chaussure-blanche.jpg" alt="Chaussure Rase"><span class="gen">Image générée – fictive</span></a><div><div class="eyebrow">Course · légère</div><h2>Rase</h2><p>Coloris blanc</p><a class="btn" href="12-fiche-chaussure.html">Louer pour le prochain cours</a><a class="btn alt" href="12-fiche-chaussure.html">Acheter</a></div></article>
+  <article class="p course gris"><a class="photo" href="12-fiche-chaussure.html"><img src="chaussure-grise.jpg" alt="Chaussure Cadence"><span class="gen">Image générée – fictive</span></a><div><div class="eyebrow">Course · amorti</div><h2>Cadence</h2><p>Coloris gris</p><a class="btn" href="12-fiche-chaussure.html">Louer pour le prochain cours</a><a class="btn alt" href="12-fiche-chaussure.html">Acheter</a></div></article>
+  <article class="p course blanc"><a class="photo miroir" href="12-fiche-chaussure.html"><img src="chaussure-blanche.jpg" alt="Chaussure Relance"><span class="gen">Image générée – fictive</span></a><div><div class="eyebrow">Course · fractionné</div><h2>Relance</h2><p>Coloris blanc</p><a class="btn" href="12-fiche-chaussure.html">Louer pour le prochain cours</a><a class="btn alt" href="12-fiche-chaussure.html">Acheter</a></div></article>
+  <article class="p hybride gris"><a class="photo miroir" href="12-fiche-chaussure.html"><img src="chaussure-grise.jpg" alt="Chaussure Appui"><span class="gen">Image générée – fictive</span></a><div><div class="eyebrow">Hybride · stable</div><h2>Appui</h2><p>Coloris gris</p><a class="btn" href="12-fiche-chaussure.html">Louer pour le prochain cours</a><a class="btn alt" href="12-fiche-chaussure.html">Acheter</a></div></article>
+  <article class="p hybride blanc"><a class="photo" href="12-fiche-chaussure.html"><img src="chaussure-blanche.jpg" alt="Chaussure Virage"><span class="gen">Image générée – fictive</span></a><div><div class="eyebrow">Hybride · polyvalente</div><h2>Virage</h2><p>Coloris blanc</p><a class="btn" href="12-fiche-chaussure.html">Louer pour le prochain cours</a><a class="btn alt" href="12-fiche-chaussure.html">Acheter</a></div></article>
+  <article class="p renfo gris"><a class="photo" href="12-fiche-chaussure.html"><img src="chaussure-grise.jpg" alt="Chaussure Socle"><span class="gen">Image générée – fictive</span></a><div><div class="eyebrow">Renfo · semelle plate</div><h2>Socle</h2><p>Coloris gris</p><a class="btn" href="12-fiche-chaussure.html">Louer pour le prochain cours</a><a class="btn alt" href="12-fiche-chaussure.html">Acheter</a></div></article>
+</div>
+<p class="rien">Aucun modèle avec ces filtres.</p>
+</div>
+</main>
+<footer class="foot"><div><div class="logo">LIGNE</div><span>Club de sport en salle · fictif</span></div><span>Démo par Decode</span></footer>
+<a class="pastille" href="#">Voir ce qui vient de se passer</a>
+</body>
+</html>

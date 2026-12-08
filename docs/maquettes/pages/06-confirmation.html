@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Club Ligne – Réservation confirmée (démo)</title>
+<link rel="stylesheet" href="ligne.css">
+<style>
+.tete,.col{max-width:880px;margin:0 auto}
+.col{padding:0 var(--pad) 72px;display:grid;gap:24px}
+.col .actions-ligne{margin-top:0}
+</style>
+</head>
+<body class="theme-clair">
+<header class="top"><a class="logo" href="08-accueil-membre.html">LIGNE</a><nav aria-label="Principale"><a href="03-planning.html">Planning</a><a href="10-formules.html">Formules</a><a href="11-boutique.html">Boutique</a><a href="02-la-salle.html">La salle</a><a href="08-accueil-membre.html#mes-seances">Mes séances</a></nav><a class="moi" href="08-accueil-membre.html"><i aria-hidden="true">L</i>Léa</a></header>
+<main>
+<div class="tete"><div class="eyebrow">Réservation confirmée</div><h1>C’est réservé, Léa.</h1><p>Un e-mail de confirmation est parti, un rappel avant le cours.</p></div>
+<div class="col">
+  <div class="billet"><time datetime="2026-12-08T18:30"><small>Mardi 8 décembre</small>18:30</time><div><h2>Tempo 45</h2><p>Coach Inès · 45 min · niveau 2</p><strong>Tapis 07</strong></div></div>
+  <div class="actions-ligne"><a class="btn alt" href="#">Ajouter à l’agenda</a><a class="btn alt" href="09-gerer-seance.html#deplacer">Déplacer</a><a class="btn alt" href="09-gerer-seance.html#annuler">Annuler</a></div>
+  <section class="bloc"><h2>Votre paire à l’essai</h2><p>Modifiable tant que le cours n’a pas commencé (aujourd’hui à 18:30). Le choix est enregistré aussitôt.</p>
+    <fieldset class="paire" aria-label="Essayer une paire pendant le cours">
+      <input type="radio" name="paire" id="p-non" checked><label for="p-non"><b>Non, sans paire d’essai</b><span>Le cours se fait très bien sans.</span></label>
+      <input type="radio" name="paire" id="p-oui"><label for="p-oui"><b>Oui, essayer une paire</b><span>Le temps du cours, rendue à la fin.</span></label>
+    </fieldset>
+  </section>
+  <div><a class="retour" href="08-accueil-membre.html">Voir mes séances →</a></div>
+</div>
+</main>
+<footer class="foot"><div><div class="logo">LIGNE</div><span>Club de sport en salle · fictif</span></div><span>Démo par Decode</span></footer>
+<a class="pastille" href="#">Voir ce qui vient de se passer</a>
+</body>
+</html>

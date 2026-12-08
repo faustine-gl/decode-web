@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Club Ligne – Formules (démo)</title>
+<link rel="stylesheet" href="ligne.css">
+<style>
+.trois{display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border-block:2px solid var(--ink)}
+.trois article{display:flex;flex-direction:column;padding:32px 28px;border-left:1px solid var(--line)}
+.trois article:first-child{border:0}
+.trois h2{margin:14px 0 8px}
+.trois p{color:var(--muted);min-height:48px}
+.trois ul{margin:24px 0 28px}
+.trois li{padding:11px 0;border-top:1px solid var(--line)}
+.trois .btn{margin-top:auto}
+.option{display:grid;grid-template-columns:360px minmax(0,1fr);margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.option .photo{min-height:220px}
+.option>div:last-child{padding:32px;align-self:center}
+.option p{color:var(--muted);max-width:560px;margin-top:8px}
+.faq{display:grid;grid-template-columns:1fr 2fr;gap:24px;margin-top:64px}
+details{border-top:1px solid var(--line);padding:16px 0}
+summary{font-weight:600;font-size:18px;cursor:pointer}
+details p{color:var(--muted);margin-top:8px}
+@media (max-width:768px){.trois,.option,.faq{grid-template-columns:minmax(0,1fr)}.trois article{border-left:0;border-top:1px solid var(--line);padding:24px 16px}.trois p{min-height:0}.faq{margin-top:48px}}
+</style>
+</head>
+<body class="theme-clair">
+<header class="top"><a class="logo" href="01-accueil.html">LIGNE</a><nav aria-label="Principale"><a href="03-planning.html">Planning</a><a href="10-formules.html" aria-current="page">Formules</a><a href="11-boutique.html">Boutique</a><a href="02-la-salle.html">La salle</a><a href="07-connexion.html">Se connecter</a></nav><a class="btn" href="03-planning.html">Réserver une séance</a></header>
+<main>
+<div class="tete"><div class="eyebrow">Formules</div><h1>Trois façons de venir.</h1><p>Course, hybride ou renfo : chaque formule ouvre tout le planning.</p></div>
+<div class="corps">
+<div class="trois">
+  <article><div class="eyebrow">Pour découvrir</div><h2>Séance d’essai</h2><p>Une séance, pour voir la salle et les coachs.</p><ul><li>Une séance au choix</li><li>Tous les types de cours</li><li>Sans engagement</li></ul><a class="btn" href="03-planning.html">Choisir ma séance</a></article>
+  <article><div class="eyebrow">À votre rythme</div><h2>Carte de séances</h2><p>Un lot de séances à utiliser quand vous voulez.</p><ul><li>Une séance décomptée par réservation</li><li>Annulation : la séance revient</li><li>Pas de jour imposé</li></ul><a class="btn alt" href="03-planning.html">Voir le planning</a></article>
+  <article><div class="eyebrow">Chaque semaine</div><h2>Abonnement</h2><p>Pour venir régulièrement, sans compter.</p><ul><li>Réservations au fil des semaines</li><li>Annuler ou déplacer en ligne</li><li>Tous les types de cours</li></ul><a class="btn alt" href="03-planning.html">Voir le planning</a></article>
+</div>
+<section class="option"><div class="photo"><img src="photo-paire-ambiance.jpg" alt="Paire de baskets posée sur un banc"><span class="gen">Image générée – fictive</span></div><div><div class="eyebrow">En option, sur la séance</div><h2>Essayer une paire pendant le cours</h2><p>Elle ne fait partie d’aucune formule. Vous la demandez au moment de réserver, et vous la rendez à la fin du cours.</p></div></section>
+<section class="faq"><h2>Questions fréquentes</h2><div>
+  <details open><summary>La paire à l’essai est-elle comprise ?</summary><p>Non. C’est une option que vous ajoutez, ou non, sur chaque séance. Le cours se fait très bien sans.</p></details>
+  <details><summary>Puis-je changer d’avis sur la paire ?</summary><p>Oui, jusqu’au début du cours.</p></details>
+  <details><summary>Puis-je annuler ou déplacer une séance ?</summary><p>Oui, depuis « Mes séances ». La place libérée revient aux autres membres.</p></details>
+  <details><summary>Où sont les prix ?</summary><p>Club Ligne est un club fictif : cette démo n’en affiche aucun.</p></details>
+</div></section>
+</div>
+</main>
+<footer class="foot"><div><div class="logo">LIGNE</div><span>Club de sport en salle · fictif</span></div><span>Démo par Decode</span></footer>
+<a class="pastille" href="#">Voir ce qui vient de se passer</a>
+</body>
+</html>

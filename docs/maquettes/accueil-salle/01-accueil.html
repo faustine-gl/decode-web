@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Club Ligne – Accueil (démo)</title>
+<link rel="stylesheet" href="ligne.css">
+<style>
+.hero{position:relative;height:900px;color:var(--on-photo);background:#111}
+.hero>.photo{position:absolute;inset:0}
+.hero>.photo img{object-position:center 48%}
+.hero>.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 22%,transparent 40%,rgba(12,15,19,.92) 90%,var(--bg))}
+.hero .gen{top:96px;bottom:auto;left:var(--pad)}
+.hero-in{position:absolute;z-index:1;left:var(--pad);right:var(--pad);bottom:72px;display:flex;justify-content:space-between;align-items:flex-end;gap:48px}
+.intro{width:560px}
+.intro .eyebrow,.depart .eyebrow{color:rgba(255,255,255,.75)}
+h1{font:700 60px/1 var(--h);margin:16px 0 14px}
+.intro p{font-size:18px;color:rgba(255,255,255,.86);margin-bottom:26px;max-width:480px}
+.actions{display:flex;gap:12px}
+.depart{width:540px;display:block}
+.depart .eyebrow{display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.45);padding-bottom:10px}
+.depart time{display:block;font:700 260px/.82 var(--h);padding:24px 0 22px;text-align:center;font-variant-numeric:tabular-nums}
+.depart .bot{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid rgba(255,255,255,.45);padding-top:12px}
+.depart .bot b{font:600 26px var(--h)}
+.depart .bot span{color:rgba(255,255,255,.8)}
+.resa{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:24px}
+.ticket .btn{margin-top:auto}
+.only{margin-top:16px;padding-left:14px;border-left:3px solid var(--action);color:var(--muted)}
+.semaine{border-top:1px solid var(--line);background:var(--card)}
+.jour{display:grid;grid-template-columns:200px minmax(0,1fr);margin-top:32px}
+.jour h3{font:700 26px/1.2 var(--h);padding-top:26px;border-top:2px solid var(--ink)}
+.jour h3 span{display:block;font:400 12px var(--m);color:var(--muted);margin-top:4px}
+@media (max-width:768px){
+  .hero{height:auto;display:flex}
+  .hero .gen{top:100px}
+  .hero-in{position:relative;left:0;right:0;bottom:0;width:100%;flex-direction:column-reverse;align-items:stretch;gap:28px;padding:150px 16px 32px}
+  .intro,.depart{width:100%}
+  h1{font-size:40px}
+  .intro p{font-size:16px;margin-bottom:20px}
+  .actions{flex-direction:column}
+  .depart time{font-size:142px;padding:16px 0 14px}
+  .depart .bot{flex-direction:column;gap:0}
+  .resa{grid-template-columns:minmax(0,1fr)}
+  .jour{grid-template-columns:minmax(0,1fr);margin-top:28px}
+  .jour h3{padding:0 0 10px;border:0}
+  .jour h3 span{display:inline;margin-left:10px}
+}
+</style>
+</head>
+<body class="theme-labo">
+<header class="top over"><a class="logo" href="01-accueil.html">LIGNE</a><nav aria-label="Principale"><a href="03-planning.html">Planning</a><a href="10-formules.html">Formules</a><a href="11-boutique.html">Boutique</a><a href="02-la-salle.html">La salle</a><a href="07-connexion.html">Se connecter</a></nav><a class="btn" href="03-planning.html">Réserver une séance</a></header>
+<main>
+<section class="hero">
+  <div class="photo"><img src="hero-photo.jpg" alt="Une rangée de tapis de course le long des fenêtres"><span class="gen">Image générée – fictive</span></div>
+  <div class="hero-in">
+    <div class="intro">
+      <div class="eyebrow">Club en salle · course, hybride, renfo</div>
+      <h1>Courez. Poussez. Tenez.</h1>
+      <p>Des séances coachées de 30 à 45 minutes. Une paire à l’essai pendant le cours, si vous voulez.</p>
+      <div class="actions"><a class="btn" href="03-planning.html">Réserver une séance</a><a class="btn ghost" href="02-la-salle.html">Découvrir la salle</a></div>
+    </div>
+    <a class="depart" href="#plan">
+      <div class="eyebrow"><span>Prochain départ</span><span>Mardi 8 décembre</span></div>
+      <time datetime="2026-12-08T18:30">18:30</time>
+      <div class="bot"><b>Tempo 45</b><span>Coach Inès · niveau 2 · 4 tapis libres</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="section" id="plan">
+  <div class="head">
+    <div><div class="eyebrow">Course · départ de 18:30 · Tempo 45</div><h2>Choisissez votre tapis.</h2></div>
+    <p>La salle vue de dessus. Les tapis font face aux fenêtres, l’entrée est dans votre dos.</p>
+  </div>
+  <div class="resa">
+    <div class="plan">
+      <div class="room">
+        <span class="windows"></span><span class="tag">Fenêtres</span>
+        <div class="tapis">
+          <div><input type="radio" name="tapis" id="t1" disabled aria-label="Tapis 1, pris"><label class="tm" for="t1"><i></i><b>01</b></label></div>
+          <div><input type="radio" name="tapis" id="t2" aria-label="Tapis 2, libre"><label class="tm" for="t2"><i></i><b>02</b></label></div>
+          <div><input type="radio" name="tapis" id="t3" disabled aria-label="Tapis 3, pris"><label class="tm" for="t3"><i></i><b>03</b></label></div>
+          <div><input type="radio" name="tapis" id="t4" disabled aria-label="Tapis 4, pris"><label class="tm" for="t4"><i></i><b>04</b></label></div>
+          <div><input type="radio" name="tapis" id="t5" disabled aria-label="Tapis 5, pris"><label class="tm" for="t5"><i></i><b>05</b></label></div>
+          <div><input type="radio" name="tapis" id="t6" disabled aria-label="Tapis 6, pris"><label class="tm" for="t6"><i></i><b>06</b></label></div>
+          <div><input type="radio" name="tapis" id="t7" checked aria-label="Tapis 7, libre"><label class="tm" for="t7"><i></i><b>07</b></label></div>
+          <div><input type="radio" name="tapis" id="t8" disabled aria-label="Tapis 8, pris"><label class="tm" for="t8"><i></i><b>08</b></label></div>
+          <div><input type="radio" name="tapis" id="t9" disabled aria-label="Tapis 9, pris"><label class="tm" for="t9"><i></i><b>09</b></label></div>
+          <div><input type="radio" name="tapis" id="t10" aria-label="Tapis 10, libre"><label class="tm" for="t10"><i></i><b>10</b></label></div>
+          <div><input type="radio" name="tapis" id="t11" aria-label="Tapis 11, libre"><label class="tm" for="t11"><i></i><b>11</b></label></div>
+          <div><input type="radio" name="tapis" id="t12" disabled aria-label="Tapis 12, pris"><label class="tm" for="t12"><i></i><b>12</b></label></div>
+        </div>
+        <div class="room-foot"><span class="tag">Entrée</span><span class="coach-spot">Coach Inès</span><span class="tag">Vestiaires →</span></div>
+      </div>
+      <div class="legend"><span><i></i>Libre</span><span><i class="p"></i>Pris</span><span><i class="s"></i>Votre choix</span><em>4 libres sur 12</em></div>
+    </div>
+    <aside class="ticket">
+      <div class="eyebrow">Votre départ</div>
+      <h3>Tapis <span class="n"></span></h3>
+      <p>Aujourd’hui à 18:30</p>
+      <dl><div><dt>Séance</dt><dd>Tempo 45</dd></div><div><dt>Coach</dt><dd>Inès</dd></div><div><dt>Durée</dt><dd>45 min</dd></div><div><dt>Niveau</dt><dd>2 sur 3</dd></div><div><dt>Paire à l’essai</dt><dd>En option</dd></div></dl>
+      <a class="btn" href="04-reservation-course.html">Réserver le tapis&nbsp;<span class="n"></span></a>
+      <small>Démo : aucun paiement, club fictif.</small>
+    </aside>
+  </div>
+  <p class="only">Le choix du tapis ne concerne que les séances de course. En hybride et en renfo, vous réservez simplement une place.</p>
+</section>
+
+<section class="section semaine" id="semaine">
+  <div class="head">
+    <div><div class="eyebrow">Du 8 au 14 décembre</div><h2>Les séances de la semaine.</h2></div>
+    <p>Le planning est ouvert à tous. Un compte sert à réserver.</p>
+  </div>
+  <div class="jour"><h3>Aujourd’hui<span>mardi 8 décembre</span></h3><ul class="seances">
+    <li class="seance"><time class="heure">18:30</time><div class="titre"><b>Tempo 45</b><span>Coach Inès · 45 min</span></div><span class="type">Course</span><div class="niv"><i class="f"></i><i class="f"></i><i></i><span>niveau 2</span></div><span class="places">4 tapis</span><a class="btn line" href="04-reservation-course.html">Réserver</a></li>
+    <li class="seance"><time class="heure">19:15</time><div class="titre"><b>Renfo bas du corps</b><span>Coach Maëlle · 45 min</span></div><span class="type">Renfo</span><div class="niv"><i class="f"></i><i></i><i></i><span>niveau 1</span></div><span class="places">5 places</span><a class="btn line" href="05-reservation-place.html">Réserver</a></li>
+    <li class="seance"><time class="heure">20:00</time><div class="titre"><b>Fractionné court</b><span>Coach Rafik · 40 min</span></div><span class="type">Course</span><div class="niv"><i class="f"></i><i class="f"></i><i class="f"></i><span>niveau 3</span></div><span class="places">2 tapis</span><a class="btn line" href="04-reservation-course.html">Réserver</a></li>
+  </ul></div>
+  <div class="jour"><h3>Demain<span>mercredi 9 décembre</span></h3><ul class="seances">
+    <li class="seance"><time class="heure">07:30</time><div class="titre"><b>Footing en salle</b><span>Coach Inès · 30 min</span></div><span class="type">Course</span><div class="niv"><i class="f"></i><i></i><i></i><span>niveau 1</span></div><span class="places">9 tapis</span><a class="btn line" href="04-reservation-course.html">Réserver</a></li>
+    <li class="seance"><time class="heure">12:30</time><div class="titre"><b>Hybride 40</b><span>Coach Rafik · 40 min</span></div><span class="type">Hybride</span><div class="niv"><i class="f"></i><i class="f"></i><i></i><span>niveau 2</span></div><span class="places">6 places</span><a class="btn line" href="05-reservation-place.html">Réserver</a></li>
+    <li class="seance full"><time class="heure">19:00</time><div class="titre"><b>Côtes</b><span>Coach Maëlle · 40 min</span></div><span class="type">Course</span><div class="niv"><i class="f"></i><i class="f"></i><i class="f"></i><span>niveau 3</span></div><span class="places">0 tapis</span><span class="btn line off" aria-disabled="true">Complet</span></li>
+  </ul></div>
+  <a class="more" href="03-planning.html">Voir tout le planning →</a>
+</section>
+</main>
+<footer class="foot"><div><div class="logo">LIGNE</div><span>Club de sport en salle · fictif</span></div><span>Démo par Decode</span></footer>
+<a class="pastille" href="#">Voir ce qui vient de se passer</a>
+</body>
+</html>

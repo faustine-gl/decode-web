@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Club Ligne – La salle (démo)</title>
+<link rel="stylesheet" href="ligne.css">
+<style>
+.hero{height:720px;color:var(--on-photo)}
+.hero img{object-position:center 45%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 25%,transparent 45%,var(--bg))}
+.hero .gen{top:96px;bottom:auto;left:var(--pad)}
+.hero-txt{position:absolute;z-index:1;left:var(--pad);right:var(--pad);bottom:48px}
+.hero-txt .eyebrow{color:rgba(255,255,255,.75)}
+h1{font:700 60px/1.02 var(--h);margin:14px 0 22px;max-width:900px}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+.types{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
+.types .photo{aspect-ratio:16/9;border-radius:10px}
+.types li{padding:22px 0;border-top:1px solid var(--line)}
+.types li:first-child{border-top:2px solid var(--ink)}
+.types h3{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:700 32px/1.1 var(--h)}
+.types h3 span{font:400 11px var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.types p,.coachs p{color:var(--muted);margin-top:6px}
+.coachs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.coachs li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px 28px}
+.coachs h3{font:700 40px/1 var(--h)}
+.coachs .eyebrow{display:block;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+@media (max-width:768px){
+  .hero{height:600px}
+  .hero .gen{top:100px}
+  h1{font-size:38px}
+  .types,.coachs{grid-template-columns:minmax(0,1fr);gap:20px}
+}
+</style>
+</head>
+<body class="theme-labo">
+<header class="top over"><a class="logo" href="01-accueil.html">LIGNE</a><nav aria-label="Principale"><a href="03-planning.html">Planning</a><a href="10-formules.html">Formules</a><a href="11-boutique.html">Boutique</a><a href="02-la-salle.html" aria-current="page">La salle</a><a href="07-connexion.html">Se connecter</a></nav><a class="btn" href="03-planning.html">Réserver une séance</a></header>
+<main>
+<section class="photo hero">
+  <img src="hero-photo.jpg" alt="La salle de tapis de course face aux fenêtres"><span class="gen">Image générée – fictive</span>
+  <div class="hero-txt"><div class="eyebrow">La salle</div><h1>Un couloir de lumière, douze tapis, et un plateau pour le reste.</h1><a class="btn" href="#seances">Réserver une séance</a></div>
+</section>
+
+<section class="section" id="seances">
+  <div class="head">
+    <div><div class="eyebrow">Prochaines séances</div><h2>Choisissez votre séance.</h2></div>
+    <p>Des cours de 30 à 45 minutes. En course vous choisissez votre tapis, ailleurs une place suffit.</p>
+  </div>
+  <ul class="seances">
+    <li class="seance"><time class="heure"><small>Auj.</small>18:30</time><div class="titre"><b>Tempo 45</b><span>Coach Inès · 45 min</span></div><span class="type">Course</span><div class="niv"><i class="f"></i><i class="f"></i><i></i><span>niveau 2</span></div><span class="places">4 tapis</span><a class="btn line" href="04-reservation-course.html">Réserver</a></li>
+    <li class="seance"><time class="heure"><small>Auj.</small>19:15</time><div class="titre"><b>Renfo bas du corps</b><span>Coach Maëlle · 45 min</span></div><span class="type">Renfo</span><div class="niv"><i class="f"></i><i></i><i></i><span>niveau 1</span></div><span class="places">5 places</span><a class="btn line" href="05-reservation-place.html">Réserver</a></li>
+    <li class="seance"><time class="heure"><small>Auj.</small>20:00</time><div class="titre"><b>Fractionné court</b><span>Coach Rafik · 40 min</span></div><span class="type">Course</span><div class="niv"><i class="f"></i><i class="f"></i><i class="f"></i><span>niveau 3</span></div><span class="places">2 tapis</span><a class="btn line" href="04-reservation-course.html">Réserver</a></li>
+    <li class="seance"><time class="heure"><small>Dem.</small>07:30</time><div class="titre"><b>Footing en salle</b><span>Coach Inès · 30 min</span></div><span class="type">Course</span><div class="niv"><i class="f"></i><i></i><i></i><span>niveau 1</span></div><span class="places">9 tapis</span><a class="btn line" href="04-reservation-course.html">Réserver</a></li>
+    <li class="seance"><time class="heure"><small>Dem.</small>12:30</time><div class="titre"><b>Hybride 40</b><span>Coach Rafik · 40 min</span></div><span class="type">Hybride</span><div class="niv"><i class="f"></i><i class="f"></i><i></i><span>niveau 2</span></div><span class="places">6 places</span><a class="btn line" href="05-reservation-place.html">Réserver</a></li>
+  </ul>
+  <a class="more" href="03-planning.html">Voir tout le planning →</a>
+</section>
+
+<section class="section alt">
+  <div class="head"><div><div class="eyebrow">Trois façons de s’entraîner</div><h2>On ne fait pas que courir.</h2></div></div>
+  <div class="types">
+    <div class="photo"><img src="photo-hybride.jpg" alt="Le plateau d’entraînement : barres, anneaux, banc"><span class="gen">Image générée – fictive</span></div>
+    <ul>
+      <li><h3>Course <span>30 à 45 min · 12 tapis</span></h3><p>Footing, tempo, fractionné, côtes. Vous choisissez votre tapis à la réservation.</p></li>
+      <li><h3>Hybride <span>40 min</span></h3><p>Course et exercices de force qui s’enchaînent, au rythme du coach.</p></li>
+      <li><h3>Renfo <span>45 min</span></h3><p>Le bas du corps en priorité : la base pour courir plus longtemps.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="head"><div><div class="eyebrow">Les coachs</div><h2>Trois coachs, une salle.</h2></div></div>
+  <ul class="coachs">
+    <li><h3>Inès</h3><p>Donne l’allure et la tient. Pour progresser sans se griller.</p><span class="eyebrow">Course · renfo</span></li>
+    <li><h3>Rafik</h3><p>Des séances qui piquent, découpées pour que chacun les finisse.</p><span class="eyebrow">Course · hybride</span></li>
+    <li><h3>Maëlle</h3><p>Corrige le geste avant d’ajouter la charge.</p><span class="eyebrow">Renfo · hybride · course</span></li>
+  </ul>
+</section>
+</main>
+<footer class="foot"><div><div class="logo">LIGNE</div><span>Club de sport en salle · fictif</span></div><span>Démo par Decode</span></footer>
+<a class="pastille" href="#">Voir ce qui vient de se passer</a>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Club Ligne – Rase (démo)</title>
+<link rel="stylesheet" href="ligne.css">
+<style>
+/* ---------- coloris : teinte du panneau, mot géant, accent ---------- */
+/* fond en couleur opposée au coloris (décision du 8 déc.) */
+body{--p1:#B8501E;--p2:#5A1E08;--acc:#D7F23C;--mot:"Cobalt";--nom:"cobalt"}
+body:has(#co-braise:checked){--p1:#1D5A9E;--p2:#0A2246;--acc:#FF9A6B;--mot:"Braise";--nom:"braise"}
+body:has(#co-menthe:checked){--p1:#8A2456;--p2:#3A0A22;--acc:#7FE3C4;--mot:"Menthe";--nom:"menthe"}
+body:has(#co-nuit:checked){--p1:#3D48FF;--p2:#151B86;--acc:#E8EDF2;--mot:"Nuit";--nom:"nuit"}
+
+/* ---------- composition « Hero produit » : texte | panneau basket | achat ---------- */
+.produit{display:grid;grid-template-columns:260px minmax(0,1fr) 330px;grid-template-rows:auto auto 1fr;grid-template-areas:"titre scene achat" "texte scene achat" "vues scene achat";column-gap:36px;padding:28px var(--pad) 40px}
+.titre-p{grid-area:titre}
+.titre-p h1{font:700 52px/1.05 var(--h);margin-top:10px}
+.titre-p .cn{display:block;margin-top:6px;font:400 12px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.texte{grid-area:texte;margin-top:16px;color:var(--muted)}
+fieldset{border:0;min-width:0;position:relative}
+fieldset input{position:absolute;opacity:0;pointer-events:none}
+legend{font-weight:600;margin-bottom:10px}
+.cn::after{content:var(--nom)}
+
+/* le panneau coloré */
+.scene{grid-area:scene;position:relative;min-height:620px;min-width:0;overflow:hidden;isolation:isolate;border-radius:10px;background:radial-gradient(120% 90% at 50% 58%,var(--p1) 0%,var(--p2) 100%);color:#fff;transition:background .3s}
+.mot{position:absolute;z-index:0;left:0;right:0;top:28px;text-align:center;font:700 clamp(120px,14vw,200px)/.9 var(--h);text-transform:uppercase;letter-spacing:.01em;color:rgba(255,255,255,.13);white-space:nowrap;user-select:none}
+.mot::before{content:var(--mot)}
+.repere{position:absolute;z-index:2;left:20px;top:18px;display:flex;gap:10px;align-items:center;font:400 11px var(--m);letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.repere::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.sol{position:absolute;z-index:1;left:12%;right:12%;bottom:92px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),rgba(0,0,0,0))}
+.vue{position:absolute;z-index:1;inset:0;display:none}
+.vue .shoe{position:absolute;left:6%;right:6%;bottom:96px;width:88%;height:auto;filter:drop-shadow(0 18px 18px rgba(0,0,0,.28))}
+.vue.trois .shoe{left:14%;right:14%;width:72%;bottom:70px}
+.vue.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scene .gen{left:16px;bottom:16px}
+.scene .note{position:absolute;z-index:2;right:16px;bottom:16px;font:400 11px var(--m);color:rgba(255,255,255,.85)}
+
+/* vue affichée : profil du coloris choisi, ou une des vues annexes (coloris cobalt) */
+body:has(#v1:checked) .vue.p-cobalt{display:block}
+body:has(#v1:checked):has(#co-braise:checked) .vue.p-cobalt,body:has(#v1:checked):has(#co-menthe:checked) .vue.p-cobalt,body:has(#v1:checked):has(#co-nuit:checked) .vue.p-cobalt{display:none}
+body:has(#v1:checked):has(#co-braise:checked) .vue.p-braise,body:has(#v1:checked):has(#co-menthe:checked) .vue.p-menthe,body:has(#v1:checked):has(#co-nuit:checked) .vue.p-nuit{display:block}
+body:has(#v2:checked) .vue.trois,body:has(#v3:checked) .vue.detail,body:has(#v4:checked) .vue.ambiance{display:block}
+body:has(#v3:checked) .mot,body:has(#v4:checked) .mot,body:has(#v3:checked) .sol,body:has(#v4:checked) .sol,body:has(#v2:checked) .sol{display:none}
+
+/* vignettes */
+.vues{grid-area:vues;align-self:end;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px}
+.vues label{position:relative;display:block;aspect-ratio:1;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:radial-gradient(100% 100% at 50% 60%,var(--p1),var(--p2));cursor:pointer}
+.vues label img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10px}
+.vues label img.couvre{object-fit:cover;padding:0}
+.vues label .t{display:none}
+body:not(:has(#co-braise:checked)):not(:has(#co-menthe:checked)):not(:has(#co-nuit:checked)) .vues .t.cobalt,
+body:has(#co-braise:checked) .vues .t.braise,body:has(#co-menthe:checked) .vues .t.menthe,body:has(#co-nuit:checked) .vues .t.nuit{display:block}
+.vues .gen{left:4px;right:4px;bottom:4px;font-size:8px;padding:2px 4px;text-align:center}
+.vues .lg{position:absolute;z-index:2;left:6px;top:6px;font:400 9px var(--m);letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.vues input:checked+label{border-color:var(--action);box-shadow:0 0 0 2px var(--action)}
+.vues input:focus-visible+label{outline:2px solid var(--ink);outline-offset:3px}
+
+/* colonne d'achat */
+.achat{grid-area:achat}
+.coloris{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.coloris label{display:grid;justify-items:center;gap:6px;font-size:13px;font-weight:500;cursor:pointer}
+.coloris i{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);box-shadow:inset 0 0 0 4px var(--card)}
+.coloris .c1 i{background:linear-gradient(135deg,#2B4FD6 62%,#D7F23C 62%)}
+.coloris .c2 i{background:linear-gradient(135deg,#D9521F 62%,#7A2346 62%)}
+.coloris .c3 i{background:linear-gradient(135deg,#5ED6B4 62%,#FF6F61 62%)}
+.coloris .c4 i{background:linear-gradient(135deg,#2E333B 62%,#3D48FF 62%)}
+.coloris input:checked+label i{border:2px solid var(--action)}
+.coloris input:checked+label{font-weight:700}
+.coloris input:focus-visible+label i{outline:2px solid var(--ink);outline-offset:2px}
+.achat .poin{margin-top:26px}
+.tailles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 0}
+.tailles label{display:grid;justify-items:center;gap:5px;cursor:pointer}
+.tailles b{width:56px;height:56px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--card);font:700 26px var(--h)}
+.tailles span{font:400 10px var(--m);color:var(--muted);white-space:nowrap}
+.tailles input:not(:disabled)+label:hover b{border-color:var(--ink)}
+.tailles input:checked+label b{background:var(--action);border-color:var(--action);color:var(--on-action)}
+.tailles input:checked+label span{color:var(--ink)}
+.tailles input:disabled+label{cursor:not-allowed}
+.tailles input:disabled+label b{border-style:dashed;border-color:var(--muted);color:var(--muted);text-decoration:line-through}
+.tailles input:focus-visible+label b{outline:2px solid var(--ink);outline-offset:2px}
+.essai{margin-top:24px;padding:20px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--p2);border-radius:0 0 10px 10px;transition:border-color .3s}
+.essai h2{font-size:26px}
+.essai p{margin:6px 0 16px;font-size:15px;color:var(--muted)}
+.achat .btn{width:100%;white-space:pre}
+.essai .btn{height:54px}
+.achat>.btn{margin-top:12px}
+.fictif{margin-top:10px;text-align:center;font-size:13px;color:var(--muted)}
+.barre{display:none}
+
+/* détails : bande sombre Labo, accent du coloris */
+.details{margin:0 var(--pad) 72px;padding:6px 28px 14px;background:#151A21;color:#E8EDF2;border-radius:10px}
+.details .eyebrow{padding:16px 0 4px;color:#8C97A3;display:flex;align-items:center;gap:10px}
+.details .eyebrow::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.details dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px}
+.details dl div{padding:12px 0}
+.details dt{font:400 11px var(--m);letter-spacing:.12em;text-transform:uppercase;color:#8C97A3}
+.details dd{margin-top:4px;font:400 15px var(--m)}
+
+.pt::after{content:"40"}
+body:has(#s37:checked) .pt::after{content:"37"}
+body:has(#s38:checked) .pt::after{content:"38"}
+body:has(#s39:checked) .pt::after{content:"39"}
+body:has(#s42:checked) .pt::after{content:"42"}
+body:has(#s43:checked) .pt::after{content:"43"}
+body:has(#s44:checked) .pt::after{content:"44"}
+
+@media (max-width:768px){
+  .produit{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"titre" "scene" "achat" "vues" "texte";padding-top:14px;padding-bottom:24px}
+  .titre-p{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:12px}
+  .titre-p .retour{grid-column:1/-1;margin-bottom:10px}
+  .titre-p .eyebrow{grid-column:1/-1}
+  .titre-p h1{font-size:38px;margin-top:4px}
+  .titre-p .cn{margin:0 0 6px}
+  .scene{min-height:0;height:250px;margin-top:12px}
+  .mot{font-size:96px;top:22px}
+  .repere{left:12px;top:10px;font-size:10px}
+  .scene .gen{left:auto;right:10px;top:8px;bottom:auto}
+  .sol{bottom:40px;height:24px}
+  .vue .shoe{bottom:42px}
+  .vue.trois .shoe{left:22%;width:56%;bottom:24px}
+  .achat{margin-top:16px}
+  .coloris{gap:4px}
+  .coloris i{width:40px;height:40px}
+  .achat .poin{margin-top:20px}
+  .essai{margin-top:20px}
+  .essai .btn,.achat>.btn,.achat>.fictif{display:none}
+  .essai p{margin-bottom:0}
+  .vues{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:20px}
+  .vues .gen{left:2px;right:2px;bottom:2px;font-size:7px;padding:2px}
+  .vues .lg{font-size:8px;left:4px;top:4px}
+  .texte{margin-top:20px}
+  /* barre d'action collée en bas : « Louer » visible dès le premier écran */
+  .barre{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;position:sticky;bottom:0;z-index:8;padding:10px var(--pad) 12px;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.08)}
+  .barre .btn{height:50px;padding:0 10px;white-space:pre}
+  .barre small{grid-column:1/-1;text-align:center;font-size:11px;color:var(--muted)}
+  .pastille{bottom:106px}
+  .details{margin:0 var(--pad) 40px;padding:4px 16px 10px}
+  .details dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+  .details dd{font-size:13px}
+}
+</style>
+</head>
+<body class="theme-clair">
+<header class="top"><a class="logo" href="08-accueil-membre.html">LIGNE</a><nav aria-label="Principale"><a href="03-planning.html">Planning</a><a href="10-formules.html">Formules</a><a href="11-boutique.html" aria-current="page">Boutique</a><a href="02-la-salle.html">La salle</a><a href="08-accueil-membre.html#mes-seances">Mes séances</a></nav><a class="lien" href="13-panier.html">Panier (2)</a><a class="moi" href="08-accueil-membre.html"><i aria-hidden="true">L</i>Léa</a></header>
+<main>
+<div class="produit">
+
+  <div class="titre-p"><a class="retour" href="11-boutique.html">← Retour à la boutique</a><div class="eyebrow">Course · légère</div><h1>Rase</h1><span class="cn">Coloris </span></div>
+
+  <p class="texte">Une chaussure légère et nerveuse pour vos séances rapides sur tapis. Essayez-la en courant, gardez-la si elle vous va. Modèle fictif, quatre coloris.</p>
+
+  <div class="scene">
+    <div class="mot" aria-hidden="true"></div>
+    <span class="repere">Rase · <span class="cn"></span></span>
+    <span class="sol" aria-hidden="true"></span>
+    <div class="vue p-cobalt"><img class="shoe" src="rase-cobalt.webp" alt="Chaussure Rase, coloris cobalt, vue de profil"></div>
+    <div class="vue p-braise"><img class="shoe" src="rase-braise.webp" alt="Chaussure Rase, coloris braise, vue de profil"></div>
+    <div class="vue p-menthe"><img class="shoe" src="rase-menthe.webp" alt="Chaussure Rase, coloris menthe, vue de profil"></div>
+    <div class="vue p-nuit"><img class="shoe" src="rase-nuit.webp" alt="Chaussure Rase, coloris nuit, vue de profil"></div>
+    <div class="vue trois"><img class="shoe" src="rase-cobalt-34.webp" alt="Chaussure Rase cobalt, vue de trois quarts"><span class="note">Vue · coloris cobalt</span></div>
+    <div class="vue photo detail"><img src="rase-cobalt-detail.jpg" alt="Détail du talon et de la semelle, coloris cobalt"><span class="note" style="color:#111">Détail · coloris cobalt</span></div>
+    <div class="vue photo ambiance"><img src="rase-ambiance.jpg" alt="Photo d’ambiance : la Rase cobalt sur un tapis de course du club"><span class="note">Au club · coloris cobalt</span></div>
+    <span class="gen">Image générée – fictive</span>
+  </div>
+
+  <fieldset class="vues" aria-label="Photos">
+    <input type="radio" name="vue" id="v1" checked><label for="v1" aria-label="Vue de profil"><img class="t cobalt" src="rase-cobalt.webp" alt=""><img class="t braise" src="rase-braise.webp" alt=""><img class="t menthe" src="rase-menthe.webp" alt=""><img class="t nuit" src="rase-nuit.webp" alt=""><span class="gen">Image générée – fictive</span></label>
+    <input type="radio" name="vue" id="v2"><label for="v2" aria-label="Vue de trois quarts"><img src="rase-cobalt-34.webp" alt=""><span class="lg">3/4</span><span class="gen">Image générée – fictive</span></label>
+    <input type="radio" name="vue" id="v3"><label for="v3" aria-label="Détail du talon"><img class="couvre" src="rase-cobalt-detail.jpg" alt=""><span class="gen">Image générée – fictive</span></label>
+    <input type="radio" name="vue" id="v4"><label for="v4" aria-label="Photo d’ambiance"><img class="couvre" src="rase-ambiance.jpg" alt="" style="object-position:45% 60%"><span class="gen">Image générée – fictive</span></label>
+  </fieldset>
+
+  <div class="achat">
+    <fieldset class="coloris" aria-label="Coloris">
+      <input type="radio" name="co" id="co-cobalt" checked><label class="c1" for="co-cobalt"><i aria-hidden="true"></i>Cobalt</label>
+      <input type="radio" name="co" id="co-braise"><label class="c2" for="co-braise"><i aria-hidden="true"></i>Braise</label>
+      <input type="radio" name="co" id="co-menthe"><label class="c3" for="co-menthe"><i aria-hidden="true"></i>Menthe</label>
+      <input type="radio" name="co" id="co-nuit"><label class="c4" for="co-nuit"><i aria-hidden="true"></i>Nuit</label>
+    </fieldset>
+    <fieldset class="poin">
+      <legend>Pointure</legend>
+      <div class="tailles">
+        <input type="radio" name="pt" id="s37"><label for="s37"><b>37</b><span>2 en stock</span></label>
+        <input type="radio" name="pt" id="s38"><label for="s38"><b>38</b><span>4 en stock</span></label>
+        <input type="radio" name="pt" id="s39"><label for="s39"><b>39</b><span>1 en stock</span></label>
+        <input type="radio" name="pt" id="s40" checked><label for="s40"><b>40</b><span>3 en stock</span></label>
+        <input type="radio" name="pt" id="s41" disabled><label for="s41"><b>41</b><span>épuisée</span></label>
+        <input type="radio" name="pt" id="s42"><label for="s42"><b>42</b><span>5 en stock</span></label>
+        <input type="radio" name="pt" id="s43"><label for="s43"><b>43</b><span>2 en stock</span></label>
+        <input type="radio" name="pt" id="s44"><label for="s44"><b>44</b><span>1 en stock</span></label>
+      </div>
+    </fieldset>
+    <section class="essai">
+      <h2>L’essayer au prochain cours</h2>
+      <p>Tempo 45 · aujourd’hui 18:30, rendue à la fin.</p>
+      <a class="btn" href="13-panier.html">Louer en <span class="pt"></span></a>
+    </section>
+    <a class="btn alt" href="13-panier.html">Acheter en <span class="pt"></span></a>
+    <p class="fictif">Paiement fictif : c’est une démo.</p>
+  </div>
+</div>
+
+<section class="details" aria-label="Détails du modèle">
+  <div class="eyebrow">Détails · données fictives</div>
+  <dl>
+    <div><dt>Drop</dt><dd>6 mm</dd></div>
+    <div><dt>Poids</dt><dd>215 g en 40</dd></div>
+    <div><dt>Usage</dt><dd>Tapis, allure rapide</dd></div>
+    <div><dt>Tige</dt><dd>Maille aérée</dd></div>
+  </dl>
+</section>
+
+<div class="barre" aria-label="Actions">
+  <a class="btn" href="13-panier.html">Louer en <span class="pt"></span></a>
+  <a class="btn alt" href="13-panier.html">Acheter</a>
+  <small>Tempo 45 · aujourd’hui 18:30 · paiement fictif</small>
+</div>
+</main>
+<footer class="foot"><div><div class="logo">LIGNE</div><span>Club de sport en salle · fictif</span></div><span>Démo par Decode</span></footer>
+<a class="pastille" href="#">Voir ce qui vient de se passer</a>
+</body>
+</html>
