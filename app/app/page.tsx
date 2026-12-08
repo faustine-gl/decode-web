@@ -7,6 +7,7 @@ import { Recapitulatif } from "@/blocks/recapitulatif/recapitulatif";
 import { contenu } from "@/lib/content";
 import { cleJour, heureParis, jourLong } from "@/lib/dates";
 import { lireAgenda, type SeanceVue } from "@/lib/agenda";
+import { actionLigne } from "@/lib/ligne-seance";
 import { grille } from "@/lib/tapis";
 import styles from "./accueil.module.css";
 
@@ -26,6 +27,7 @@ function groupes(seances: SeanceVue[], textes: ReturnType<typeof contenu>["texte
   for (const seance of seances) {
     const cle = cleJour(seance.debut);
     const reste = Math.max(seance.capacite - seance.prises, 0);
+    const action = actionLigne(seance, { reserver: textes.accueil.reserverCourt, bientot: textes.accueil.bientot });
     const ligne = {
       id: seance.id,
       heure: heureParis(seance.debut),
@@ -34,9 +36,10 @@ function groupes(seances: SeanceVue[], textes: ReturnType<typeof contenu>["texte
       type: textes.types[seance.type],
       niveau: seance.niveau,
       places: seance.avecTapis ? `${reste} tapis` : `${reste} places`,
-      href: `/reserver/${seance.id}`,
+      href: action.href,
+      bientot: action.bientot,
       complet: reste <= 0,
-      reserver: textes.accueil.reserverCourt,
+      reserver: action.reserver,
       completLibelle: textes.accueil.complet,
     };
     const groupe = map.get(cle);

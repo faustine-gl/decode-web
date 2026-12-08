@@ -9,7 +9,8 @@ export type LigneSeance = {
   type: string;
   niveau: number;
   places: string;
-  href: string;
+  href: string | null;
+  bientot: string | null;
   complet: boolean;
   reserver: string;
   completLibelle: string;
@@ -51,10 +52,14 @@ export function ListeSeances({ groupes, variant = "grande" }: { groupes: GroupeS
                   <span className={styles.inactif} aria-disabled="true">
                     {ligne.completLibelle}
                   </span>
-                ) : (
+                ) : ligne.href ? (
                   <Link className={styles.bouton} href={ligne.href}>
                     {ligne.reserver}
                   </Link>
+                ) : (
+                  <span className={styles.bientot} data-testid="reservation-bientot">
+                    {ligne.bientot}
+                  </span>
                 )}
               </li>
             ))}

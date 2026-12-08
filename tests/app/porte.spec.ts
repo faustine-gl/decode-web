@@ -80,6 +80,14 @@ test("champs vides : se connecter est inactif, le compte démo reste proposé", 
   await expect(demo).toBeEnabled();
 });
 
+test("une séance sans tapis n’est pas un lien", async ({ page }) => {
+  await page.goto("/");
+  const libelles = page.getByTestId("reservation-bientot");
+  if ((await libelles.count()) === 0) return;
+  await expect(libelles.first()).toHaveText("Réservation bientôt disponible");
+  await expect(page.locator("a").filter({ has: libelles })).toHaveCount(0);
+});
+
 test("sans secret Supabase, le plan de salle n’invente pas de séance", async ({ page }) => {
   test.skip(Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL), "ce contrôle vaut sans secret local");
   await page.goto("/reserver/00000000-0000-4000-8000-000000000001");

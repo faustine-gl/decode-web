@@ -11,7 +11,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test lib/validation.test.ts lib/theme.test.ts"
+    "test": "node --import tsx --test lib/validation.test.ts lib/theme.test.ts lib/ligne-seance.test.ts"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
