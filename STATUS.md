@@ -1,26 +1,21 @@
 # Statut
 
-Mis à jour le 7 décembre 2026.
+Mis à jour le 8 décembre 2026.
 
 | | |
 | --- | --- |
 | Dépôt | `faustine-gl/decode-web` |
-| Étape BMAD | Architecture. Le socle est spécifié, pas encore codé. |
-| Lot en cours | Socle, avant la validation complète du lot 0. |
-| Dernière action | Connexion Supabase Auth sur l'écran existant, avec le bouton compte démo. Pas d'écriture dans les tables. |
-| Maquettes | Fichier https://www.figma.com/design/huP4VpVw12HC7HiQxF2CYP. Hero A et page salle retenus. Le voile des coulisses et la palette finale attendent un passage Figma de Claude. |
+| Étape BMAD | Construction des écrans validés. |
+| Lot en cours | Socle du brief `docs/brief-construction-lot1.md` : thèmes, contenu, en-têtes, validation. |
+| Dernière action | Thèmes Labo et Clair, couche de contenu, polices auto-hébergées, en-têtes de sécurité, zod. Les migrations Supabase ne sont pas encore dans le dépôt. |
+| Maquettes | `docs/maquettes/`, validées le 8 décembre 2026. Le voile est hors lot. |
 | V1 | 22 janvier 2027 |
 | Site | https://decode-vitrine.vercel.app |
-| Décision ouverte | Achat de decodons.fr, rien n'est acheté sans feu vert. Hébergement de production de Medusa : lot 2. Hébergement de n8n : lot 3. |
+| Clé Supabase | Préférer `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` dans Vercel. `NEXT_PUBLIC_SUPABASE_ANON_KEY` ne sert que de repli tant que la clé publique n'est pas posée. |
+| Décision ouverte | Thème des pages autres que l'accueil et le plan de salle (défaut : Labo). Prix des cinq modèles hors Rase, et prix de location. Texte de la FAQ « Où sont les prix ? ». Achat de decodons.fr : rien sans feu vert. Hébergement Medusa : lot 2. Hébergement n8n : lot 3. |
 | Bloqué | E-mails vers n'importe qui : domaine non acheté. En attendant, Resend n'envoie que depuis son domaine de test, vers une adresse vérifiée. Oracle : inscription refusée, on ne le reprend pas. |
 
-Périmètre de ce soir, pas encore codé. Grok le demandera à 20 h 45.
-
-1. Jetons : faits. Fichier unique, palette neutre. La direction visuelle n'est pas validée.
-2. Auth Supabase et compte démo : branchés sur l'écran de connexion. Les secrets sont dans Vercel, pas dans le dépôt.
-3. Accueil et page salle : pas commencés. Ils attendent la validation de la direction et des maquettes.
-
-Medusa reste au lot 2, en Docker local. Pas de Medusa Cloud, pas de 29 $. n8n reste au lot 3. Un service absent affiche « service en pause ».
+Les écrans autres que l'accueil et le plan de salle attendent les décisions ci-dessus. Un service absent affiche « Supabase est en pause ».
 
 Du 14 au 18 décembre 2026, Faustine est en semaine d'école. L'agent travaille. Elle relit après.
 
@@ -33,5 +28,5 @@ Archives :
 
 ## Prochaines étapes
 
-- Faustine : essayer la connexion, le compte démo et une inscription hors @ligne.club, sur la preview puis en production. Valider la direction visuelle avant l'accueil et la page salle.
-- Agent Cursor : aucune tant que cet essai n'est pas fait.
+- Faustine : poser `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` dans Vercel quand la clé publique du projet existe. Trancher le thème des autres pages, les prix hors Rase, le texte de FAQ.
+- Agent : écrire les migrations (sans les appliquer), puis l'accueil et le plan de salle.

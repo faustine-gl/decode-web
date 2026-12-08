@@ -15,11 +15,12 @@ test.describe("auth réelle sur la preview", () => {
     await expect(page.getByTestId("compte")).toHaveCount(0);
 
     await page.getByTestId("demo").click();
-    await expect(page.getByTestId("compte")).toHaveText("lea@ligne.club");
+    await expect(page.getByTestId("compte")).toHaveText("Léa");
     await page.getByTestId("deconnexion").click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Club Ligne");
     await page.goto("/membre");
-    await expect(page).toHaveURL(/\/connexion/);
+    await expect(page).toHaveURL(/\/mes-seances$/);
+    await page.goto("/connexion");
 
     const adresse = `decode.l12.${Date.now()}@gmail.com`;
     await page.getByTestId("email").fill("essai@ligne.club");
@@ -34,13 +35,13 @@ test.describe("auth réelle sur la preview", () => {
     const session = page.getByTestId("compte");
     await expect(erreur.or(session)).toBeVisible();
     if (await session.count()) {
-      await expect(session).toHaveText(adresse);
+      await expect(session).toHaveText(adresse.split("@")[0]);
       await page.getByTestId("deconnexion").click();
       await page.goto("/connexion");
       await page.getByTestId("email").fill(adresse);
       await page.getByTestId("motdepasse").fill("UnMotDePasse-12");
       await page.getByTestId("entrer").click();
-      await expect(page.getByTestId("compte")).toHaveText(adresse);
+      await expect(page.getByTestId("compte")).toHaveText(adresse.split("@")[0]);
       await page.getByTestId("deconnexion").click();
     } else {
       await expect(erreur).toHaveText(/Compte créé|Compte déjà existant/);

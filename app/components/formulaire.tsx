@@ -3,29 +3,34 @@
 import Link from "next/link";
 import { useState } from "react";
 import { entrer, essayerDemo, inscrire } from "@/lib/actions";
+import styles from "../app/connexion/connexion.module.css";
 
-const TEXTES: Record<string, string> = {
-  motdepasse: "Mauvais mot de passe.",
-  existant: "Compte déjà existant.",
-  adresse: "Cette adresse n’est pas acceptée.",
-  pause: "Supabase est en pause. Rien n’a été créé.",
-  essais: "Trop d’essais pour le moment. Rien n’a été créé.",
-  confirme: "Compte créé. Confirmez l’e-mail, puis connectez-vous.",
-  court: "Le mot de passe est trop court.",
-  echec: "La connexion n’a pas abouti.",
-};
+type Messages = Record<string, string>;
 
-export function Formulaire({ erreur }: { erreur?: string }) {
+type Libelles = { email: string; motDePasse: string; entrer: string; inscrire: string; retour: string; demo: string };
+
+export function Formulaire({
+  erreur,
+  messages,
+  suite,
+  libelles,
+}: {
+  erreur?: string;
+  messages: Messages;
+  suite: string;
+  libelles: Libelles;
+}) {
   const [email, setEmail] = useState("");
   const [motDePasse, setMotDePasse] = useState("");
   const incomplet = !email.trim() || motDePasse.length === 0;
-  const message = erreur ? TEXTES[erreur] : "";
+  const message = erreur ? messages[erreur] : "";
 
   return (
     <>
-      <form className="studio" action={entrer} data-testid="form-login">
+      <form className={styles.studio} action={entrer} data-testid="form-login">
+        <input type="hidden" name="suite" value={suite} />
         <label>
-          E-mail
+          {libelles.email}
           <input
             name="email"
             type="email"
@@ -36,7 +41,7 @@ export function Formulaire({ erreur }: { erreur?: string }) {
           />
         </label>
         <label>
-          Mot de passe
+          {libelles.motDePasse}
           <input
             name="motdepasse"
             type="password"
@@ -47,25 +52,26 @@ export function Formulaire({ erreur }: { erreur?: string }) {
           />
         </label>
         {message ? (
-          <p className="meta" role="alert" data-testid="login-erreur">
+          <p className={styles.erreur} role="alert" data-testid="login-erreur">
             {message}
           </p>
         ) : null}
-        <div className="actions">
-          <button className="primary" type="submit" data-testid="entrer" disabled={incomplet}>
-            Se connecter
+        <div className={styles.actions}>
+          <button className={styles.primary} type="submit" data-testid="entrer" disabled={incomplet}>
+            {libelles.entrer}
           </button>
-          <button className="quiet" type="submit" formAction={inscrire} data-testid="inscrire" disabled={incomplet}>
-            Créer un compte
+          <button className={styles.quiet} type="submit" formAction={inscrire} data-testid="inscrire" disabled={incomplet}>
+            {libelles.inscrire}
           </button>
-          <Link href="/" className="quiet" data-testid="retour-salle">
-            Retour
+          <Link href="/" className={styles.quiet} data-testid="retour-salle">
+            {libelles.retour}
           </Link>
         </div>
       </form>
-      <form action={essayerDemo} data-testid="form-demo">
-        <button className="quiet" type="submit" data-testid="demo">
-          Essayer avec un compte démo
+      <form className={styles.demo} action={essayerDemo} data-testid="form-demo">
+        <input type="hidden" name="suite" value={suite} />
+        <button className={styles.quiet} type="submit" data-testid="demo">
+          {libelles.demo}
         </button>
       </form>
     </>

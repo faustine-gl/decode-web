@@ -16,7 +16,10 @@ Elles sont dans `AGENTS.md` et `.cursor/rules/decode-pro.mdc`. On ne les réécr
 | `docs/benchmark.md` | Références réelles |
 | `docs/brief.md` | Brief |
 | `docs/prd.md` | Ce que le produit fait |
-| `docs/architecture.md` | Comment c'est construit |
+| `ARCHITECTURE.md` | Dossiers, thèmes, blocs, nouvelle marque |
+| `docs/architecture.md` | Flux et données. Les pages agence et `creneaux` ne se codent pas |
+| `docs/blocs.md` | Blocs réutilisables |
+| `docs/brief-construction-lot1.md` | Brief de construction des écrans validés |
 | `docs/decisions.md` | Décisions datées |
 | `docs/parking.md` | Idées qui ne sont pas le lot en cours |
 | `docs/lots.md` | Lots, dans l'ordre |
@@ -32,10 +35,10 @@ Pas de page HTML de suivi tant que ce n'est pas demandé. Ici : pas avant le lun
 - Site : https://decode-vitrine.vercel.app
 - Produit : vitrine Decode. Cadrage A : une démo jouable et fonctionnelle, avec de vraies stacks, derrière le site de l'agence. La démo Club Ligne est dans `app/`.
 - Étape BMAD : architecture.
-- Maquettes : lot 0 à refaire dans Figma, https://www.figma.com/design/huP4VpVw12HC7HiQxF2CYP. Validation visée du 9 au 11 décembre 2026. Les HTML du dépôt ne font plus foi pour le design.
+- Maquettes : validées le 8 décembre 2026, copie dans `docs/maquettes/`. Figma : https://www.figma.com/design/huP4VpVw12HC7HiQxF2CYP. Le voile des coulisses n'est pas dans ce lot.
 - Échéance : V1 le 22 janvier 2027.
-- Jetons : fichier unique `app/app/tokens.css`, palette neutre provisoire (noir, blanc, gris), Barlow, Barlow Condensed, JetBrains Mono. La direction (affiche et plan de salle) et le voile attendent la validation de Faustine.
-- Socle du 7 décembre 2026, avant la validation complète du lot 0 : jetons, Supabase Auth (e-mail et mot de passe, plus « Essayer avec un compte démo »), accueil hero A, page salle. Medusa au lot 2, Docker local, pas de Cloud. n8n au lot 3, hébergement à trancher.
+- Jetons : `app/themes/labo.css` et `app/themes/clair.css`, noms decode-design (`--bg`, `--surface`, `--text`, `--accent`, alias `--paper`). Polices auto-hébergées par `next/font`.
+- Socle : Supabase Auth (e-mail et mot de passe, plus « Essayer avec un compte démo »). La clé publique `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` est préférée ; la clé anon reste un repli tant qu'elle n'est pas posée dans Vercel. Medusa au lot 2, Docker local, pas de Cloud. n8n au lot 3, hébergement à trancher.
 - Brief de Glass : aucune copie dans le dépôt.
 - Propre à ce dépôt, à garder : `docs/intention.md`, `docs/textes.md`, `docs/stories/`, `docs/METHODE.md`, `docs/jcode-fanout.md`, `.cursor/rules/cadrage.mdc`, `.cursor/rules/story-gate.mdc`, `.cursor/rules/party-must-inventory.mdc`, `.cursor/rules/parallel-builds.mdc`, `.cursor/commands/`.
 - Avant ce profil : `archive/avant-methode-2026-12-04`. L'essai GSD Core : `archive/gsd-core-2026-12-04`.

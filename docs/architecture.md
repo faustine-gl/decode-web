@@ -4,7 +4,9 @@
      Fait foi avec le brief du 1er décembre 2026. Pas de code dans cette story.
      Le brouillon `_bmad-output/planning/architecture.md` (27 novembre) ne s'applique plus. -->
 
-**Obsolète, ne pas coder.** Les pages agence, les contenus Sanity de l'agence, la table `creneaux` et la prise de rendez-vous restent dans ce fichier comme trace. La source est `docs/decisions.md` (3, 4 et 7 décembre 2026). Le socle du 7 décembre est : jetons, Supabase Auth, accueil hero A, page salle. Medusa reste en Docker local (pas de Cloud, pas de 29 $) ; son hébergement de production se décide au lot 2. L'hébergement de n8n se décide au lot 3 (Oracle a échoué). Ordre : app et Supabase, puis Medusa, puis n8n. Un service absent utilise l'état « service en pause ».
+La structure des dossiers, des thèmes et des blocs est dans [`ARCHITECTURE.md`](../ARCHITECTURE.md).
+
+**Obsolète, ne pas coder.** Les pages agence, les contenus Sanity de l'agence, la table `creneaux` et la prise de rendez-vous restent dans ce fichier comme trace. La source est `docs/decisions.md` et `docs/brief-construction-lot1.md` (8 décembre 2026). Medusa reste en Docker local (pas de Cloud, pas de 29 $) ; son hébergement de production se décide au lot 2. L'hébergement de n8n se décide au lot 3 (Oracle a échoué). Ordre : app et Supabase, puis Medusa, puis n8n. Un service absent utilise l'état « service en pause ».
 
 L'app est une seule Next.js 16, routeur App, sur Node 24. Elle tourne sur Vercel Hobby. Les sept technos branchées sont Next.js, Supabase, Medusa 2 (Docker local, pas Medusa Cloud), Sanity 6, Resend, n8n 2 et Docker. Docker fait tourner Medusa pendant le développement, et n8n. L'hébergement de production de Medusa se décide au lot 2. L'hébergement de n8n se décide au lot 3 : Oracle a échoué (2026-12-07). Le dossier `web/` est abandonné. L'app neuve est dans `app/`. Les pages agence (accueil, méthode, outils, fiches, contact) ne sont pas dans cette app : elles sont le site de l'agence (2026-12-03).
 

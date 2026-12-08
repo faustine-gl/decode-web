@@ -17,3 +17,4 @@
 - 2026-12-01 — La maquette du 27 novembre et son DESIGN.md montrent encore le prêt et des prix — à trier
 - 2026-12-01 — Aligner la phrase coulisses du scénario 3 dans textes.md sur l’architecture : l’accusé part de Next.js, l’alerte part de n8n — à trier
 - 2026-12-01 — Le voile des coulisses et le design des maquettes ne correspondent pas à la propriétaire — lot 2, dans la V1
+- 2026-12-08 — Vues annexes de la Rase (trois quarts, détail) seulement en cobalt : les cacher pour les autres coloris jusqu'à des fichiers menthe — à trier
