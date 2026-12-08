@@ -10,7 +10,7 @@ Mis à jour le 7 décembre 2026.
 | Dernière action | Jetons neutres dans `app/app/tokens.css`. Auth Supabase pas commencée : secrets absents. |
 | Maquettes | Fichier https://www.figma.com/design/huP4VpVw12HC7HiQxF2CYP. Hero A et page salle retenus. Le voile des coulisses et la palette finale attendent un passage Figma de Claude. |
 | V1 | 22 janvier 2027 |
-| Site | https://decode-web.vercel.app |
+| Site | https://decode-vitrine.vercel.app |
 | Décision ouverte | Achat de decodons.fr, rien n'est acheté sans feu vert. Hébergement de production de Medusa : lot 2. Hébergement de n8n : lot 3. |
 | Bloqué | E-mails vers n'importe qui : domaine non acheté. En attendant, Resend n'envoie que depuis son domaine de test, vers une adresse vérifiée. Oracle : inscription refusée, on ne le reprend pas. |
 

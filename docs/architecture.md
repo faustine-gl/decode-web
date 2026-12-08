@@ -358,7 +358,9 @@ Inscription et connexion sont exigées par L1-2. Elles ne figurent pas dans la l
 
 Aucune valeur dans le dépôt. Noms seuls :
 
-`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SANITY_PROJECT_ID`, `SANITY_DATASET`, `SANITY_API_TOKEN`, `MEDUSA_BACKEND_URL`, `MEDUSA_PUBLISHABLE_KEY`, `MEDUSA_ADMIN_TOKEN`, `RESEND_API_KEY`, `RESEND_FROM`, `DECODE_ALERT_EMAIL`, `N8N_BASE_URL`, `N8N_API_KEY`, `IP_HASH_SALT`.
+`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SANITY_PROJECT_ID`, `SANITY_DATASET`, `SANITY_API_TOKEN`, `MEDUSA_BACKEND_URL`, `MEDUSA_PUBLISHABLE_KEY`, `MEDUSA_ADMIN_TOKEN`, `RESEND_API_KEY`, `RESEND_FROM`, `DECODE_ALERT_EMAIL`, `N8N_BASE_URL`, `N8N_API_KEY`, `IP_HASH_SALT`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `DEMO_USER_EMAIL`, `DEMO_USER_PASSWORD`.
+
+`DEMO_USER_EMAIL` et `DEMO_USER_PASSWORD` servent au bouton « Essayer avec un compte démo ». Ils restent côté serveur : jamais de préfixe `NEXT_PUBLIC_`.
 
 `MEDUSA_ADMIN_TOKEN` et les clés n8n restent hors du navigateur. En développement ils sont sur la machine locale. Leur hébergement de production se décide au lot 2 (Medusa) et au lot 3 (n8n).
 

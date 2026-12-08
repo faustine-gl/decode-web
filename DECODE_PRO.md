@@ -29,7 +29,7 @@ Pas de page HTML de suivi tant que ce n'est pas demandé. Ici : pas avant le lun
 - Dépôt : `faustine-gl/decode-web`
 - Hub Notion : https://app.notion.com/p/42c581b52a25810886b9c21d85f5671d
 - Méthode : https://app.notion.com/p/42c581b52a2581849626e5f10729d470
-- Site : https://decode-web.vercel.app
+- Site : https://decode-vitrine.vercel.app
 - Produit : vitrine Decode. Cadrage A : une démo jouable et fonctionnelle, avec de vraies stacks, derrière le site de l'agence. La démo Club Ligne est dans `app/`.
 - Étape BMAD : architecture.
 - Maquettes : lot 0 à refaire dans Figma, https://www.figma.com/design/huP4VpVw12HC7HiQxF2CYP. Validation visée du 9 au 11 décembre 2026. Les HTML du dépôt ne font plus foi pour le design.

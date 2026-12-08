@@ -7,7 +7,7 @@
 
 Vitrine de l'agence Decode Pro. La démo Club Ligne est dans `app/` : une seule démo, jouable et fonctionnelle, avec de vraies stacks, derrière le site de l'agence.
 
-Le site en ligne : [decode-web.vercel.app](https://decode-web.vercel.app).
+Le site en ligne : [decode-vitrine.vercel.app](https://decode-vitrine.vercel.app).
 
 Les maquettes du lot 0 sont à refaire dans Figma. On ne code pas l'interface avant leur validation.
 
