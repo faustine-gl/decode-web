@@ -1,0 +1,81 @@
+.ticket {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.kicker {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.ticket h3 {
+  margin: 12px 0 2px;
+  font-size: 34px;
+  line-height: 1.1;
+}
+
+.quand {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.ticket dl {
+  margin: 20px 0;
+}
+
+.ticket dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.ticket dt {
+  color: var(--text-secondary);
+}
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 54px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-bouton);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.bouton:hover {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+
+.note {
+  margin-top: 12px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-align: center;
+}
+
+.affiche::after {
+  content: "";
+}
+
+@media (max-width: 768px) {
+  .ticket {
+    padding: 20px 16px;
+  }
+}

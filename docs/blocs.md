@@ -31,3 +31,63 @@ Composants sans contenu Club Ligne. Les textes, liens et données arrivent par l
 - Jetons : aucun
 - États : inactif (défaut, `NEXT_PUBLIC_COULISSES` différent de `1`) ; actif mais vide
 - Écrans : le layout. Le voile n’est pas dans ce lot.
+
+## hero-photo
+
+- Type : bandeau
+- Dossier : `app/blocks/hero-photo/`
+- Variantes : avec ou sans carte « prochain départ » (`content.depart` ou `null`)
+- Props : `content` (photo, textes, deux liens, départ optionnel)
+- Jetons : `--bg`, `--on-photo`, `--on-photo-muted`, `--scrim-hero`, `--accent`, `--accent-hover`, `--on-accent`, `--bouton-fantome`, `--bouton-fantome-bord`, `--bouton-fantome-hover`, `--font-titre`, `--font-mono`, `--radius-bouton`, `--radius-bande`, `--pad`, `--pad-mobile`
+- États : départ absent (les sections suivantes portent l’état pause ou vide)
+- Écrans : accueil
+
+## plan-tapis
+
+- Type : choix
+- Dossier : `app/blocks/plan-tapis/`
+- Variantes : aucune. Douze radios `name="tapis"`, désactivés si pris.
+- Props : `content` (légendes de la salle, liste des tapis, numéro choisi, compte)
+- Jetons : `--surface`, `--text`, `--text-secondary`, `--border`, `--accent`, `--on-accent`, `--bouton-fantome-bord`, `--font-titre`, `--font-mono`, `--radius`, `--radius-tapis`, `--radius-tapis-mobile`, `--radius-ecran`, `--radius-bande`, `--radius-mini`, `--radius-pastille`
+- États : libre, pris, choisi (radio cochée), survol d’un libre. Le numéro choisi se recopie dans `[data-tapis-affiche]` sans script.
+- Écrans : accueil (prochaine course), plan de salle
+
+## liste-seances
+
+- Type : liste
+- Dossier : `app/blocks/liste-seances/`
+- Variantes : `grande` (accueil), `dense` (prête, pas encore posée sur un écran)
+- Props : `groupes` (jour, lignes : heure, titre, type, niveau, places, lien ou complet)
+- Jetons : `--text`, `--text-secondary`, `--border`, `--surface`, `--font-titre`, `--font-mono`, `--radius-bouton`
+- États : ligne réservable ; ligne complète (bouton inactif). La liste vide est gérée par la page.
+- Écrans : accueil
+
+## recapitulatif
+
+- Type : récapitulatif
+- Dossier : `app/blocks/recapitulatif/`
+- Variantes : avec ou sans numéro de tapis (`afficheTapis`)
+- Props : `content` (kicker, titre, quand, lignes, libellé du bouton, note)
+- Jetons : `--surface`, `--border`, `--text`, `--text-secondary`, `--accent`, `--accent-hover`, `--on-accent`, `--font-mono`, `--radius`, `--radius-bouton`
+- États : le bouton soumet le formulaire parent
+- Écrans : accueil, plan de salle
+
+## choix-paire
+
+- Type : choix
+- Dossier : `app/blocks/choix-paire/`
+- Variantes : aucune. Radios `paire` `oui` / `non`, défaut `non`.
+- Props : `content` (titre, texte, deux options)
+- Jetons : `--surface`, `--border`, `--text`, `--text-secondary`, `--accent`, `--radius`
+- États : non coché par défaut, oui au clic
+- Écrans : plan de salle
+
+## etat
+
+- Type : message
+- Dossier : `app/blocks/etat/`
+- Variantes : aucune
+- Props : `message`
+- Jetons : hérités de la page (`--text`)
+- États : pause, erreur, vide, confirmation. `data-testid="etat"`.
+- Écrans : accueil, plan de salle

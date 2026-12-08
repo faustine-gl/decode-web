@@ -16,6 +16,12 @@
   --focus: var(--accent);
   --radius: 10px;
   --radius-bouton: 5px;
+  --radius-tapis: 9px;
+  --radius-tapis-mobile: 7px;
+  --radius-pastille: 40px;
+  --radius-mini: 3px;
+  --radius-bande: 4px;
+  --radius-ecran: 2px;
   --shadow: 0 6px 24px rgb(0 0 0 / 0.3);
   --font-titre: var(--font-titre-fichier), "Arial Narrow", sans-serif;
   --font-texte: var(--font-texte-fichier), system-ui, sans-serif;

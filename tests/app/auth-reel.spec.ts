@@ -17,7 +17,7 @@ test.describe("auth réelle sur la preview", () => {
     await page.getByTestId("demo").click();
     await expect(page.getByTestId("compte")).toHaveText("Léa");
     await page.getByTestId("deconnexion").click();
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Club Ligne");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Courez. Poussez. Tenez.");
     await page.goto("/membre");
     await expect(page).toHaveURL(/\/mes-seances$/);
     await page.goto("/connexion");

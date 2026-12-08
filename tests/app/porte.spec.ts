@@ -18,12 +18,16 @@ test("la coque est en thème Labo, sans police distante", async ({ page }) => {
   expect(entetes["strict-transport-security"]).toContain("max-age=");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "labo");
   await expect(page.locator("html")).toHaveAttribute("lang", "fr");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Club Ligne");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Courez. Poussez. Tenez.");
+  await expect(page.getByTestId("etat")).toHaveCount(2);
+  await expect(page.getByTestId("etat").first()).toHaveText("Supabase est en pause. Les données ne sont pas disponibles.");
+  await expect(page.getByText("18:30")).toHaveCount(0);
+  await expect(page.getByText("Image générée – fictive")).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Principale" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Planning" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Principale" }).getByRole("link", { name: "Planning", exact: true })).toBeVisible();
   await expect(page.getByText("Démo par Decode")).toBeVisible();
   await expect(page.getByTestId("coulisses")).toHaveCount(0);
-  const reserver = page.getByRole("link", { name: "Réserver une séance" });
+  const reserver = page.locator("header").getByRole("link", { name: "Réserver une séance" });
   await expect(reserver).toHaveCSS("background-color", "rgb(61, 72, 255)");
   await reserver.hover();
   await expect(reserver).toHaveCSS("background-color", "rgb(44, 54, 217)");
@@ -74,6 +78,14 @@ test("champs vides : se connecter est inactif, le compte démo reste proposé", 
   await page.getByTestId("motdepasse").fill("un-mot-de-passe");
   await expect(entrer).toBeEnabled();
   await expect(demo).toBeEnabled();
+});
+
+test("sans secret Supabase, le plan de salle n’invente pas de séance", async ({ page }) => {
+  test.skip(Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL), "ce contrôle vaut sans secret local");
+  await page.goto("/reserver/00000000-0000-4000-8000-000000000001");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Réserver.");
+  await expect(page.getByTestId("etat")).toHaveText("Supabase est en pause. Les données ne sont pas disponibles.");
+  await expect(page.getByText("Tempo")).toHaveCount(0);
 });
 
 test("sans secret Supabase, rien n'est créé", async ({ page }) => {

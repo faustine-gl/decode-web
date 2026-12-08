@@ -1,0 +1,208 @@
+.hero {
+  position: relative;
+  height: 900px;
+  color: var(--on-photo);
+  background: var(--bg);
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+}
+
+.photo img {
+  object-position: center 48%;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim-hero);
+}
+
+.gen {
+  position: absolute;
+  z-index: 2;
+  top: 96px;
+  left: var(--pad);
+  padding: 4px 9px;
+  border-radius: var(--radius-bande);
+  background: var(--bouton-fantome-hover);
+  color: var(--on-photo);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.bas {
+  position: absolute;
+  z-index: 1;
+  right: var(--pad);
+  bottom: 72px;
+  left: var(--pad);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.intro {
+  width: 560px;
+}
+
+.kicker {
+  color: var(--on-photo-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.intro h1 {
+  margin: 16px 0 14px;
+  font-size: 60px;
+  line-height: 1;
+}
+
+.intro p {
+  max-width: 480px;
+  margin-bottom: 26px;
+  color: var(--on-photo-muted);
+  font-size: 18px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+.primaire,
+.fantome {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: var(--radius-bouton);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.primaire {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.primaire:hover {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+
+.fantome {
+  border: 1px solid var(--bouton-fantome-bord);
+  background: var(--bouton-fantome);
+  color: var(--on-photo);
+}
+
+.fantome:hover {
+  background: var(--bouton-fantome-hover);
+}
+
+.depart {
+  display: block;
+  width: 540px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.depart .kicker {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--bouton-fantome-bord);
+}
+
+.heure {
+  display: block;
+  padding: 24px 0 22px;
+  font-family: var(--font-titre);
+  font-size: 260px;
+  font-weight: 700;
+  line-height: 0.82;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.bot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--bouton-fantome-bord);
+}
+
+.bot b {
+  font-family: var(--font-titre);
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.bot span {
+  color: var(--on-photo-muted);
+}
+
+@media (max-width: 768px) {
+  .hero {
+    height: auto;
+    display: flex;
+  }
+
+  .gen {
+    top: 100px;
+    left: var(--pad-mobile);
+  }
+
+  .bas {
+    position: relative;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 28px;
+    width: 100%;
+    padding: 150px var(--pad-mobile) 32px;
+  }
+
+  .intro,
+  .depart {
+    width: 100%;
+  }
+
+  .intro h1 {
+    font-size: 40px;
+  }
+
+  .intro p {
+    margin-bottom: 20px;
+    font-size: 16px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .heure {
+    padding: 16px 0 14px;
+    font-size: 142px;
+  }
+
+  .bot {
+    flex-direction: column;
+    gap: 0;
+  }
+}
