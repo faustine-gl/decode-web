@@ -25,11 +25,13 @@ test.describe("auth réelle sur la preview", () => {
     const adresse = `decode.l12.${Date.now()}@gmail.com`;
     await page.getByTestId("email").fill("essai@ligne.club");
     await page.getByTestId("motdepasse").fill("UnMotDePasse-12");
+    await page.locator("label[for='mode-creer']").click();
     await page.getByTestId("inscrire").click();
     await expect(page.getByTestId("login-erreur")).toHaveText("Cette adresse n’est pas acceptée.");
 
     await page.getByTestId("email").fill(adresse);
     await page.getByTestId("motdepasse").fill("UnMotDePasse-12");
+    await page.locator("label[for='mode-creer']").click();
     await page.getByTestId("inscrire").click();
     const erreur = page.getByTestId("login-erreur");
     const session = page.getByTestId("compte");

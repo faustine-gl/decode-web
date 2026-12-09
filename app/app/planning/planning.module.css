@@ -1,0 +1,28 @@
+.barre {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 0 var(--pad) 14px;
+  background: var(--bg);
+}
+
+.liste {
+  padding: 0 var(--pad) 72px;
+}
+
+.note {
+  margin-top: 28px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .barre {
+    position: static;
+    padding: 0 var(--pad-mobile) 4px;
+  }
+
+  .liste {
+    padding: 0 var(--pad-mobile) 48px;
+  }
+}

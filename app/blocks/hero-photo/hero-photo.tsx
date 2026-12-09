@@ -10,7 +10,8 @@ export type HeroContent = {
   titre: string;
   sousTitre: string;
   primaire: { href: string; label: string };
-  secondaire: { href: string; label: string };
+  secondaire: { href: string; label: string } | null;
+  variant?: "accueil" | "salle";
   depart: null | {
     href: string;
     libelle: string;
@@ -24,7 +25,7 @@ export type HeroContent = {
 
 export function HeroPhoto({ content }: { content: HeroContent }) {
   return (
-    <section className={styles.hero}>
+    <section className={content.variant === "salle" ? `${styles.hero} ${styles.salle}` : styles.hero}>
       <div className={styles.photo}>
         <Image src={content.src} alt={content.alt} fill priority sizes="100vw" />
         <div className={styles.scrim} />
@@ -34,14 +35,16 @@ export function HeroPhoto({ content }: { content: HeroContent }) {
         <div className={styles.intro}>
           <div className={styles.kicker}>{content.kicker}</div>
           <h1>{content.titre}</h1>
-          <p>{content.sousTitre}</p>
+          {content.sousTitre ? <p>{content.sousTitre}</p> : null}
           <div className={styles.actions}>
             <Link className={styles.primaire} href={content.primaire.href}>
               {content.primaire.label}
             </Link>
-            <Link className={styles.fantome} href={content.secondaire.href}>
-              {content.secondaire.label}
-            </Link>
+            {content.secondaire ? (
+              <Link className={styles.fantome} href={content.secondaire.href}>
+                {content.secondaire.label}
+              </Link>
+            ) : null}
           </div>
         </div>
         {content.depart ? (

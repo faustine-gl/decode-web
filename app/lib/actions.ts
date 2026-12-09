@@ -103,6 +103,29 @@ export async function confirmer(formData: FormData) {
   redirect(`${retour}?ok=1`);
 }
 
+export async function annuler(formData: FormData) {
+  const id = seanceIdSchema.safeParse(formData.get("reservation"));
+  if (!id.success) redirect("/mes-seances?erreur=echec");
+  const session = await lireSession();
+  if (!session) redirect("/connexion?suite=/mes-seances");
+  const supabase = await creerClient();
+  if (!supabase) redirect("/mes-seances?erreur=pause");
+  const { data, error } = await supabase
+    .from("reservations")
+    .update({ statut: "annulee" })
+    .eq("id", id.data)
+    .eq("user_id", session.id)
+    .eq("statut", "confirmee")
+    .select("id");
+  if (error) {
+    const message = (error.message || "").toLowerCase();
+    if (message.includes("relation") || message.includes("schema cache")) redirect("/mes-seances?erreur=pause");
+    redirect("/mes-seances?erreur=echec");
+  }
+  if (!data?.length) redirect("/mes-seances?erreur=echec");
+  redirect("/mes-seances?ok=annulee");
+}
+
 export async function sortir() {
   const supabase = await creerClient();
   if (supabase) await supabase.auth.signOut();

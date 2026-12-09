@@ -5,11 +5,14 @@ export const site = {
   nom: "Club Ligne",
   marque: "LIGNE",
   themeParDefaut: "labo" as ThemeId,
-  enteteSurPhoto: ["/"] as readonly string[],
+  enteteSurPhoto: ["/", "/salle"] as readonly string[],
   themesParRoute: {
     "/": "labo",
     "/reserver": "labo",
     "/connexion": "labo",
+    "/planning": "labo",
+    "/salle": "labo",
+    "/mes-seances": "labo",
   } satisfies Record<string, ThemeId>,
   nav: [
     { href: "/planning", label: "Planning" },

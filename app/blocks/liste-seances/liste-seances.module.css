@@ -4,6 +4,10 @@
   margin-top: 32px;
 }
 
+.jour:not(:has(h3)) {
+  display: block;
+}
+
 .jour h3 {
   margin: 0;
   padding-top: 26px;
@@ -49,6 +53,17 @@
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
+}
+
+.heure small {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .titre b {
@@ -145,6 +160,41 @@
 .complet .titre b,
 .complet .places {
   color: var(--text-secondary);
+}
+
+div[data-variant="dense"] .jour {
+  display: block;
+  margin-top: 28px;
+}
+
+div[data-variant="dense"] .jour h3 {
+  margin-bottom: 8px;
+  padding-top: 0;
+  border-top: 0;
+  font-size: 26px;
+}
+
+div[data-variant="dense"] .jour h3 span {
+  display: inline;
+  margin-left: 12px;
+}
+
+div[data-variant="dense"] .seances {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+div[data-variant="dense"] .ligne {
+  min-height: 68px;
+  padding: 8px 0;
+}
+
+div[data-variant="dense"] .heure {
+  font-size: 30px;
+}
+
+div[data-variant="dense"] .titre b {
+  font-size: 18px;
 }
 
 @media (max-width: 768px) {

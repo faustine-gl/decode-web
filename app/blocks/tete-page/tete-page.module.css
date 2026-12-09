@@ -1,0 +1,54 @@
+.tete {
+  padding: 40px var(--pad) 28px;
+}
+
+.kicker {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.tete h1 {
+  margin-top: 10px;
+  font-size: 52px;
+  line-height: 1.05;
+}
+
+.photo {
+  position: relative;
+  height: 220px;
+  margin: 0 0 28px;
+  overflow: hidden;
+}
+
+.photo img {
+  object-fit: cover;
+}
+
+.photo span {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  padding: 4px 9px;
+  border-radius: var(--radius-bande);
+  background: var(--bouton-fantome-hover);
+  color: var(--on-photo);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+@media (max-width: 768px) {
+  .tete {
+    padding: 28px var(--pad-mobile) 20px;
+  }
+
+  .tete h1 {
+    font-size: 38px;
+  }
+
+  .photo {
+    height: 160px;
+  }
+}
