@@ -1,0 +1,49 @@
+.coachs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.coachs li {
+  padding: 26px 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.coachs h3 {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1;
+}
+
+.coachs p {
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+}
+
+.coachs span {
+  display: block;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+  .coachs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .coachs li {
+    padding: 20px 16px;
+  }
+}

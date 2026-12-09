@@ -1,0 +1,35 @@
+.zone {
+  padding: 0 var(--pad) 56px;
+}
+
+.zone h2 {
+  margin-bottom: 16px;
+  font-size: 34px;
+}
+
+.avis {
+  margin: 0 var(--pad) 16px;
+  color: var(--text-secondary);
+}
+
+.plus {
+  display: inline-block;
+  margin-top: 24px;
+  padding-bottom: 2px;
+  border-bottom: 2px solid var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (max-width: 768px) {
+  .zone,
+  .avis {
+    margin-left: 0;
+    padding-left: var(--pad-mobile);
+    padding-right: var(--pad-mobile);
+  }
+
+  .avis {
+    margin: 0 var(--pad-mobile) 16px;
+  }
+}

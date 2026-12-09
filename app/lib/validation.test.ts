@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { colorisSchema, emailSchema, initialesSchema, pointureSchema, suiteSchema, tapisSchema } from "./validation";
+import { colorisSchema, emailSchema, initialesSchema, lireNiveauFiltre, lireTypeFiltre, pointureSchema, suiteSchema, tapisSchema } from "./validation";
 
 test("e-mail, tapis, pointure, initiales", () => {
   assert.equal(emailSchema.parse("  Lea@Ligne.club "), "lea@ligne.club");
@@ -23,6 +23,13 @@ test("suite : chemin interne seulement", () => {
   assert.equal(suiteSchema.safeParse("//exemple.fr").success, false);
   assert.equal(suiteSchema.safeParse("/foo/../secret").success, false);
   assert.equal(suiteSchema.safeParse("reserver").success, false);
+});
+
+test("filtres du planning", () => {
+  assert.equal(lireTypeFiltre("hybride"), "hybride");
+  assert.equal(lireTypeFiltre("yoga"), "tout");
+  assert.equal(lireNiveauFiltre("2"), "2");
+  assert.equal(lireNiveauFiltre("9"), "tous");
 });
 
 test("coloris du catalogue", () => {

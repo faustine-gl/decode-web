@@ -155,6 +155,10 @@
   color: var(--on-photo-muted);
 }
 
+.salle {
+  height: 720px;
+}
+
 @media (max-width: 768px) {
   .hero {
     height: auto;
@@ -204,5 +208,10 @@
   .bot {
     flex-direction: column;
     gap: 0;
+  }
+
+  .salle {
+    height: 600px;
+    display: block;
   }
 }

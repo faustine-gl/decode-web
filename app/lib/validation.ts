@@ -11,6 +11,20 @@ export const tapisSchema = z.coerce.number().int().min(1).max(12);
 
 export const seanceIdSchema = z.string().uuid();
 
+export const typeFiltreSchema = z.enum(["tout", "course", "hybride", "renfo"]);
+
+export const niveauFiltreSchema = z.enum(["tous", "1", "2", "3"]);
+
+export function lireTypeFiltre(brut: unknown) {
+  const lu = typeFiltreSchema.safeParse(brut);
+  return lu.success ? lu.data : "tout";
+}
+
+export function lireNiveauFiltre(brut: unknown) {
+  const lu = niveauFiltreSchema.safeParse(brut);
+  return lu.success ? lu.data : "tous";
+}
+
 export const paireSchema = z.enum(["oui", "non"]);
 
 export const pointureSchema = z.coerce.number().int().min(37).max(44);

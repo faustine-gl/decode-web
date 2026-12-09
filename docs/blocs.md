@@ -36,11 +36,11 @@ Composants sans contenu Club Ligne. Les textes, liens et données arrivent par l
 
 - Type : bandeau
 - Dossier : `app/blocks/hero-photo/`
-- Variantes : avec ou sans carte « prochain départ » (`content.depart` ou `null`)
+- Variantes : `accueil` (défaut) ou `salle` (photo plus basse). Départ optionnel. Second lien optionnel.
 - Props : `content` (photo, textes, deux liens, départ optionnel)
 - Jetons : `--bg`, `--on-photo`, `--on-photo-muted`, `--scrim-hero`, `--accent`, `--accent-hover`, `--on-accent`, `--bouton-fantome`, `--bouton-fantome-bord`, `--bouton-fantome-hover`, `--font-titre`, `--font-mono`, `--radius-bouton`, `--radius-bande`, `--pad`, `--pad-mobile`
-- États : départ absent (les sections suivantes portent l’état pause ou vide)
-- Écrans : accueil
+- États : départ absent (les sections suivantes portent l’état pause ou vide). Second lien absent sur la salle.
+- Écrans : accueil, salle
 
 ## plan-tapis
 
@@ -59,8 +59,8 @@ Composants sans contenu Club Ligne. Les textes, liens et données arrivent par l
 - Variantes : `grande` (accueil), `dense` (prête, pas encore posée sur un écran)
 - Props : `groupes` (jour, lignes : heure, titre, type, niveau, places, lien, libellé « bientôt », ou complet)
 - Jetons : `--text`, `--text-secondary`, `--border`, `--surface`, `--font-titre`, `--font-mono`, `--radius-bouton`
-- États : ligne de course réservable ; ligne complète (bouton inactif) ; séance sans tapis (`href` vide, libellé sans lien). La liste vide est gérée par la page.
-- Écrans : accueil
+- États : ligne de course réservable ; ligne complète (bouton inactif) ; séance sans tapis (`href` vide, libellé sans lien) ; annulation (`annulerId` et une action serveur). La liste vide est gérée par la page.
+- Écrans : accueil, planning, salle, mes séances
 
 ## recapitulatif
 
@@ -70,7 +70,67 @@ Composants sans contenu Club Ligne. Les textes, liens et données arrivent par l
 - Props : `content` (kicker, titre, quand, lignes, libellé du bouton, note)
 - Jetons : `--surface`, `--border`, `--text`, `--text-secondary`, `--accent`, `--accent-hover`, `--on-accent`, `--font-mono`, `--radius`, `--radius-bouton`
 - États : le bouton soumet le formulaire parent
-- Écrans : accueil, plan de salle
+- Écrans : accueil, plan de salle, planning, salle, mes séances
+
+## tete-page
+
+- Type : en-tête
+- Dossier : `app/blocks/tete-page/`
+- Variantes : avec ou sans photo
+- Props : `kicker`, `titre`, `photo` (src, alt, étiquette) ou rien
+- Jetons : `--text`, `--text-secondary`, `--font-titre`, `--font-mono`, `--on-photo`, `--bouton-fantome-hover`, `--radius-bande`, `--pad`, `--pad-mobile`
+- États : un seul
+- Écrans : planning, mes séances
+
+## bande-jours
+
+- Type : navigation
+- Dossier : `app/blocks/bande-jours/`
+- Variantes : aucune. Sept liens, le premier marqué `aria-current="date"`.
+- Props : `jours` (id, href, nom, numéro), `libelle`
+- Jetons : `--surface`, `--text`, `--bg`, `--border`, `--font-titre`, `--font-mono`
+- États : le jour courant est le premier
+- Écrans : planning
+
+## filtres-liens
+
+- Type : filtre
+- Dossier : `app/blocks/filtres-liens/`
+- Variantes : aucune. Liens, pas de script.
+- Props : `groupes` (légende, liens avec `courant`)
+- Jetons : `--surface`, `--text`, `--bg`, `--border`, `--text-secondary`, `--font-mono`, `--radius-pastille`
+- États : lien courant (`aria-current="true"`)
+- Écrans : planning
+
+## billet-seance
+
+- Type : carte
+- Dossier : `app/blocks/billet-seance/`
+- Variantes : aucune
+- Props : `content` (kicker, date, heure, titre, détail, place, paire, annuler, note), `reservationId`, `annuler`
+- Jetons : `--surface`, `--text`, `--text-secondary`, `--accent`, `--accent-hover`, `--on-accent`, `--font-titre`, `--font-mono`, `--radius-bande`, `--radius-bouton`, `--pad`
+- États : le bouton annule. La note dit que la gestion de séance n’existe pas.
+- Écrans : mes séances
+
+## cartes-types
+
+- Type : liste
+- Dossier : `app/blocks/cartes-types/`
+- Variantes : aucune
+- Props : `content` (photo, cartes titre / méta / texte)
+- Jetons : `--text`, `--text-secondary`, `--border`, `--on-photo`, `--font-mono`, `--radius`, `--radius-bande`
+- États : un seul
+- Écrans : salle
+
+## cartes-coachs
+
+- Type : liste
+- Dossier : `app/blocks/cartes-coachs/`
+- Variantes : aucune
+- Props : `coachs` (prénom, ligne, disciplines)
+- Jetons : `--surface`, `--text`, `--text-secondary`, `--border`, `--font-titre`, `--font-mono`, `--radius`
+- États : un seul
+- Écrans : salle
 
 ## choix-paire
 
@@ -90,4 +150,4 @@ Composants sans contenu Club Ligne. Les textes, liens et données arrivent par l
 - Props : `message`
 - Jetons : hérités de la page (`--text`)
 - États : pause, erreur, vide, confirmation. `data-testid="etat"`.
-- Écrans : accueil, plan de salle
+- Écrans : accueil, plan de salle, planning, salle, mes séances

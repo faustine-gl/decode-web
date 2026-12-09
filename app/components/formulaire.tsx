@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { entrer, essayerDemo, inscrire } from "@/lib/actions";
 import styles from "../app/connexion/connexion.module.css";
@@ -57,15 +56,12 @@ export function Formulaire({
           </p>
         ) : null}
         <div className={styles.actions}>
-          <button className={styles.primary} type="submit" data-testid="entrer" disabled={incomplet}>
+          <button className={`${styles.primary} ${styles.entrer}`} type="submit" data-testid="entrer" disabled={incomplet}>
             {libelles.entrer}
           </button>
-          <button className={styles.quiet} type="submit" formAction={inscrire} data-testid="inscrire" disabled={incomplet}>
+          <button className={`${styles.primary} ${styles.inscrire}`} type="submit" formAction={inscrire} data-testid="inscrire" disabled={incomplet}>
             {libelles.inscrire}
           </button>
-          <Link href="/" className={styles.quiet} data-testid="retour-salle">
-            {libelles.retour}
-          </Link>
         </div>
       </form>
       <form className={styles.demo} action={essayerDemo} data-testid="form-demo">

@@ -1,0 +1,111 @@
+.zone {
+  padding: 0 var(--pad) 56px;
+}
+
+.kicker {
+  margin-bottom: 10px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.billet {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+  padding: 24px 28px;
+  border-block: 2px solid var(--text);
+  background: var(--surface);
+}
+
+.billet time {
+  font-family: var(--font-titre);
+  font-size: 128px;
+  font-weight: 700;
+  line-height: 0.85;
+  font-variant-numeric: tabular-nums;
+}
+
+.billet small {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.billet h2 {
+  margin: 0;
+  font-size: 34px;
+}
+
+.billet p {
+  margin: 6px 0 0;
+  color: var(--text-secondary);
+}
+
+.billet strong {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 5px 10px;
+  border: 1px solid var(--text);
+  border-radius: var(--radius-bande);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.paire {
+  margin: 16px 0 0;
+}
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  margin-top: 16px;
+  padding: 0 22px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-bouton);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.bouton:hover {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+
+.note {
+  max-width: 36rem;
+  margin: 12px 0 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .zone {
+    padding: 0 var(--pad-mobile) 40px;
+  }
+
+  .billet {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 20px 16px;
+  }
+
+  .billet time {
+    font-size: 96px;
+  }
+}

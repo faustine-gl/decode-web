@@ -1,12 +1,90 @@
-.corps {
-  max-width: 32rem;
-  margin: 0 auto;
-  padding: 2rem var(--pad-mobile) 3rem;
+.porte {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 760px;
+  background: var(--surface);
 }
 
-.lead {
-  margin: 0 0 1.5rem;
+.photo {
+  position: relative;
+  min-height: 320px;
+}
+
+.photo img {
+  object-fit: cover;
+}
+
+.gen {
+  position: absolute;
+  z-index: 1;
+  bottom: 16px;
+  left: 16px;
+  padding: 4px 9px;
+  border-radius: var(--radius-bande);
+  background: var(--bouton-fantome-hover);
+  color: var(--on-photo);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.form {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 48px var(--pad);
+  align-self: center;
+}
+
+.retour {
+  display: table;
+  margin-bottom: 18px;
+  border-bottom: 2px solid var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.form h1 {
+  margin-bottom: 20px;
+  font-size: 52px;
+  line-height: 1.05;
+}
+
+.titreCompte {
+  display: none;
+}
+
+.porte:has(#mode-creer:checked) .titreEntrer {
+  display: none;
+}
+
+.porte:has(#mode-creer:checked) .titreCompte {
+  display: inline;
+}
+
+.onglets {
+  display: flex;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.onglets input {
+  position: absolute;
+  opacity: 0;
+}
+
+.onglets label {
+  margin-right: 28px;
+  padding: 10px 0;
+  border-bottom: 3px solid transparent;
   color: var(--text-secondary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.onglets input:checked + label {
+  border-color: var(--accent);
+  color: var(--text);
 }
 
 .studio {
@@ -17,11 +95,15 @@
 .studio label {
   display: grid;
   gap: 0.35rem;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .studio input {
-  min-height: 44px;
-  padding: 0.5rem 0.75rem;
+  width: 100%;
+  height: 48px;
+  margin-top: 6px;
+  padding: 0 14px;
   border: 1px solid var(--border);
   border-radius: var(--radius-bouton);
   background: var(--surface);
@@ -29,8 +111,7 @@
 }
 
 .actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   gap: 0.5rem;
 }
 
@@ -39,7 +120,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
+  width: 100%;
+  min-height: 48px;
   padding: 0 1rem;
   border-radius: var(--radius-bouton);
   text-decoration: none;
@@ -57,9 +139,21 @@
   background: var(--accent-hover);
 }
 
+.inscrire {
+  display: none;
+}
+
+.porte:has(#mode-creer:checked) .entrer {
+  display: none;
+}
+
+.porte:has(#mode-creer:checked) .inscrire {
+  display: inline-flex;
+}
+
 .quiet {
   border: 1px solid var(--border);
-  background: var(--surface);
+  background: transparent;
   color: var(--text);
 }
 
@@ -74,9 +168,39 @@ button:disabled {
 
 .erreur {
   margin: 0;
-  color: var(--danger);
+  padding: 10px 14px;
+  border-left: 3px solid var(--text);
+  background: var(--bg);
+  color: var(--text);
 }
 
 .demo {
-  margin-top: 1rem;
+  margin-top: 16px;
+}
+
+.note {
+  margin: 10px 0 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .porte {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .photo {
+    order: 2;
+    height: 200px;
+    min-height: 0;
+  }
+
+  .form {
+    padding: 32px var(--pad-mobile);
+  }
+
+  .form h1 {
+    font-size: 38px;
+  }
 }

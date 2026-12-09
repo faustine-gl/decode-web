@@ -80,6 +80,39 @@ test("champs vides : se connecter est inactif, le compte démo reste proposé", 
   await expect(demo).toBeEnabled();
 });
 
+test("planning, salle et mes séances ont leur écran", async ({ page }) => {
+  await page.goto("/planning");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Le planning.");
+  await expect(page.getByRole("link", { name: "Course" })).toBeVisible();
+  await expect(page.getByTestId("etat")).toHaveText("Supabase est en pause. Les données ne sont pas disponibles.");
+  await page.goto("/planning?type=hybride&niveau=2");
+  await expect(page.getByRole("link", { name: "Hybride" })).toHaveAttribute("aria-current", "true");
+
+  await page.goto("/salle");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "labo");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Un couloir de lumière, douze tapis, et un plateau pour le reste.");
+  await expect(page.getByRole("heading", { name: "Inès" })).toBeVisible();
+  await expect(page.getByText("Image générée – fictive").first()).toBeVisible();
+
+  await page.goto("/mes-seances");
+  await expect(page).toHaveURL(/\/connexion\?suite=\/mes-seances$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Se connecter");
+});
+
+for (const chemin of ["/planning", "/salle", "/connexion"]) {
+  for (const largeur of [1280, 390]) {
+    test(`${chemin} ne dépasse pas à ${largeur}px`, async ({ page }) => {
+      await page.setViewportSize({ width: largeur, height: 800 });
+      const erreurs: string[] = [];
+      page.on("pageerror", (erreur) => erreurs.push(erreur.message));
+      await page.goto(chemin);
+      const deborde = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
+      expect(deborde).toBe(false);
+      expect(erreurs).toEqual([]);
+    });
+  }
+}
+
 test("une séance sans tapis n’est pas un lien", async ({ page }) => {
   await page.goto("/");
   const libelles = page.getByTestId("reservation-bientot");

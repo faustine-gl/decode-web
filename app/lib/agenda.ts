@@ -1,5 +1,5 @@
 import { creerClient } from "./supabase";
-import { cleJour } from "./dates";
+import { ajouterJours, cleJour } from "./dates";
 
 export type TypeSeance = "course" | "hybride" | "renfo";
 
@@ -98,10 +98,12 @@ export async function lireAgenda(): Promise<Agenda> {
   const parId = new Map((dispos.data as Dispo[]).map((ligne) => [ligne.seance_id, ligne]));
   const liste = (seances.data as Ligne[]).map((ligne) => vue(ligne, parId.get(ligne.id))).filter((item): item is SeanceVue => item !== null);
   const prochaine = liste.find((item) => item.avecTapis) ?? null;
-  const fin = new Date();
-  fin.setDate(fin.getDate() + 7);
-  const limite = cleJour(fin.toISOString());
-  const semaine = liste.filter((item) => cleJour(item.debut) <= limite);
+  const aujourdhui = cleJour(new Date().toISOString());
+  const limite = ajouterJours(aujourdhui, 6);
+  const semaine = liste.filter((item) => {
+    const cle = cleJour(item.debut);
+    return cle >= aujourdhui && cle <= limite;
+  });
   return { etat: "ok", prochaine, seances: semaine };
 }
 
@@ -118,6 +120,40 @@ export async function lireSeance(id: string): Promise<{ etat: "ok"; seance: Sean
   const dispo = await supabase.from("disponibilites").select("seance_id, prises, tapis_pris").eq("seance_id", id).maybeSingle();
   if (dispo.error) return pause(dispo.error) ? { etat: "pause" } : { etat: "erreur" };
   return { etat: "ok", seance: vue(seance.data as Ligne, (dispo.data as Dispo | null) ?? undefined) };
+}
+
+export type ReservationVue = {
+  id: string;
+  tapis: number | null;
+  paireEssai: boolean;
+  seance: SeanceVue;
+};
+
+export async function lireReservations(): Promise<{ etat: "ok"; lignes: ReservationVue[] } | { etat: "pause" } | { etat: "erreur" }> {
+  const supabase = await creerClient();
+  if (!supabase) return { etat: "pause" };
+  const lignes = await supabase
+    .from("reservations")
+    .select("id, tapis, paire_essai, statut, seances(id, titre, type, debut, duree_min, niveau, capacite, avec_tapis, coachs(prenom))")
+    .eq("statut", "confirmee");
+  if (lignes.error) return pause(lignes.error) ? { etat: "pause" } : { etat: "erreur" };
+  const maintenant = new Date().toISOString();
+  const vues = (lignes.data as {
+    id: string;
+    tapis: number | null;
+    paire_essai: boolean;
+    seances: Ligne | Ligne[] | null;
+  }[])
+    .map((ligne) => {
+      const seance = Array.isArray(ligne.seances) ? ligne.seances[0] : ligne.seances;
+      if (!seance || seance.debut < maintenant) return null;
+      const vueSeance = vue(seance, undefined);
+      if (!vueSeance) return null;
+      return { id: ligne.id, tapis: ligne.tapis, paireEssai: ligne.paire_essai, seance: vueSeance };
+    })
+    .filter((item): item is ReservationVue => item !== null)
+    .sort((a, b) => a.seance.debut.localeCompare(b.seance.debut));
+  return { etat: "ok", lignes: vues };
 }
 
 export async function dejaReservee(seanceId: string): Promise<boolean | null> {

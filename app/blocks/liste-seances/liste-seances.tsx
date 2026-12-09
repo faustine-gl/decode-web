@@ -4,6 +4,7 @@ import styles from "./liste-seances.module.css";
 export type LigneSeance = {
   id: string;
   heure: string;
+  prefixe?: string;
   titre: string;
   detail: string;
   type: string;
@@ -11,6 +12,8 @@ export type LigneSeance = {
   places: string;
   href: string | null;
   bientot: string | null;
+  annulerId?: string | null;
+  annulerLibelle?: string;
   complet: boolean;
   reserver: string;
   completLibelle: string;
@@ -23,19 +26,32 @@ export type GroupeSeances = {
   lignes: LigneSeance[];
 };
 
-export function ListeSeances({ groupes, variant = "grande" }: { groupes: GroupeSeances[]; variant?: "grande" | "dense" }) {
+export function ListeSeances({
+  groupes,
+  variant = "grande",
+  annuler,
+}: {
+  groupes: GroupeSeances[];
+  variant?: "grande" | "dense";
+  annuler?: (formData: FormData) => Promise<void>;
+}) {
   return (
     <div data-variant={variant}>
       {groupes.map((groupe) => (
         <div className={styles.jour} key={groupe.id}>
-          <h3>
-            {groupe.titre}
-            <span>{groupe.date}</span>
-          </h3>
+          {groupe.titre ? (
+            <h3>
+              {groupe.titre}
+              {groupe.date ? <span>{groupe.date}</span> : null}
+            </h3>
+          ) : null}
           <ul className={styles.seances}>
             {groupe.lignes.map((ligne) => (
               <li className={ligne.complet ? `${styles.ligne} ${styles.complet}` : styles.ligne} key={ligne.id}>
-                <time className={styles.heure}>{ligne.heure}</time>
+                <time className={styles.heure}>
+                  {ligne.prefixe ? <small>{ligne.prefixe}</small> : null}
+                  {ligne.heure}
+                </time>
                 <div className={styles.titre}>
                   <b>{ligne.titre}</b>
                   <span>{ligne.detail}</span>
@@ -48,7 +64,14 @@ export function ListeSeances({ groupes, variant = "grande" }: { groupes: GroupeS
                   <span>{`niveau\u00a0${ligne.niveau}`}</span>
                 </div>
                 <span className={styles.places}>{ligne.places}</span>
-                {ligne.complet ? (
+                {ligne.annulerId && annuler ? (
+                  <form action={annuler}>
+                    <input type="hidden" name="reservation" value={ligne.annulerId} />
+                    <button className={styles.bouton} type="submit" data-testid="annuler">
+                      {ligne.annulerLibelle}
+                    </button>
+                  </form>
+                ) : ligne.complet ? (
                   <span className={styles.inactif} aria-disabled="true">
                     {ligne.completLibelle}
                   </span>
