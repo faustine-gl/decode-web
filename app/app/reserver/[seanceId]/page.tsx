@@ -82,7 +82,6 @@ export default async function Reserver({
       </div>
       <div className={styles.photo}>
         <Image src="/photos/hero-reservation-course.jpg" alt={textes.reservation.photoAlt} fill sizes="100vw" />
-        <span className={styles.gen}>{textes.commun.imageFictive}</span>
       </div>
       {message ? <Etat message={message} /> : null}
       <form className={styles.duo} action={confirmer}>

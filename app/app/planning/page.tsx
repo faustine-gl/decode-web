@@ -2,9 +2,9 @@ import { BandeJours } from "@/blocks/bande-jours/bande-jours";
 import { Etat } from "@/blocks/etat/etat";
 import { FiltresLiens } from "@/blocks/filtres-liens/filtres-liens";
 import { ListeSeances, type GroupeSeances } from "@/blocks/liste-seances/liste-seances";
-import { TetePage } from "@/blocks/tete-page/tete-page";
+import { HeroPhoto } from "@/blocks/hero-photo/hero-photo";
 import { contenu } from "@/lib/content";
-import { ajouterJours, cleJour, jourLong, jourMini, numeroJour } from "@/lib/dates";
+import { ajouterJours, cleJour, heureParis, jourLong, jourMini, numeroJour } from "@/lib/dates";
 import { lireAgenda } from "@/lib/agenda";
 import { ligneDepuis } from "@/lib/ligne-seance";
 import { lireNiveauFiltre, lireTypeFiltre } from "@/lib/validation";
@@ -60,6 +60,8 @@ export default async function Planning({
     coach: textes.accueil.coach,
   };
 
+  const prochaine = agenda.etat === "ok" ? agenda.prochaine : null;
+  const libres = prochaine ? Math.max(prochaine.capacite - prochaine.prises, 0) : 0;
   const groupes = new Map<string, GroupeSeances>();
   for (const seance of seances) {
     const cle = cleJour(seance.debut);
@@ -78,10 +80,28 @@ export default async function Planning({
 
   return (
     <main>
-      <TetePage
-        kicker={textes.planning.plage.replace("{debut}", jourLong(isoMidi(aujourdhui))).replace("{fin}", jourLong(isoMidi(fin)))}
-        titre={textes.planning.titre}
-        photo={{ src: "/photos/hero-planning.jpg", alt: textes.planning.photoAlt, etiquette: textes.commun.imageFictive }}
+      <HeroPhoto
+        content={{
+          src: "/photos/hero-planning.jpg",
+          alt: textes.planning.photoAlt,
+          kicker: textes.planning.plage.replace("{debut}", jourLong(isoMidi(aujourdhui))).replace("{fin}", jourLong(isoMidi(fin))),
+          titre: textes.planning.titre,
+          sousTitre: textes.planning.intro,
+          primaire: null,
+          secondaire: null,
+          variant: "planning",
+          depart: prochaine
+            ? {
+                href: `/reserver/${prochaine.id}`,
+                libelle: textes.accueil.prochain,
+                date: jourLong(prochaine.debut),
+                heure: heureParis(prochaine.debut),
+                dateTime: prochaine.debut,
+                seance: prochaine.titre,
+                detail: `${textes.accueil.coach} ${prochaine.coach} · ${libres} ${libres === 1 ? textes.planning.tapisLibre : textes.planning.tapisLibres}`,
+              }
+            : null,
+        }}
       />
       <div className={styles.barre}>
         <BandeJours jours={jours} libelle={textes.planning.jours} />

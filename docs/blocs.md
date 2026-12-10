@@ -36,11 +36,11 @@ Composants sans contenu Club Ligne. Les textes, liens et données arrivent par l
 
 - Type : bandeau
 - Dossier : `app/blocks/hero-photo/`
-- Variantes : `accueil` (défaut) ou `salle` (photo plus basse). Départ optionnel. Second lien optionnel.
-- Props : `content` (photo, textes, deux liens, départ optionnel)
-- Jetons : `--bg`, `--on-photo`, `--on-photo-muted`, `--scrim-hero`, `--accent`, `--accent-hover`, `--on-accent`, `--bouton-fantome`, `--bouton-fantome-bord`, `--bouton-fantome-hover`, `--font-titre`, `--font-mono`, `--radius-bouton`, `--radius-bande`, `--pad`, `--pad-mobile`
-- États : départ absent (les sections suivantes portent l’état pause ou vide). Second lien absent sur la salle.
-- Écrans : accueil, salle
+- Variantes : `accueil` (défaut), `salle` (photo plus basse), `planning` (même composition, sans boutons, dégradé `--scrim-texte`). Départ optionnel. Liens optionnels.
+- Props : `content` (photo, textes, liens, départ optionnel)
+- Jetons : `--bg`, `--on-photo`, `--on-photo-muted`, `--scrim-hero`, `--scrim-texte`, `--accent`, `--accent-hover`, `--on-accent`, `--bouton-fantome`, `--bouton-fantome-bord`, `--bouton-fantome-hover`, `--font-titre`, `--font-mono`, `--radius-bouton`, `--pad`, `--pad-mobile`
+- États : départ absent (les sections suivantes portent l’état pause ou vide). Liens absents sur le planning. Un seul lien sur la salle.
+- Écrans : accueil, salle, planning
 
 ## plan-tapis
 
@@ -76,11 +76,11 @@ Composants sans contenu Club Ligne. Les textes, liens et données arrivent par l
 
 - Type : en-tête
 - Dossier : `app/blocks/tete-page/`
-- Variantes : avec ou sans photo. Avec photo : bandeau sur toute la largeur du contenu, ratio 21/9 (16/9 sur mobile), `object-fit: cover`.
-- Props : `kicker`, `titre`, `photo` (src, alt, étiquette) ou rien
+- Variantes : avec ou sans photo. Avec photo : bandeau au-dessus du titre, ratio 21/9 (16/9 sur mobile).
+- Props : `kicker`, `titre`, `photo` (src, alt) ou rien
 - Jetons : `--text`, `--text-secondary`, `--font-titre`, `--font-mono`, `--on-photo`, `--bouton-fantome-hover`, `--radius-bande`, `--pad`, `--pad-mobile`
 - États : un seul
-- Écrans : planning, mes séances
+- Écrans : mes séances
 
 ## bande-jours
 

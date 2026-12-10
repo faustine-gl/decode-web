@@ -40,19 +40,6 @@
   object-fit: cover;
 }
 
-.gen {
-  position: absolute;
-  z-index: 1;
-  bottom: 16px;
-  left: 16px;
-  padding: 4px 9px;
-  border-radius: var(--radius-bande);
-  background: var(--bouton-fantome-hover);
-  color: var(--on-photo);
-  font-family: var(--font-mono);
-  font-size: 10px;
-}
-
 .duo {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 336px;

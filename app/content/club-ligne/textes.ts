@@ -1,6 +1,5 @@
 export const textes = {
   commun: {
-    imageFictive: "Image générée – fictive",
     demoPaiement: "Démo : aucun paiement, club fictif.",
     pause: "Supabase est en pause. Les données ne sont pas disponibles.",
     erreur: "Les données n’ont pas pu être lues.",
@@ -103,6 +102,9 @@ export const textes = {
     vide: "Aucune séance avec ces filtres.",
     note: "Course : vous choisissez votre tapis. Hybride et renfo : vous réservez une place.",
     photoAlt: "Le studio de cours collectifs",
+    intro: "Course, hybride et renfo, jour par jour. Le planning est ouvert à tous, un compte sert à réserver.",
+    tapisLibre: "tapis libre",
+    tapisLibres: "tapis libres",
   },
   salle: {
     kicker: "La salle",

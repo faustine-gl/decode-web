@@ -25,19 +25,6 @@
   background: var(--scrim-hero);
 }
 
-.gen {
-  position: absolute;
-  z-index: 2;
-  top: 96px;
-  left: var(--pad);
-  padding: 4px 9px;
-  border-radius: var(--radius-bande);
-  background: var(--bouton-fantome-hover);
-  color: var(--on-photo);
-  font-family: var(--font-mono);
-  font-size: 10px;
-}
-
 .bas {
   position: absolute;
   z-index: 1;
@@ -164,15 +151,18 @@
   height: 720px;
 }
 
+.planning .scrim {
+  background: var(--scrim-texte);
+}
+
+.planning .kicker {
+  color: var(--on-photo);
+}
+
 @media (max-width: 768px) {
   .hero {
     height: auto;
     display: flex;
-  }
-
-  .gen {
-    top: 100px;
-    left: var(--pad-mobile);
   }
 
   .bas {
@@ -218,5 +208,13 @@
   .salle {
     height: 600px;
     display: block;
+  }
+
+  .planning .bas {
+    flex-direction: column;
+  }
+
+  .planning .heure {
+    font-size: 112px;
   }
 }

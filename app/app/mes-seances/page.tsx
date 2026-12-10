@@ -99,7 +99,7 @@ export default async function MesSeances({
       <TetePage
         kicker={jourLong(new Date().toISOString())}
         titre={`${textes.membre.bonjour} ${prenom}.`}
-        photo={{ src: "/photos/hero-accueil-membre.jpg", alt: textes.membre.photoAlt, etiquette: textes.commun.imageFictive }}
+        photo={{ src: "/photos/hero-accueil-membre.jpg", alt: textes.membre.photoAlt }}
       />
       {message ? <p className={styles.avis} role="status">{message}</p> : null}
       {reservations.etat !== "ok" ? (

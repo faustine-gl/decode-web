@@ -5,13 +5,12 @@ import styles from "./hero-photo.module.css";
 export type HeroContent = {
   src: string;
   alt: string;
-  etiquette: string;
   kicker: string;
   titre: string;
   sousTitre: string;
-  primaire: { href: string; label: string };
+  primaire: { href: string; label: string } | null;
   secondaire: { href: string; label: string } | null;
-  variant?: "accueil" | "salle";
+  variant?: "accueil" | "salle" | "planning";
   depart: null | {
     href: string;
     libelle: string;
@@ -24,28 +23,32 @@ export type HeroContent = {
 };
 
 export function HeroPhoto({ content }: { content: HeroContent }) {
+  const variante = content.variant === "salle" ? styles.salle : content.variant === "planning" ? styles.planning : "";
   return (
-    <section className={content.variant === "salle" ? `${styles.hero} ${styles.salle}` : styles.hero}>
+    <section className={variante ? `${styles.hero} ${variante}` : styles.hero}>
       <div className={styles.photo}>
         <Image src={content.src} alt={content.alt} fill priority sizes="100vw" />
         <div className={styles.scrim} />
-        <span className={styles.gen}>{content.etiquette}</span>
       </div>
       <div className={styles.bas}>
         <div className={styles.intro}>
           <div className={styles.kicker}>{content.kicker}</div>
           <h1>{content.titre}</h1>
           {content.sousTitre ? <p>{content.sousTitre}</p> : null}
-          <div className={styles.actions}>
-            <Link className={styles.primaire} href={content.primaire.href}>
-              {content.primaire.label}
-            </Link>
-            {content.secondaire ? (
-              <Link className={styles.fantome} href={content.secondaire.href}>
-                {content.secondaire.label}
-              </Link>
-            ) : null}
-          </div>
+          {content.primaire || content.secondaire ? (
+            <div className={styles.actions}>
+              {content.primaire ? (
+                <Link className={styles.primaire} href={content.primaire.href}>
+                  {content.primaire.label}
+                </Link>
+              ) : null}
+              {content.secondaire ? (
+                <Link className={styles.fantome} href={content.secondaire.href}>
+                  {content.secondaire.label}
+                </Link>
+              ) : null}
+            </div>
+          ) : null}
         </div>
         {content.depart ? (
           <Link className={styles.depart} href={content.depart.href}>
