@@ -76,7 +76,7 @@ Composants sans contenu Club Ligne. Les textes, liens et données arrivent par l
 
 - Type : en-tête
 - Dossier : `app/blocks/tete-page/`
-- Variantes : avec ou sans photo
+- Variantes : avec ou sans photo. Avec photo : bandeau sur toute la largeur du contenu, ratio 21/9 (16/9 sur mobile), `object-fit: cover`.
 - Props : `kicker`, `titre`, `photo` (src, alt, étiquette) ou rien
 - Jetons : `--text`, `--text-secondary`, `--font-titre`, `--font-mono`, `--on-photo`, `--bouton-fantome-hover`, `--radius-bande`, `--pad`, `--pad-mobile`
 - États : un seul

@@ -18,17 +18,23 @@
 
 .photo {
   position: relative;
-  height: 220px;
+  width: 100%;
+  aspect-ratio: 21 / 9;
   margin: 0 0 28px;
   overflow: hidden;
 }
 
 .photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
 }
 
 .photo span {
   position: absolute;
+  z-index: 1;
   bottom: 16px;
   left: 16px;
   padding: 4px 9px;
@@ -49,6 +55,6 @@
   }
 
   .photo {
-    height: 160px;
+    aspect-ratio: 16 / 9;
   }
 }
