@@ -13,7 +13,7 @@ export function FiltresLiens({ groupes }: { groupes: GroupeFiltres[] }) {
         <div className={styles.groupe} key={groupe.legende}>
           <span>{groupe.legende}</span>
           {groupe.liens.map((lien) => (
-            <Link key={lien.href + lien.label} href={lien.href} aria-current={lien.courant ? "true" : undefined}>
+            <Link key={lien.href + lien.label} href={lien.href} scroll={false} aria-current={lien.courant ? "true" : undefined}>
               {lien.label}
             </Link>
           ))}

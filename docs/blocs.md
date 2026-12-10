@@ -86,7 +86,7 @@ Composants sans contenu Club Ligne. Les textes, liens et données arrivent par l
 
 - Type : navigation
 - Dossier : `app/blocks/bande-jours/`
-- Variantes : aucune. Sept liens, le premier marqué `aria-current="date"`.
+- Variantes : aucune. Sept liens, le premier marqué `aria-current="date"`. Le clic ne déplace pas la page.
 - Props : `jours` (id, href, nom, numéro), `libelle`
 - Jetons : `--surface`, `--text`, `--bg`, `--border`, `--font-titre`, `--font-mono`
 - États : le jour courant est le premier
@@ -96,7 +96,7 @@ Composants sans contenu Club Ligne. Les textes, liens et données arrivent par l
 
 - Type : filtre
 - Dossier : `app/blocks/filtres-liens/`
-- Variantes : aucune. Liens, pas de script.
+- Variantes : aucune. Liens, pas de script. Le clic change l’adresse sans remonter la page (`scroll={false}`).
 - Props : `groupes` (légende, liens avec `courant`)
 - Jetons : `--surface`, `--text`, `--bg`, `--border`, `--text-secondary`, `--font-mono`, `--radius-pastille`
 - États : lien courant (`aria-current="true"`)
