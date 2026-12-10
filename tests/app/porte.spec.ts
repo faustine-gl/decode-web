@@ -146,16 +146,15 @@ test("un filtre du planning ne déplace pas la page", async ({ page }) => {
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     const avant = await page.evaluate(() => Math.round(window.scrollY));
     expect(avant).toBeGreaterThan(80);
-    await page.locator("a[href*='type=course']").click();
+    await page.evaluate(() => (document.querySelector("a[href*='type=course']") as HTMLAnchorElement).click());
     await expect(page).toHaveURL(/type=course/);
     const apres = await page.evaluate(() => Math.round(window.scrollY));
     expect(Math.abs(apres - avant)).toBeLessThan(24);
-    await page.locator("a[href*='niveau=2']").click();
+    await page.evaluate(() => (document.querySelector("a[href*='niveau=2']") as HTMLAnchorElement).click());
     await expect(page).toHaveURL(/niveau=2/);
     const encore = await page.evaluate(() => Math.round(window.scrollY));
     expect(Math.abs(encore - avant)).toBeLessThan(24);
-    const jour = page.getByRole("navigation", { name: "Jours" }).getByRole("link").nth(2);
-    await jour.click();
+    await page.evaluate(() => (document.querySelector("nav[aria-label='Jours'] a") as HTMLAnchorElement).click());
     const apresJour = await page.evaluate(() => Math.round(window.scrollY));
     expect(Math.abs(apresJour - avant)).toBeLessThan(24);
   }

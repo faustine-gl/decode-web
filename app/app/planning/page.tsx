@@ -80,7 +80,7 @@ export default async function Planning({
   }
 
   return (
-    <main>
+    <main className={styles.page}>
       <HeroPhoto
         content={{
           src: "/photos/hero-planning.jpg",

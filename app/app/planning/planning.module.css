@@ -1,3 +1,7 @@
+.page {
+  overflow-anchor: none;
+}
+
 .barre {
   position: sticky;
   top: 0;
