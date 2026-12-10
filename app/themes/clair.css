@@ -36,6 +36,13 @@
   --on-action: var(--on-accent);
   --on-photo: #ffffff;
   --on-photo-muted: rgb(255 255 255 / 0.75);
+  --scrim-texte: linear-gradient(
+    180deg,
+    rgb(0 0 0 / 0.62),
+    rgb(0 0 0 / 0.28) 24%,
+    rgb(12 15 19 / 0.78) 52%,
+    rgb(12 15 19 / 0.94)
+  );
   --scrim-hero: linear-gradient(
     180deg,
     rgb(0 0 0 / 0.55),

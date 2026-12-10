@@ -20,18 +20,6 @@
   object-fit: cover;
 }
 
-.photo span {
-  position: absolute;
-  bottom: 12px;
-  left: 12px;
-  padding: 4px 9px;
-  border-radius: var(--radius-bande);
-  background: var(--bouton-fantome-hover);
-  color: var(--on-photo);
-  font-family: var(--font-mono);
-  font-size: 10px;
-}
-
 .types ul {
   margin: 0;
   padding: 0;

@@ -22,7 +22,7 @@ test("la coque est en thème Labo, sans police distante", async ({ page }) => {
   await expect(page.getByTestId("etat")).toHaveCount(2);
   await expect(page.getByTestId("etat").first()).toHaveText("Supabase est en pause. Les données ne sont pas disponibles.");
   await expect(page.getByText("18:30")).toHaveCount(0);
-  await expect(page.getByText("Image générée – fictive")).toBeVisible();
+  await expect(page.getByText("Image générée – fictive")).toHaveCount(0);
   await expect(page.getByRole("navigation", { name: "Principale" })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Principale" }).getByRole("link", { name: "Planning", exact: true })).toBeVisible();
   await expect(page.getByText("Démo par Decode")).toBeVisible();
@@ -92,7 +92,8 @@ test("planning, salle et mes séances ont leur écran", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("data-theme", "labo");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Un couloir de lumière, douze tapis, et un plateau pour le reste.");
   await expect(page.getByRole("heading", { name: "Inès" })).toBeVisible();
-  await expect(page.getByText("Image générée – fictive").first()).toBeVisible();
+  await expect(page.getByText("Image générée – fictive")).toHaveCount(0);
+  await expect(page.getByText("Course, hybride et renfo, jour par jour. Le planning est ouvert à tous, un compte sert à réserver.")).toHaveCount(0);
 
   await page.goto("/mes-seances");
   await expect(page).toHaveURL(/\/connexion\?suite=\/mes-seances$/);
@@ -113,24 +114,27 @@ for (const chemin of ["/planning", "/salle", "/connexion"]) {
   }
 }
 
-test("la photo du planning suit la barre des jours", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
+test("le planning pose le texte sur la photo, derrière la navigation", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/planning");
-  const photo = await page.locator("main header img").boundingBox();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Le planning.");
+  await expect(page.getByText("Course, hybride et renfo, jour par jour. Le planning est ouvert à tous, un compte sert à réserver.")).toBeVisible();
+  await expect(page.getByText("Prochain départ")).toHaveCount(0);
+  await expect(page.getByText("Image générée – fictive")).toHaveCount(0);
+  const photo = await page.locator("main img").first().boundingBox();
   const jours = await page.getByRole("navigation", { name: "Jours" }).boundingBox();
+  const entete = await page.getByRole("banner").boundingBox();
   expect(photo).not.toBeNull();
   expect(jours).not.toBeNull();
-  expect(Math.abs(photo!.x - jours!.x)).toBeLessThan(2);
-  expect(Math.abs(photo!.width - jours!.width)).toBeLessThan(2);
-  expect(photo!.width / photo!.height).toBeGreaterThan(2.2);
-  expect(photo!.width / photo!.height).toBeLessThan(2.5);
-  await expect(page.getByText("Image générée – fictive").first()).toBeVisible();
+  expect(entete).not.toBeNull();
+  expect(photo!.x).toBeLessThan(2);
+  expect(Math.abs(photo!.width - 1280)).toBeLessThan(2);
+  expect(jours!.y).toBeGreaterThanOrEqual(photo!.y + photo!.height - 2);
+  expect(entete!.y).toBeLessThan(photo!.y + photo!.height);
 
-  await page.setViewportSize({ width: 390, height: 800 });
-  const mobile = await page.locator("main header img").boundingBox();
-  expect(mobile).not.toBeNull();
-  expect(mobile!.width / mobile!.height).toBeGreaterThan(1.6);
-  expect(mobile!.width / mobile!.height).toBeLessThan(1.95);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByText("un compte sert à réserver.")).toBeVisible();
   const deborde = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
   expect(deborde).toBe(false);
 });

@@ -5,7 +5,7 @@ export const site = {
   nom: "Club Ligne",
   marque: "LIGNE",
   themeParDefaut: "labo" as ThemeId,
-  enteteSurPhoto: ["/", "/salle"] as readonly string[],
+  enteteSurPhoto: ["/", "/salle", "/planning"] as readonly string[],
   themesParRoute: {
     "/": "labo",
     "/reserver": "labo",

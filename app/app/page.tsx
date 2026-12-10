@@ -68,7 +68,6 @@ export default async function Accueil() {
         content={{
           src: "/photos/hero-accueil.jpg",
           alt: textes.accueil.photoAlt,
-          etiquette: textes.commun.imageFictive,
           kicker: textes.accueil.kicker,
           titre: textes.accueil.titre,
           sousTitre: textes.accueil.sousTitre,

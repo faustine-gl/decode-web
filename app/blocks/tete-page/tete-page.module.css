@@ -32,19 +32,6 @@
   object-fit: cover;
 }
 
-.photo span {
-  position: absolute;
-  z-index: 1;
-  bottom: 16px;
-  left: 16px;
-  padding: 4px 9px;
-  border-radius: var(--radius-bande);
-  background: var(--bouton-fantome-hover);
-  color: var(--on-photo);
-  font-family: var(--font-mono);
-  font-size: 10px;
-}
-
 @media (max-width: 768px) {
   .tete {
     padding: 28px var(--pad-mobile) 20px;

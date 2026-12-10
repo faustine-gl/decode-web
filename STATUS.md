@@ -1,13 +1,13 @@
 # Statut
 
-Mis à jour le 10 décembre 2026.
+Mis à jour le 10 décembre 2026 (en-tête du planning).
 
 | | |
 | --- | --- |
 | Dépôt | `faustine-gl/decode-web` |
 | Étape BMAD | Construction des écrans validés. |
 | Lot en cours | Planning, salle, mes séances et connexion, brief `docs/brief-construction-lot1.md`. |
-| Dernière action | La photo du planning prend toute la largeur du contenu (ratio 21/9, 16/9 sur mobile). Les images en `fill` sont cadrées par la feuille de style, parce que la politique de sécurité retire les styles en ligne. Les migrations de `supabase/migrations/` sont appliquées sur le projet hébergé. |
+| Dernière action | L’en-tête du planning reprend le hero de l’accueil : photo derrière la navigation, période, titre et phrase à gauche, prochain départ à droite. L’étiquette « Image générée – fictive » est retirée de tout le site (décision du 10 décembre). Les migrations de `supabase/migrations/` sont appliquées sur le projet hébergé. |
 | Maquettes | `docs/maquettes/`, validées le 8 décembre 2026. Le voile est hors lot. |
 | V1 | 22 janvier 2027 |
 | Site | https://decode-vitrine.vercel.app |

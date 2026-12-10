@@ -37,7 +37,6 @@ export default async function Salle() {
         content={{
           src: "/photos/photo-recuperation.jpg",
           alt: textes.salle.photoAlt,
-          etiquette: textes.commun.imageFictive,
           kicker: textes.salle.kicker,
           titre: textes.salle.titre,
           sousTitre: "",
@@ -75,7 +74,7 @@ export default async function Salle() {
         </div>
         <CartesTypes
           content={{
-            photo: { src: "/photos/photo-seance-hybride.jpg", alt: textes.salle.photoPlateauAlt, etiquette: textes.commun.imageFictive },
+            photo: { src: "/photos/photo-seance-hybride.jpg", alt: textes.salle.photoPlateauAlt },
             cartes: textes.salle.cours,
           }}
         />

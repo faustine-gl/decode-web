@@ -16,7 +16,6 @@ export default async function Connexion({
     <main className={styles.porte}>
       <div className={styles.photo}>
         <Image src="/photos/hero-accueil.jpg" alt={textes.connexion.photoAlt} fill sizes="(max-width: 768px) 100vw, 50vw" />
-        <span className={styles.gen}>{textes.commun.imageFictive}</span>
       </div>
       <div className={styles.form}>
         <Link href="/salle" className={styles.retour} data-testid="retour-salle">
