@@ -6,7 +6,7 @@ export function TetePage({ kicker, titre, photo }: { kicker: string; titre: stri
     <header className={styles.tete}>
       {photo ? (
         <div className={styles.photo}>
-          <Image src={photo.src} alt={photo.alt} fill sizes="100vw" />
+          <Image src={photo.src} alt={photo.alt} fill priority sizes="(max-width: 768px) 100vw, 1200px" />
           <span>{photo.etiquette}</span>
         </div>
       ) : null}

@@ -113,6 +113,28 @@ for (const chemin of ["/planning", "/salle", "/connexion"]) {
   }
 }
 
+test("la photo du planning suit la barre des jours", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/planning");
+  const photo = await page.locator("main header img").boundingBox();
+  const jours = await page.getByRole("navigation", { name: "Jours" }).boundingBox();
+  expect(photo).not.toBeNull();
+  expect(jours).not.toBeNull();
+  expect(Math.abs(photo!.x - jours!.x)).toBeLessThan(2);
+  expect(Math.abs(photo!.width - jours!.width)).toBeLessThan(2);
+  expect(photo!.width / photo!.height).toBeGreaterThan(2.2);
+  expect(photo!.width / photo!.height).toBeLessThan(2.5);
+  await expect(page.getByText("Image générée – fictive").first()).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 800 });
+  const mobile = await page.locator("main header img").boundingBox();
+  expect(mobile).not.toBeNull();
+  expect(mobile!.width / mobile!.height).toBeGreaterThan(1.6);
+  expect(mobile!.width / mobile!.height).toBeLessThan(1.95);
+  const deborde = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
+  expect(deborde).toBe(false);
+});
+
 test("une séance sans tapis n’est pas un lien", async ({ page }) => {
   await page.goto("/");
   const libelles = page.getByTestId("reservation-bientot");
