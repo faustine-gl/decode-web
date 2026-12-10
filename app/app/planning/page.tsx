@@ -8,6 +8,7 @@ import { ajouterJours, cleJour, heureParis, jourLong, jourMini, numeroJour } fro
 import { lireAgenda } from "@/lib/agenda";
 import { ligneDepuis } from "@/lib/ligne-seance";
 import { lireNiveauFiltre, lireTypeFiltre } from "@/lib/validation";
+import { ListeStable } from "./liste-stable";
 import styles from "./planning.module.css";
 
 function isoMidi(cle: string) {
@@ -127,14 +128,16 @@ export default async function Planning({
         />
       </div>
       <div className={styles.liste}>
-        {agenda.etat !== "ok" ? (
-          <Etat message={agenda.etat === "pause" ? textes.commun.pause : textes.commun.erreur} />
-        ) : groupes.size === 0 ? (
-          <Etat message={textes.planning.vide} />
-        ) : (
-          <ListeSeances groupes={[...groupes.values()]} variant="dense" />
-        )}
-        <p className={styles.note}>{textes.planning.note}</p>
+        <ListeStable>
+          {agenda.etat !== "ok" ? (
+            <Etat message={agenda.etat === "pause" ? textes.commun.pause : textes.commun.erreur} />
+          ) : groupes.size === 0 ? (
+            <Etat message={textes.planning.vide} />
+          ) : (
+            <ListeSeances groupes={[...groupes.values()]} variant="dense" />
+          )}
+          <p className={styles.note}>{textes.planning.note}</p>
+        </ListeStable>
       </div>
     </main>
   );

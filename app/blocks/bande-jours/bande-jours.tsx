@@ -7,7 +7,7 @@ export function BandeJours({ jours, libelle }: { jours: JourLien[]; libelle: str
   return (
     <nav className={styles.jours} aria-label={libelle}>
       {jours.map((jour, index) => (
-        <Link key={jour.id} href={jour.href} aria-current={index === 0 ? "date" : undefined}>
+        <Link key={jour.id} href={jour.href} scroll={false} aria-current={index === 0 ? "date" : undefined}>
           {jour.nom}
           <b>{jour.numero}</b>
         </Link>

@@ -139,6 +139,28 @@ test("le planning pose le texte sur la photo, derrière la navigation", async ({
   expect(deborde).toBe(false);
 });
 
+test("un filtre du planning ne déplace pas la page", async ({ page }) => {
+  for (const largeur of [1280, 390]) {
+    await page.setViewportSize({ width: largeur, height: 800 });
+    await page.goto("/planning");
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    const avant = await page.evaluate(() => Math.round(window.scrollY));
+    expect(avant).toBeGreaterThan(80);
+    await page.locator("a[href*='type=course']").click();
+    await expect(page).toHaveURL(/type=course/);
+    const apres = await page.evaluate(() => Math.round(window.scrollY));
+    expect(Math.abs(apres - avant)).toBeLessThan(24);
+    await page.locator("a[href*='niveau=2']").click();
+    await expect(page).toHaveURL(/niveau=2/);
+    const encore = await page.evaluate(() => Math.round(window.scrollY));
+    expect(Math.abs(encore - avant)).toBeLessThan(24);
+    const jour = page.getByRole("navigation", { name: "Jours" }).getByRole("link").nth(2);
+    await jour.click();
+    const apresJour = await page.evaluate(() => Math.round(window.scrollY));
+    expect(Math.abs(apresJour - avant)).toBeLessThan(24);
+  }
+});
+
 test("une séance sans tapis n’est pas un lien", async ({ page }) => {
   await page.goto("/");
   const libelles = page.getByTestId("reservation-bientot");
