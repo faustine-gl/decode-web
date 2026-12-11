@@ -158,6 +158,8 @@ test("les fiches restent sous la barre fixe, en thème sombre", async ({ page })
     }
     await page.goto("/boutique");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "labo");
+    const vignette = await page.locator("[data-halo]").first().evaluate((el) => getComputedStyle(el, "::before").backgroundImage);
+    expect(vignette).toContain("radial-gradient");
     const enteteBoutique = page.getByTestId("entete");
     const barreBoutique = await enteteBoutique.boundingBox();
     const titreBoutique = await page.getByRole("heading", { level: 1 }).boundingBox();
@@ -199,8 +201,17 @@ test("depuis l’accueil, la fiche Appui reste sombre et dégagée", async ({ pa
     expect(photo!.height).toBeGreaterThan(largeur === 390 ? 300 : 500);
     await expect(scene).toHaveCSS("overflow", "hidden");
     await expect(scene).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    const halo = page.getByTestId("halo");
+    const haloAvant = await halo.evaluate((el) => ({
+      image: getComputedStyle(el).backgroundImage,
+      teinte: getComputedStyle(el).getPropertyValue("--halo").trim(),
+    }));
+    expect(haloAvant.image).toContain("radial-gradient");
+    expect(haloAvant.teinte).not.toBe("");
     await page.locator("label[for='coloris-appui-jaune-violet']").click();
     await expect(scene).toHaveAttribute("data-coloris", "appui-jaune-violet");
+    const haloApres = await page.getByTestId("halo").evaluate((el) => getComputedStyle(el).getPropertyValue("--halo").trim());
+    expect(haloApres).not.toBe(haloAvant.teinte);
     await expect(scene).toHaveAttribute("data-mouvement", "change");
     const actif = scene.locator("[data-etat='actif'][data-vue]");
     const transition = await actif.evaluate((el) => getComputedStyle(el).transitionProperty);

@@ -49,6 +49,7 @@ export default async function Boutique({ searchParams }: { searchParams: Promise
         prix: euros(modele.prixAchat),
         location: `${textes.boutique.location} ${euros(modele.prixLocation)}`,
         image: { src: `/photos/${coloris.fichier}`, alt: `${modele.nom}, coloris ${coloris.nom}` },
+        halo: `${modele.slug}-${coloris.id}`,
         pastilles: modele.coloris.map((item) => ({
           cle: `${modele.slug}-${item.id}`,
           nom: item.nom,

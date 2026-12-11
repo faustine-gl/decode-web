@@ -195,6 +195,7 @@ export function feuilleTeintes(): string {
     for (const coloris of modele.coloris) {
       const cle = `${modele.slug}-${coloris.id}`;
       regles.push(`[data-pastille="${cle}"]{--teinte:${coloris.teinte}}`);
+      regles.push(`[data-halo="${cle}"]{--halo:${coloris.teinte}}`);
       regles.push(`[data-fond="${cle}"]{--fond:${coloris.panneau}}`);
       regles.push(`body:has(#coloris-${cle}:checked){--panneau:${coloris.panneau}}`);
       regles.push(`body:not([data-scene-js]):has(#coloris-${cle}:checked) [data-nom="${cle}"]{opacity:.28}`);

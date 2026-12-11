@@ -20,8 +20,18 @@
   background: var(--bg);
 }
 
+.photo::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 12%;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--halo) 24%, transparent), transparent 72%);
+  pointer-events: none;
+}
+
 .photo img {
   position: absolute;
+  z-index: 1;
   inset: 12%;
   width: 76%;
   height: 76%;

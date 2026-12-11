@@ -74,9 +74,10 @@ export function SceneChaussure({ initial, coloris }: { initial: string; coloris:
       {coloris.map((item) => {
         const etat = etatDe(item.cle, courant, sortie);
         return (
-          <div key={item.cle} className={styles.paire} data-vue={item.cle} data-etat={etat} aria-hidden={etat !== "actif"}>
+          <div key={item.cle} className={styles.paire} data-vue={item.cle} data-halo={item.cle} data-etat={etat} aria-hidden={etat !== "actif"}>
+            <span className={styles.halo} data-testid={etat === "actif" ? "halo" : undefined} aria-hidden="true" />
             <div className={styles.cadre}>
-              <Image src={item.src} alt={etat === "actif" ? item.alt : ""} fill sizes="(max-width: 768px) 100vw, 520px" priority={item.cle === initial} />
+              <Image src={item.src} alt={etat === "actif" ? item.alt : ""} fill sizes="(max-width: 768px) 100vw, 60vw" priority={item.cle === initial} />
             </div>
           </div>
         );
