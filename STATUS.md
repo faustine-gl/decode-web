@@ -1,13 +1,13 @@
 # Statut
 
-Mis à jour le 11 décembre 2026 (accueil, formules, boutique, panier).
+Mis à jour le 11 décembre 2026 (accueil complet).
 
 | | |
 | --- | --- |
 | Dépôt | `faustine-gl/decode-web` |
 | Étape BMAD | Construction des écrans validés. |
 | Lot en cours | Accueil distinct du planning, formules, boutique, fiche et panier. Le voile reste hors lot. |
-| Dernière action | Correctif boutique : barre fixe lisible au-dessus des pages Clair, animation de coloris sur les fiches. L’accueil de la PR 36 est inchangé. |
+| Dernière action | L’accueil reprend les sections de la maquette du 11 décembre : hero, concept, plan de salle, paires, séances, coachs, formules, premier départ. Boutique et en-tête du planning inchangés. |
 | Maquettes | `docs/maquettes/`, validées le 8 décembre 2026. Le voile est hors lot. |
 | V1 | 22 janvier 2027 |
 | Site | https://decode-vitrine.vercel.app |
@@ -48,5 +48,5 @@ Archives :
 
 ## Prochaines étapes
 
-- Faustine : poser `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` dans Vercel quand la clé publique du projet existe. Relire les montants de démo si un chiffre doit bouger.
-- Agent : aucune, une fois ce correctif boutique relu. La fusion attend Faustine.
+- Faustine : relire l’accueil (ordinateur et téléphone) et poser `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` dans Vercel quand la clé publique existe.
+- Agent : aucune, tant que cette relecture ne demande pas de correction. La fusion attend Faustine.

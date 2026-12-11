@@ -11,18 +11,64 @@ test("l’accueil présente le club, pas le planning", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "labo");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Courez. Poussez. Tenez.");
-    await expect(page.getByRole("heading", { name: "La salle, et le concept." })).toBeVisible();
-    await expect(page.getByText("Essayer une paire pendant le cours reste une option")).toBeVisible();
+    await expect(page.getByRole("link", { name: "Découvrir le concept" })).toBeVisible();
+    const faits = page.getByTestId("faits-hero");
+    await expect(faits).toContainText("12");
+    await expect(faits).toContainText("tapis face aux fenêtres");
+    await expect(faits).toContainText("3 façons de s’entraîner · 3 coachs · 30 à 45 min");
+    await expect(page.getByRole("heading", { name: "Une séance, trois temps." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Vous réservez" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Le coach donne l’allure" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Vous essayez une paire, si vous voulez" })).toBeVisible();
+    await expect(page.getByTestId("plan-salle").getByRole("button", { name: "Fenêtres", exact: true })).toBeVisible();
+    await expect(page.getByTestId("plan-salle").getByRole("button", { name: "Studio", exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: /^Zone force/ })).toBeVisible();
+    await page.getByRole("button", { name: /^Zone force/ }).click();
+    await expect(page.getByTestId("plan-salle")).toContainText("barres, anneaux et banc");
+    await expect(page.getByRole("link", { name: "Visiter la salle →" })).toHaveAttribute("href", "/salle");
+    await expect(page.getByRole("link", { name: "Rase Fluo" })).toHaveAttribute("href", "/boutique/rase?coloris=fluo");
+    await expect(page.getByRole("link", { name: "Cadence Rose acide" })).toHaveAttribute("href", "/boutique/cadence?coloris=rose-acide");
+    await expect(page.getByRole("link", { name: "Appui Orange bleu" })).toHaveAttribute("href", "/boutique/appui?coloris=orange-bleu");
+    await expect(page.getByRole("link", { name: "Rase Menthe" })).toHaveAttribute("href", "/boutique/rase?coloris=menthe");
+    await expect(page.getByRole("link", { name: /Course/ })).toHaveAttribute("href", "/planning");
+    await expect(page.getByRole("heading", { name: "Inès", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Rafik", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Maëlle", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Séance d’essai" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Carte de séances" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Abonnement" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Voir les formules →" })).toHaveAttribute("href", "/formules");
+    await expect(page.getByRole("heading", { name: "Votre premier départ ?" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Le planning." })).toHaveCount(0);
     await expect(page.getByText("Choisissez votre tapis.")).toHaveCount(0);
     await expect(page.getByText("Prochain départ")).toHaveCount(0);
-    await expect(page.getByRole("link", { name: "Course" })).toHaveCount(0);
-    await expect(page.getByText("Image générée – fictive")).toHaveCount(0);
+    await expect(page.getByText("18:30")).toHaveCount(0);
+    await expect(page.getByText("Image générée")).toHaveCount(0);
     await expect(page.getByText("Voir ce qui vient de se passer")).toHaveCount(0);
     const entete = await page.getByTestId("entete").boundingBox();
     const titre = await page.getByRole("heading", { level: 1 }).boundingBox();
     expect(entete && titre).toBeTruthy();
     expect(titre!.y).toBeGreaterThanOrEqual(entete!.y + entete!.height - 1);
+    const coupe = await page.evaluate(() => {
+      const hors: string[] = [];
+      for (const el of document.querySelectorAll("h1, h2, h3, [data-testid='faits-hero']")) {
+        const rect = el.getBoundingClientRect();
+        let parent = el.parentElement;
+        while (parent && parent !== document.body) {
+          const style = getComputedStyle(parent);
+          if (style.overflowX !== "visible" || style.overflowY !== "visible") {
+            const box = parent.getBoundingClientRect();
+            if (rect.left < box.left - 1 || rect.right > box.right + 1 || rect.top < box.top - 1 || rect.bottom > box.bottom + 1) {
+              hors.push((el.textContent || "").trim().slice(0, 60));
+              break;
+            }
+          }
+          parent = parent.parentElement;
+        }
+      }
+      return hors;
+    });
+    expect(coupe).toEqual([]);
     await tient(page);
   }
 });

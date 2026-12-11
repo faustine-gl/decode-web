@@ -103,6 +103,36 @@
   background: var(--bouton-fantome-hover);
 }
 
+.faits {
+  width: 360px;
+  flex: none;
+}
+
+.faits b {
+  display: block;
+  font-family: var(--font-titre);
+  font-size: 140px;
+  font-weight: 700;
+  line-height: 0.85;
+  font-variant-numeric: tabular-nums;
+}
+
+.faits span {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-titre);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.faits p {
+  max-width: 28ch;
+  margin: 16px 0 0;
+  color: var(--on-photo-muted);
+  font-size: 16px;
+}
+
 .depart {
   display: block;
   width: 540px;
@@ -216,5 +246,25 @@
 
   .planning .heure {
     font-size: 112px;
+  }
+
+  .avecFaits {
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: calc(var(--entete-haut-mobile) + 28px);
+  }
+
+  .faits,
+  .faits p {
+    width: 100%;
+    max-width: none;
+  }
+
+  .faits b {
+    font-size: 96px;
+  }
+
+  .faits span {
+    font-size: 26px;
   }
 }
