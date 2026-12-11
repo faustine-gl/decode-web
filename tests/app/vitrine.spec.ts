@@ -11,6 +11,15 @@ test("l’accueil présente le club, pas le planning", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "labo");
     await expect(page).toHaveTitle("Club Allure");
+    const icones = await page.locator('link[rel="icon"]').evaluateAll((els) =>
+      els.map((el) => ({ href: el.getAttribute("href"), media: el.getAttribute("media") })),
+    );
+    expect(icones).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ href: expect.stringContaining("allure-clair.svg"), media: "(prefers-color-scheme: light)" }),
+        expect.objectContaining({ href: expect.stringContaining("allure-sombre.svg"), media: "(prefers-color-scheme: dark)" }),
+      ]),
+    );
     await expect(page.getByRole("link", { name: "ALLURE" })).toBeVisible();
     await expect(page.getByTestId("entete").locator("svg")).toBeVisible();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Courez. Poussez. Tenez.");

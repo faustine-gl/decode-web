@@ -39,7 +39,16 @@ const mono = JetBrains_Mono({
 
 export async function generateMetadata(): Promise<Metadata> {
   const { site } = contenu();
-  return { title: site.nom };
+  return {
+    title: site.nom,
+    icons: {
+      icon: [
+        { url: "/allure-clair.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
+        { url: "/allure-sombre.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
+      ],
+      apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+    },
+  };
 }
 
 function profil(email: string, comptes: Record<string, { prenom: string; initiale: string }>): SessionAffichee {
