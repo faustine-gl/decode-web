@@ -25,7 +25,7 @@ export type HeroContent = {
 export function HeroPhoto({ content }: { content: HeroContent }) {
   const variante = content.variant === "salle" ? styles.salle : content.variant === "planning" ? styles.planning : "";
   return (
-    <section className={variante ? `${styles.hero} ${variante}` : styles.hero}>
+    <section className={variante ? `${styles.hero} ${variante}` : styles.hero} data-testid={content.variant === "planning" ? "hero-planning" : undefined}>
       <div className={styles.photo}>
         <Image src={content.src} alt={content.alt} fill priority sizes="100vw" />
         <div className={styles.scrim} />

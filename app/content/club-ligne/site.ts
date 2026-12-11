@@ -13,6 +13,9 @@ export const site = {
     "/planning": "labo",
     "/salle": "labo",
     "/mes-seances": "labo",
+    "/formules": "clair",
+    "/boutique": "clair",
+    "/panier": "clair",
   } satisfies Record<string, ThemeId>,
   nav: [
     { href: "/planning", label: "Planning" },

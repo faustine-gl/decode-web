@@ -4,6 +4,8 @@ import { headers } from "next/headers";
 import { CoulissesSlot } from "@/blocks/coulisses/coulisses";
 import { Entete, type SessionAffichee } from "@/blocks/entete/entete";
 import { Pied } from "@/blocks/pied/pied";
+import { Teintes } from "@/blocks/teintes/teintes";
+import { comptePanier, lirePanier } from "@/lib/commerce/panier";
 import { contenu } from "@/lib/content";
 import { sortir } from "@/lib/actions";
 import { lireSession } from "@/lib/session";
@@ -47,19 +49,23 @@ function profil(email: string, comptes: Record<string, { prenom: string; initial
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const { site } = contenu();
+  const { site, textes } = contenu();
   const chemin = (await headers()).get("x-chemin") || "/";
   const theme = themePour(chemin, site.themesParRoute, site.themeParDefaut);
   const session = await lireSession();
+  const lignes = await lirePanier();
+  const compte = comptePanier(lignes);
 
   return (
     <html lang="fr" data-theme={theme} className={`${texte.variable} ${titre.variable} ${mono.variable}`}>
       <body>
+        <Teintes />
         <Entete
           chemin={chemin}
           session={session ? profil(session.email, site.comptesDemo) : null}
           deconnexion={sortir}
           variant={site.enteteSurPhoto.includes(chemin) ? "sur-photo" : "defaut"}
+          panier={compte > 0 ? { href: "/panier", label: `${textes.panier.lien} (${compte})` } : null}
           content={{
             marque: site.marque,
             accueil: "/",

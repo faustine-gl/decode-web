@@ -16,6 +16,13 @@
   line-height: 1.05;
 }
 
+.tete p {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 18px;
+}
+
 .photo {
   position: relative;
   width: 100%;

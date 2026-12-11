@@ -1,7 +1,17 @@
 import Image from "next/image";
 import styles from "./tete-page.module.css";
 
-export function TetePage({ kicker, titre, photo }: { kicker: string; titre: string; photo?: { src: string; alt: string } | null }) {
+export function TetePage({
+  kicker,
+  titre,
+  texte,
+  photo,
+}: {
+  kicker: string;
+  titre: string;
+  texte?: string;
+  photo?: { src: string; alt: string } | null;
+}) {
   return (
     <header className={styles.tete}>
       {photo ? (
@@ -11,6 +21,7 @@ export function TetePage({ kicker, titre, photo }: { kicker: string; titre: stri
       ) : null}
       <div className={styles.kicker}>{kicker}</div>
       <h1>{titre}</h1>
+      {texte ? <p>{texte}</p> : null}
     </header>
   );
 }

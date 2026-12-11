@@ -1,0 +1,112 @@
+.liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.liste li {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 1;
+  background: var(--bg);
+  border-radius: var(--radius);
+}
+
+.photo img {
+  position: absolute;
+  inset: 12%;
+  width: 76%;
+  height: 76%;
+  object-fit: contain;
+}
+
+.liste b {
+  font-family: var(--font-titre);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.liste p {
+  margin: 4px 0 0;
+  color: var(--text-secondary);
+}
+
+.prix {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.qte {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.qte button,
+.liste form button {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-bouton);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.qte button:disabled {
+  color: var(--text-secondary);
+  cursor: not-allowed;
+}
+
+.liste li > form button {
+  text-decoration: underline;
+  background: transparent;
+}
+
+.vide {
+  padding: 48px 0;
+}
+
+.vide h2 {
+  font-size: 36px;
+}
+
+.vide p {
+  color: var(--text-secondary);
+}
+
+.vide a {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  margin-top: 8px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-bouton);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.vide a:hover {
+  border-color: var(--text);
+}
+
+@media (max-width: 768px) {
+  .liste li {
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
+
+  .liste li > form {
+    grid-column: 2;
+  }
+}

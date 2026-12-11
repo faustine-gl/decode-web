@@ -1,0 +1,12 @@
+.corps {
+  display: grid;
+  gap: 28px;
+  padding: 8px var(--pad) 80px;
+}
+
+@media (max-width: 768px) {
+  .corps {
+    gap: 20px;
+    padding: 8px var(--pad-mobile) 56px;
+  }
+}

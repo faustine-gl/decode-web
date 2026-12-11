@@ -50,7 +50,7 @@ Composants sans contenu Club Ligne. Les textes, liens et données arrivent par l
 - Props : `content` (légendes de la salle, liste des tapis, numéro choisi, compte)
 - Jetons : `--surface`, `--text`, `--text-secondary`, `--border`, `--accent`, `--on-accent`, `--bouton-fantome-bord`, `--font-titre`, `--font-mono`, `--radius`, `--radius-tapis`, `--radius-tapis-mobile`, `--radius-ecran`, `--radius-bande`, `--radius-mini`, `--radius-pastille`
 - États : libre, pris, choisi (radio cochée), survol d’un libre. Le numéro choisi se recopie dans `[data-tapis-affiche]` sans script.
-- Écrans : accueil (prochaine course), plan de salle
+- Écrans : plan de salle
 
 ## liste-seances
 
@@ -60,7 +60,7 @@ Composants sans contenu Club Ligne. Les textes, liens et données arrivent par l
 - Props : `groupes` (jour, lignes : heure, titre, type, niveau, places, lien, libellé « bientôt », ou complet)
 - Jetons : `--text`, `--text-secondary`, `--border`, `--surface`, `--font-titre`, `--font-mono`, `--radius-bouton`
 - États : ligne de course réservable ; ligne complète (bouton inactif) ; séance sans tapis (`href` vide, libellé sans lien) ; annulation (`annulerId` et une action serveur). La liste vide est gérée par la page.
-- Écrans : accueil, planning, salle, mes séances
+- Écrans : planning, salle, mes séances
 
 ## recapitulatif
 
@@ -150,4 +150,64 @@ Composants sans contenu Club Ligne. Les textes, liens et données arrivent par l
 - Props : `message`
 - Jetons : hérités de la page (`--text`)
 - États : pause, erreur, vide, confirmation. `data-testid="etat"`.
-- Écrans : accueil, plan de salle, planning, salle, mes séances
+- Écrans : accueil, plan de salle, planning, salle, mes séances, boutique (aucun modèle)
+
+## cartes-formules
+
+- Type : liste
+- Dossier : `app/blocks/cartes-formules/`
+- Variantes : la première carte a le bouton plein, les autres un bouton secondaire
+- Props : `formules` (kicker, nom, prix déjà formaté, unité, texte, points, lien)
+- Jetons : `--surface`, `--text`, `--text-secondary`, `--border`, `--accent`, `--accent-hover`, `--on-accent`, `--font-titre`, `--font-mono`, `--radius`, `--radius-bouton`
+- États : un seul
+- Écrans : formules
+
+## faq
+
+- Type : liste
+- Dossier : `app/blocks/faq/`
+- Variantes : la première question est ouverte
+- Props : `titre`, `questions` (`q`, `r`)
+- Jetons : `--text`, `--text-secondary`, `--border`, `--font-titre`
+- États : ouvert, fermé
+- Écrans : formules
+
+## grille-produits
+
+- Type : grille
+- Dossier : `app/blocks/grille-produits/`
+- Variantes : aucune. L’état vide est le bloc `etat`.
+- Props : `cartes` (nom, prix, location, image, pastilles, liens), `vide`
+- Jetons : `--bg`, `--surface`, `--text`, `--text-secondary`, `--border`, `--accent`, `--accent-hover`, `--on-accent`, `--font-titre`, `--font-mono`, `--radius`, `--radius-bouton`, `--radius-pastille`. La pastille lit `--teinte`, posée par le catalogue.
+- États : grille, ou message vide
+- Écrans : boutique
+
+## fiche-produit
+
+- Type : fiche
+- Dossier : `app/blocks/fiche-produit/`
+- Variantes : avec ou sans bloc Personnaliser. Le bloc n’est montré que pour le coloris prévu par le catalogue (menthe).
+- Props : `content` (textes, coloris, pointures, prix, personnalisation), `action` (ajout au panier)
+- Jetons : `--bg`, `--surface`, `--text`, `--text-secondary`, `--border`, `--accent`, `--accent-hover`, `--on-accent`, `--on-photo`, `--danger`, `--font-titre`, `--font-mono`, `--radius`, `--radius-bouton`, `--radius-pastille`. Le panneau lit `--panneau`.
+- États : pointure disponible, pointure épuisée (radio inactive), coloris choisi, initiales cochées (le total affiché change), erreur de saisie ou de stock, barre d’actions en bas sur mobile
+- Écrans : fiche produit
+
+## panier-lignes
+
+- Type : liste
+- Dossier : `app/blocks/panier-lignes/`
+- Variantes : lignes, ou vide (`PanierVide`)
+- Props : `lignes`, actions quantité et retrait. Le vide a titre, texte et lien.
+- Jetons : `--bg`, `--surface`, `--text`, `--text-secondary`, `--border`, `--font-titre`, `--radius`, `--radius-bouton`
+- États : quantité 1 (moins inactif), quantité maximale (plus inactif), ligne retirée, panier vide
+- Écrans : panier
+
+## teintes
+
+- Type : style
+- Dossier : `app/blocks/teintes/`
+- Variantes : aucune
+- Props : aucune. La feuille vient du catalogue (teintes, panneaux, affichage du coloris choisi).
+- Jetons : aucun hex dans le composant
+- États : un seul
+- Écrans : le layout
