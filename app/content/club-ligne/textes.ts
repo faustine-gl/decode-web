@@ -50,7 +50,6 @@ export const textes = {
       "Essayer une paire pendant le cours reste une option, choisie sur la séance. Le cours se fait très bien sans.",
     conceptSalle: "Découvrir la salle",
     conceptFormules: "Voir les formules",
-    conceptBoutique: "Voir la boutique",
     prochaineKicker: "Ouvert à tous",
     prochaineTitre: "La prochaine séance.",
     prochaineTexte: "Le détail, jour par jour, est sur le planning. Un compte sert à réserver.",
