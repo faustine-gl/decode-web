@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import styles from "./hero-photo.module.css";
 
 export type HeroContent = {
@@ -20,6 +21,7 @@ export type HeroContent = {
     seance: string;
     detail: string;
   };
+  annonce?: { kicker: string; contenu: ReactNode } | null;
 };
 
 export function HeroPhoto({ content }: { content: HeroContent }) {
@@ -51,7 +53,7 @@ export function HeroPhoto({ content }: { content: HeroContent }) {
           ) : null}
         </div>
         {content.depart ? (
-          <Link className={styles.depart} href={content.depart.href}>
+          <Link className={styles.depart} href={content.depart.href} data-testid="prochain-depart">
             <div className={styles.kicker}>
               <span>{content.depart.libelle}</span>
               <span>{content.depart.date}</span>
@@ -64,6 +66,11 @@ export function HeroPhoto({ content }: { content: HeroContent }) {
               <span>{content.depart.detail}</span>
             </div>
           </Link>
+        ) : content.annonce ? (
+          <div className={styles.annonce} data-testid="prochain-depart">
+            <div className={styles.kicker}>{content.annonce.kicker}</div>
+            {content.annonce.contenu}
+          </div>
         ) : null}
       </div>
     </section>

@@ -5,17 +5,82 @@ async function tient(page: import("@playwright/test").Page) {
   expect(deborde).toBe(false);
 }
 
-test("l’accueil présente le club, pas le planning", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "labo");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Courez. Poussez. Tenez.");
-  await expect(page.getByRole("heading", { name: "La salle, et le concept." })).toBeVisible();
-  await expect(page.getByText("Essayer une paire pendant le cours reste une option")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Le planning." })).toHaveCount(0);
-  await expect(page.getByText("Choisissez votre tapis.")).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Course" })).toHaveCount(0);
-  await expect(page.getByText("Image générée – fictive")).toHaveCount(0);
-  await expect(page.getByText("Voir ce qui vient de se passer")).toHaveCount(0);
+test("l’accueil suit la maquette : hero, départ et plan", async ({ page }) => {
+  test.setTimeout(90_000);
+  for (const largeur of [1280, 390]) {
+    await page.setViewportSize({ width: largeur, height: largeur === 390 ? 844 : 900 });
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "labo");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Courez. Poussez. Tenez.");
+    await expect(page.getByTestId("prochain-depart")).toContainText("Prochain départ");
+    await expect(page.getByRole("heading", { name: "Choisissez votre tapis." })).toBeVisible();
+    await expect(page.locator("#plan input[name='tapis']")).toHaveCount(12);
+    await expect(page.getByText("Le choix du tapis ne concerne que les séances de course.")).toBeVisible();
+    const libres = page.locator("#plan input[name='tapis']:not(:disabled)");
+    expect(await libres.count()).toBeGreaterThan(1);
+    const radio = libres.nth(1);
+    const id = await radio.getAttribute("id");
+    await page.locator(`label[for="${id}"]`).click();
+    const valeur = String(await radio.getAttribute("value")).padStart(2, "0");
+    await expect(page.getByTestId("numero-tapis")).toHaveText([valeur, valeur]);
+    await expect(page.getByRole("heading", { name: "La salle, et le concept." })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Voir tout le planning →" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Voir la boutique" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Le planning." })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Course" })).toHaveCount(0);
+    await expect(page.getByText("Image générée – fictive")).toHaveCount(0);
+    await expect(page.getByText("Voir ce qui vient de se passer")).toHaveCount(0);
+    const entete = await page.getByTestId("entete").boundingBox();
+    const depart = await page.getByTestId("prochain-depart").boundingBox();
+    const titre = await page.getByRole("heading", { level: 1 }).boundingBox();
+    expect(entete && depart && titre).toBeTruthy();
+    expect(depart!.y).toBeGreaterThanOrEqual(entete!.y + entete!.height - 1);
+    expect(titre!.y).toBeGreaterThanOrEqual(entete!.y + entete!.height - 1);
+    const deborde = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
+    expect(deborde).toBe(false);
+  }
+});
+
+test("les fiches restent sous la barre fixe, en thème clair", async ({ page }) => {
+  test.setTimeout(120_000);
+  for (const largeur of [1440, 1280, 390]) {
+    await page.setViewportSize({ width: largeur, height: largeur === 390 ? 844 : 900 });
+    for (const slug of ["cadence", "rase"]) {
+      await page.goto(`/boutique/${slug}`);
+      await expect(page.locator("html")).toHaveAttribute("data-theme", "clair");
+      const fond = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+      expect(fond).toBe("rgb(245, 245, 245)");
+      const entete = page.getByTestId("entete");
+      await expect(entete).toHaveCSS("position", "fixed");
+      await expect(entete).toHaveCSS("background-color", "rgb(255, 255, 255)");
+      const barre = await entete.boundingBox();
+      const retour = await page.getByRole("link", { name: "Retour à la boutique" }).boundingBox();
+      const scene = await page.getByTestId("scene-chaussure").boundingBox();
+      expect(barre && retour && scene).toBeTruthy();
+      expect(retour!.y).toBeGreaterThanOrEqual(barre!.y + barre!.height - 1);
+      expect(scene!.y).toBeGreaterThanOrEqual(barre!.y + barre!.height - 1);
+      const suivant = slug === "rase" ? "coloris-rase-braise" : "coloris-cadence-vert-cyan";
+      await page.locator(`label[for="${suivant}"]`).click();
+      await expect(page.getByTestId("scene-chaussure")).toHaveAttribute("data-coloris", suivant.replace("coloris-", ""));
+      await expect(page.getByTestId("scene-chaussure")).toHaveAttribute("data-mouvement", "change");
+      await expect(page.getByTestId("sheen")).toBeVisible();
+      const transition = await page
+        .getByTestId("scene-chaussure")
+        .locator("[data-etat='actif'][data-vue]")
+        .evaluate((el) => getComputedStyle(el).transitionProperty);
+      expect(transition).toContain("transform");
+    }
+    for (const chemin of ["/boutique", "/formules", "/panier"]) {
+      await page.goto(chemin);
+      await expect(page.locator("html")).toHaveAttribute("data-theme", "clair");
+      const entete = page.getByTestId("entete");
+      const barre = await entete.boundingBox();
+      const titre = await page.getByRole("heading", { level: 1 }).boundingBox();
+      expect(barre && titre).toBeTruthy();
+      expect(titre!.y).toBeGreaterThanOrEqual(barre!.y + barre!.height - 1);
+      await expect(entete).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    }
+  }
 });
 
 test("l’en-tête du planning reste sombre, sur la photo", async ({ page }) => {

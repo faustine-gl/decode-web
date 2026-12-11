@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SceneChaussure } from "./scene-chaussure";
 import styles from "./fiche-produit.module.css";
 
 type Option = { id: string; nom: string; src: string };
@@ -52,28 +53,15 @@ export function FicheProduit({
   return (
     <form className={styles.fiche} action={action}>
       <input type="hidden" name="slug" value={content.slug} />
-      <div className={styles.panneau}>
-        <div className={styles.mot} aria-hidden="true">
-          {content.coloris.map((coloris) => (
-            <span key={coloris.cle} data-nom={coloris.cle}>
-              {coloris.nom}
-            </span>
-          ))}
-        </div>
-        <div className={styles.cadre}>
-          {content.coloris.map((coloris) => (
-            <Image
-              key={coloris.cle}
-              src={coloris.src}
-              alt={coloris.alt}
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              priority={coloris.choisi}
-              data-vue={coloris.cle}
-            />
-          ))}
-        </div>
-      </div>
+      <SceneChaussure
+        initial={content.coloris.find((coloris) => coloris.choisi)?.cle ?? content.coloris[0]?.cle ?? ""}
+        coloris={content.coloris.map((coloris) => ({
+          cle: coloris.cle,
+          nom: coloris.nom,
+          src: coloris.src,
+          alt: coloris.alt,
+        }))}
+      />
       <div className={styles.info}>
         <Link className={styles.retour} href={content.retour.href}>
           {content.retour.label}

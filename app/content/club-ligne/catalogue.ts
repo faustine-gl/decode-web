@@ -179,8 +179,9 @@ export function stockDe(pointure: number): number {
 export function feuilleTeintes(): string {
   const perso = `${personnaliser.slug}-${personnaliser.coloris}`;
   const regles: string[] = [
-    "[data-nom]{display:none}",
-    "[data-vue]{display:none}",
+    "[data-nom]{opacity:0}",
+    "[data-vue]{opacity:0}",
+    "[data-fond]{opacity:0}",
     '[data-prix="perso"]{display:none}',
     "[data-perso]{display:none}",
     '[data-talon="avec"]{display:none}',
@@ -194,9 +195,11 @@ export function feuilleTeintes(): string {
     for (const coloris of modele.coloris) {
       const cle = `${modele.slug}-${coloris.id}`;
       regles.push(`[data-pastille="${cle}"]{--teinte:${coloris.teinte}}`);
+      regles.push(`[data-fond="${cle}"]{--fond:${coloris.panneau}}`);
       regles.push(`body:has(#coloris-${cle}:checked){--panneau:${coloris.panneau}}`);
-      regles.push(`body:has(#coloris-${cle}:checked) [data-nom="${cle}"]{display:inline}`);
-      regles.push(`body:has(#coloris-${cle}:checked) [data-vue="${cle}"]{display:block}`);
+      regles.push(`body:not([data-scene-js]):has(#coloris-${cle}:checked) [data-nom="${cle}"]{opacity:.28}`);
+      regles.push(`body:not([data-scene-js]):has(#coloris-${cle}:checked) [data-vue="${cle}"]{opacity:1}`);
+      regles.push(`body:not([data-scene-js]):has(#coloris-${cle}:checked) [data-fond="${cle}"]{opacity:1}`);
     }
   }
   for (const pointure of catalogue.pointures) {

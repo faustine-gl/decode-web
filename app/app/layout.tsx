@@ -52,6 +52,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const { site, textes } = contenu();
   const chemin = (await headers()).get("x-chemin") || "/";
   const theme = themePour(chemin, site.themesParRoute, site.themeParDefaut);
+  const surPhoto = site.enteteSurPhoto.includes(chemin);
   const session = await lireSession();
   const lignes = await lirePanier();
   const compte = comptePanier(lignes);
@@ -64,7 +65,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           chemin={chemin}
           session={session ? profil(session.email, site.comptesDemo) : null}
           deconnexion={sortir}
-          variant={site.enteteSurPhoto.includes(chemin) ? "sur-photo" : "defaut"}
+          variant={surPhoto ? "sur-photo" : "defaut"}
           panier={compte > 0 ? { href: "/panier", label: `${textes.panier.lien} (${compte})` } : null}
           content={{
             marque: site.marque,
@@ -76,7 +77,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             deconnexion: site.deconnexion,
           }}
         />
-        {children}
+        <div className={surPhoto ? undefined : "sous-entete"}>{children}</div>
         <Pied content={{ marque: site.marque, ligne: site.pied.ligne, signature: site.pied.signature }} />
         <CoulissesSlot actif={process.env.NEXT_PUBLIC_COULISSES === "1"} />
       </body>

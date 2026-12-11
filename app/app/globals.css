@@ -36,6 +36,14 @@ body {
   min-height: 100vh;
 }
 
+html {
+  scroll-padding-top: var(--entete-haut);
+}
+
+.sous-entete {
+  padding-top: var(--entete-haut);
+}
+
 h1,
 h2 {
   font-family: var(--font-titre);
@@ -61,6 +69,16 @@ button {
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: var(--entete-haut-mobile);
+  }
+
+  .sous-entete {
+    padding-top: var(--entete-haut-mobile);
+  }
 }
 
 .page {

@@ -7,7 +7,7 @@ Mis à jour le 11 décembre 2026 (accueil, formules, boutique, panier).
 | Dépôt | `faustine-gl/decode-web` |
 | Étape BMAD | Construction des écrans validés. |
 | Lot en cours | Accueil distinct du planning, formules, boutique, fiche et panier. Le voile reste hors lot. |
-| Dernière action | L’accueil présente la salle et le concept, en Labo. L’en-tête du planning reste sombre, photo pleine largeur, sans remonter au filtre. Formules, boutique, fiche et panier sont en Clair. Les prix de démo sont dans `app/content/club-ligne/catalogue.ts` et `formules.ts`. |
+| Dernière action | Correctif vitrine : barre fixe lisible au-dessus des pages Clair, animation de coloris sur les fiches, accueil réaligné sur la maquette (hero, prochain départ, plan de 12 tapis) sans recopier le planning. |
 | Maquettes | `docs/maquettes/`, validées le 8 décembre 2026. Le voile est hors lot. |
 | V1 | 22 janvier 2027 |
 | Site | https://decode-vitrine.vercel.app |
@@ -49,4 +49,4 @@ Archives :
 ## Prochaines étapes
 
 - Faustine : poser `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` dans Vercel quand la clé publique du projet existe. Relire les montants de démo si un chiffre doit bouger.
-- Agent : aucune, une fois cette vitrine relue.
+- Agent : aucune, une fois ce correctif relu. La fusion attend Faustine.
