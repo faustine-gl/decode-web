@@ -56,4 +56,6 @@
   --bouton-fantome-hover: color-mix(in srgb, var(--on-photo) 18%, transparent);
   --pad: 56px;
   --pad-mobile: 16px;
+  --entete-haut: 96px;
+  --entete-haut-mobile: 132px;
 }

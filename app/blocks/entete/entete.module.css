@@ -99,6 +99,16 @@
   text-decoration: underline;
 }
 
+.fixe {
+  position: fixed;
+  z-index: 30;
+  top: 0;
+  right: 0;
+  left: 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
 .surPhoto {
   position: absolute;
   z-index: 3;
@@ -124,9 +134,11 @@
 
   .nav {
     order: 3;
+    flex-wrap: nowrap;
     justify-content: space-between;
     gap: 8px;
     width: 100%;
+    overflow-x: auto;
     font-size: 14px;
     white-space: nowrap;
   }

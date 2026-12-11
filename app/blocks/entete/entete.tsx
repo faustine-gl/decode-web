@@ -35,7 +35,10 @@ function courant(chemin: string, href: string) {
 
 export function Entete({ content, chemin, session, deconnexion, variant = "defaut", panier = null }: Props) {
   return (
-    <header className={cn(styles.top, variant === "sur-photo" && styles.surPhoto)}>
+    <header
+      className={cn(styles.top, variant === "sur-photo" ? styles.surPhoto : styles.fixe)}
+      data-testid="entete"
+    >
       <Link href={content.accueil} className={styles.logo}>
         {content.marque}
       </Link>
