@@ -43,9 +43,10 @@ test("les initiales n’ajoutent 15 € qu’à l’achat menthe", () => {
   assert.equal(personnaliser.coloris, "menthe");
 });
 
-test("formules, boutique et panier sont en Clair", () => {
+test("la boutique est en Labo, formules et panier en Clair", () => {
   assert.equal(themePour("/formules", site.themesParRoute, site.themeParDefaut), "clair");
-  assert.equal(themePour("/boutique/rase", site.themesParRoute, site.themeParDefaut), "clair");
+  assert.equal(themePour("/boutique", site.themesParRoute, site.themeParDefaut), "labo");
+  assert.equal(themePour("/boutique/rase", site.themesParRoute, site.themeParDefaut), "labo");
   assert.equal(themePour("/panier", site.themesParRoute, site.themeParDefaut), "clair");
   assert.equal(themePour("/", site.themesParRoute, site.themeParDefaut), "labo");
   assert.equal(themePour("/planning", site.themesParRoute, site.themeParDefaut), "labo");

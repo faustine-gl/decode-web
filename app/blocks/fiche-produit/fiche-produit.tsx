@@ -176,25 +176,33 @@ export function FicheProduit({
           <section>
             <h2>{content.essayer}</h2>
             <p>{content.rendre}</p>
+            <div className={styles.actions}>
+              {content.pointures
+                .filter((pointure) => !pointure.epuisee)
+                .map((pointure) => (
+                  <span key={pointure.valeur} data-pointure={pointure.valeur}>
+                    <button type="submit" name="mode" value="location">
+                      {content.louer} {pointure.valeur}
+                    </button>
+                  </span>
+                ))}
+            </div>
           </section>
           <section>
             <h2>{content.garder}</h2>
             <p>{content.paiement}</p>
+            <div className={styles.actions}>
+              {content.pointures
+                .filter((pointure) => !pointure.epuisee)
+                .map((pointure) => (
+                  <span key={pointure.valeur} data-pointure={pointure.valeur}>
+                    <button type="submit" name="mode" value="achat">
+                      {content.acheter} {pointure.valeur}
+                    </button>
+                  </span>
+                ))}
+            </div>
           </section>
-          <div className={styles.actions}>
-            {content.pointures
-              .filter((pointure) => !pointure.epuisee)
-              .map((pointure) => (
-                <span key={pointure.valeur} data-pointure={pointure.valeur}>
-                  <button type="submit" name="mode" value="location">
-                    {content.louer} {pointure.valeur}
-                  </button>
-                  <button type="submit" name="mode" value="achat">
-                    {content.acheter} {pointure.valeur}
-                  </button>
-                </span>
-              ))}
-          </div>
         </div>
       </div>
     </form>

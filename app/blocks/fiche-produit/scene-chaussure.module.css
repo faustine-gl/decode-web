@@ -1,12 +1,9 @@
 .scene {
   position: relative;
-  width: min(100%, 520px);
-  aspect-ratio: 4 / 3;
-  justify-self: center;
+  width: 100%;
+  min-height: calc(100vh - var(--entete-haut) - 48px);
   overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
+  background: transparent;
 }
 
 .paire {
@@ -33,7 +30,7 @@
 
 .cadre {
   position: absolute;
-  inset: 4% 2%;
+  inset: 0;
 }
 
 .cadre img {
@@ -42,7 +39,7 @@
 
 @media (max-width: 768px) {
   .scene {
-    width: 100%;
+    min-height: 92vw;
   }
 }
 

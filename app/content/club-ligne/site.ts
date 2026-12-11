@@ -14,7 +14,7 @@ export const site = {
     "/salle": "labo",
     "/mes-seances": "labo",
     "/formules": "clair",
-    "/boutique": "clair",
+    "/boutique": "labo",
     "/panier": "clair",
   } satisfies Record<string, ThemeId>,
   nav: [

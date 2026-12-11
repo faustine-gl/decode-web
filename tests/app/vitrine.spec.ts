@@ -125,27 +125,29 @@ test("le plan n’allume qu’une zone à la fois", async ({ page }) => {
   }
 });
 
-test("les fiches restent sous la barre fixe, en thème clair", async ({ page }) => {
+test("les fiches restent sous la barre fixe, en thème sombre", async ({ page }) => {
   test.setTimeout(120_000);
   for (const largeur of [1440, 1280, 390]) {
     await page.setViewportSize({ width: largeur, height: largeur === 390 ? 844 : 900 });
     for (const slug of ["cadence", "rase"]) {
       await page.goto(`/boutique/${slug}`);
-      await expect(page.locator("html")).toHaveAttribute("data-theme", "clair");
+      await expect(page.locator("html")).toHaveAttribute("data-theme", "labo");
       const fond = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-      expect(fond).toBe("rgb(245, 245, 245)");
+      expect(fond).toBe("rgb(12, 15, 19)");
       const entete = page.getByTestId("entete");
       await expect(entete).toHaveCSS("position", "fixed");
-      await expect(entete).toHaveCSS("background-color", "rgb(255, 255, 255)");
+      await expect(entete).toHaveCSS("background-color", "rgb(21, 26, 33)");
+      await expect(entete).toHaveCSS("color", "rgb(232, 237, 242)");
       const barre = await entete.boundingBox();
       const retour = await page.getByRole("link", { name: "Retour à la boutique" }).boundingBox();
       const sceneBoite = await page.getByTestId("scene-chaussure").boundingBox();
       expect(barre && retour && sceneBoite).toBeTruthy();
       expect(retour!.y).toBeGreaterThanOrEqual(barre!.y + barre!.height - 1);
       expect(sceneBoite!.y).toBeGreaterThanOrEqual(barre!.y + barre!.height - 1);
+      expect(sceneBoite!.height).toBeGreaterThan(largeur === 390 ? 300 : 500);
       const scene = page.getByTestId("scene-chaussure");
       await expect(scene).toHaveCSS("overflow", "hidden");
-      await expect(scene).toHaveCSS("background-color", "rgb(255, 255, 255)");
+      await expect(scene).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
       const suivant = slug === "rase" ? "coloris-rase-braise" : "coloris-cadence-vert-cyan";
       await page.locator(`label[for="${suivant}"]`).click();
       await expect(scene).toHaveAttribute("data-coloris", suivant.replace("coloris-", ""));
@@ -154,7 +156,15 @@ test("les fiches restent sous la barre fixe, en thème clair", async ({ page }) 
       const transition = await scene.locator("[data-etat='actif'][data-vue]").evaluate((el) => getComputedStyle(el).transitionProperty);
       expect(transition).toContain("transform");
     }
-    for (const chemin of ["/boutique", "/formules", "/panier"]) {
+    await page.goto("/boutique");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "labo");
+    const enteteBoutique = page.getByTestId("entete");
+    const barreBoutique = await enteteBoutique.boundingBox();
+    const titreBoutique = await page.getByRole("heading", { level: 1 }).boundingBox();
+    expect(barreBoutique && titreBoutique).toBeTruthy();
+    expect(titreBoutique!.y).toBeGreaterThanOrEqual(barreBoutique!.y + barreBoutique!.height - 1);
+    await expect(enteteBoutique).toHaveCSS("background-color", "rgb(21, 26, 33)");
+    for (const chemin of ["/formules", "/panier"]) {
       await page.goto(chemin);
       await expect(page.locator("html")).toHaveAttribute("data-theme", "clair");
       const entete = page.getByTestId("entete");
@@ -167,18 +177,18 @@ test("les fiches restent sous la barre fixe, en thème clair", async ({ page }) 
   }
 });
 
-test("depuis l’accueil, la fiche Appui reste claire et dégagée", async ({ page }) => {
+test("depuis l’accueil, la fiche Appui reste sombre et dégagée", async ({ page }) => {
   for (const largeur of [1440, 390]) {
     await page.setViewportSize({ width: largeur, height: largeur === 390 ? 844 : 900 });
     await page.goto("/");
     await page.getByRole("link", { name: "Appui Orange bleu" }).click();
     await expect(page).toHaveURL(/\/boutique\/appui\?coloris=orange-bleu/);
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "clair");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "labo");
     const fond = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    expect(fond).toBe("rgb(245, 245, 245)");
+    expect(fond).toBe("rgb(12, 15, 19)");
     const entete = page.getByTestId("entete");
     await expect(entete).toHaveCSS("position", "fixed");
-    await expect(entete).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await expect(entete).toHaveCSS("background-color", "rgb(21, 26, 33)");
     const barre = await entete.boundingBox();
     const retour = await page.getByRole("link", { name: "Retour à la boutique" }).boundingBox();
     const scene = page.getByTestId("scene-chaussure");
@@ -186,8 +196,9 @@ test("depuis l’accueil, la fiche Appui reste claire et dégagée", async ({ pa
     expect(barre && retour && photo).toBeTruthy();
     expect(retour!.y).toBeGreaterThanOrEqual(barre!.y + barre!.height - 1);
     expect(photo!.y).toBeGreaterThanOrEqual(barre!.y + barre!.height - 1);
+    expect(photo!.height).toBeGreaterThan(largeur === 390 ? 300 : 500);
     await expect(scene).toHaveCSS("overflow", "hidden");
-    await expect(scene).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await expect(scene).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     await page.locator("label[for='coloris-appui-jaune-violet']").click();
     await expect(scene).toHaveAttribute("data-coloris", "appui-jaune-violet");
     await expect(scene).toHaveAttribute("data-mouvement", "change");
@@ -232,7 +243,7 @@ test("formules, boutique, rase menthe et panier", async ({ page }) => {
     await tient(page);
 
     await page.goto("/boutique");
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "clair");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "labo");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Essayez en courant, achetez ensuite.");
     await expect(page.getByRole("heading", { name: "Rase" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Socle" })).toBeVisible();
@@ -246,7 +257,7 @@ test("formules, boutique, rase menthe et panier", async ({ page }) => {
     await expect(page.getByText("Aucun modèle avec ces filtres.")).toBeVisible();
 
     await page.goto("/boutique/rase");
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "clair");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "labo");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Rase");
     await expect(page.locator("#coloris-rase-menthe")).toBeChecked();
     await expect(page.locator("#coloris-rase-cobalt")).not.toBeChecked();
