@@ -1,7 +1,7 @@
-import { catalogue, coachs, seancesTypes, site, textes } from "@/content/club-ligne";
+import { catalogue, coachs, formules, seancesTypes, site, textes } from "@/content/club-ligne";
 
 const marques = {
-  "club-ligne": { site, coachs, seancesTypes, catalogue, textes },
+  "club-ligne": { site, coachs, seancesTypes, catalogue, formules, textes },
 } as const;
 
 export type Marque = (typeof marques)["club-ligne"];

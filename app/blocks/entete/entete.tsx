@@ -26,13 +26,14 @@ type Props = {
   session: SessionAffichee | null;
   deconnexion: () => Promise<void>;
   variant?: "defaut" | "sur-photo";
+  panier?: { href: string; label: string } | null;
 };
 
 function courant(chemin: string, href: string) {
   return chemin === href || (href !== "/" && chemin.startsWith(`${href}/`));
 }
 
-export function Entete({ content, chemin, session, deconnexion, variant = "defaut" }: Props) {
+export function Entete({ content, chemin, session, deconnexion, variant = "defaut", panier = null }: Props) {
   return (
     <header className={cn(styles.top, variant === "sur-photo" && styles.surPhoto)}>
       <Link href={content.accueil} className={styles.logo}>
@@ -54,6 +55,11 @@ export function Entete({ content, chemin, session, deconnexion, variant = "defau
           </Link>
         )}
       </nav>
+      {panier ? (
+        <Link href={panier.href} className={styles.panier} data-testid="panier">
+          {panier.label}
+        </Link>
+      ) : null}
       {session ? (
         <span className={styles.session}>
           <span className={styles.avatar} aria-hidden="true">

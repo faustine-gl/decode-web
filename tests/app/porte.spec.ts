@@ -19,8 +19,8 @@ test("la coque est en thème Labo, sans police distante", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("data-theme", "labo");
   await expect(page.locator("html")).toHaveAttribute("lang", "fr");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Courez. Poussez. Tenez.");
-  await expect(page.getByTestId("etat")).toHaveCount(2);
-  await expect(page.getByTestId("etat").first()).toHaveText("Supabase est en pause. Les données ne sont pas disponibles.");
+  await expect(page.getByTestId("etat")).toHaveCount(1);
+  await expect(page.getByTestId("etat")).toHaveText("Supabase est en pause. Les données ne sont pas disponibles.");
   await expect(page.getByText("18:30")).toHaveCount(0);
   await expect(page.getByText("Image générée – fictive")).toHaveCount(0);
   await expect(page.getByRole("navigation", { name: "Principale" })).toBeVisible();

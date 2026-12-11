@@ -1,0 +1,36 @@
+/** Prix de démo des formules. Un montant = une ligne. */
+export const formules = [
+  {
+    id: "essai",
+    kicker: "Pour découvrir",
+    nom: "Séance d’essai",
+    prix: 12,
+    unite: "la séance",
+    texte: "Une séance, pour voir la salle et les coachs.",
+    points: ["Une séance au choix", "Tous les types de cours", "Sans engagement"],
+    href: "/planning",
+    action: "Choisir ma séance",
+  },
+  {
+    id: "carte",
+    kicker: "À votre rythme",
+    nom: "Carte de séances",
+    prix: 100,
+    unite: "10 séances",
+    texte: "Un lot de séances à utiliser quand vous voulez.",
+    points: ["Une séance décomptée par réservation", "Annulation : la séance revient", "Pas de jour imposé"],
+    href: "/planning",
+    action: "Voir le planning",
+  },
+  {
+    id: "abonnement",
+    kicker: "Chaque semaine",
+    nom: "Abonnement",
+    prix: 79,
+    unite: "par mois",
+    texte: "Pour venir régulièrement, sans compter.",
+    points: ["Réservations au fil des semaines", "Annuler ou déplacer en ligne", "Tous les types de cours"],
+    href: "/planning",
+    action: "Voir le planning",
+  },
+] as const;

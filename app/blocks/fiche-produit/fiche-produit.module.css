@@ -1,0 +1,368 @@
+.fiche {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 40px;
+  align-items: start;
+  padding: 28px var(--pad) 80px;
+}
+
+.panneau {
+  position: relative;
+  min-height: 520px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--panneau, var(--surface));
+  color: var(--on-photo);
+}
+
+.mot {
+  position: absolute;
+  right: 24px;
+  bottom: 8px;
+  left: 24px;
+  font-family: var(--font-titre);
+  font-size: 92px;
+  font-weight: 700;
+  line-height: 0.85;
+  text-transform: uppercase;
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.cadre {
+  position: absolute;
+  inset: 10% 8% 18%;
+}
+
+.cadre img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.info h1 {
+  margin: 8px 0 12px;
+  font-size: 56px;
+}
+
+.kicker,
+.retour {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.retour {
+  display: inline-block;
+  margin-bottom: 18px;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: none;
+}
+
+.texte,
+.location {
+  max-width: 46ch;
+  margin: 0 0 12px;
+  color: var(--text-secondary);
+}
+
+.prix {
+  margin: 8px 0;
+  font-family: var(--font-titre);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.erreur {
+  color: var(--danger);
+}
+
+.choix,
+.pointures,
+.perso fieldset {
+  margin: 22px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.choix legend,
+.pointures legend,
+.perso legend {
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.choix span,
+.perso fieldset span {
+  display: inline-flex;
+  margin: 0 8px 8px 0;
+}
+
+.choix input,
+.pointures input,
+.perso fieldset input {
+  position: absolute;
+  opacity: 0;
+}
+
+.choix label,
+.perso fieldset label {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pastille);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.choix i {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-pastille);
+  background: var(--teinte);
+}
+
+.choix input:checked + label,
+.pointures input:checked + label,
+.perso fieldset input:checked + label,
+.broderie:has(input:checked) {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.pointures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pointures legend {
+  grid-column: 1 / -1;
+}
+
+.pointures label {
+  display: grid;
+  justify-items: center;
+  padding: 10px 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.pointures b {
+  font-family: var(--font-titre);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.pointures label span {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.pointures input:disabled + label {
+  border-style: dashed;
+  color: var(--text-secondary);
+  cursor: not-allowed;
+}
+
+.pointures input:disabled + label b {
+  text-decoration: line-through;
+}
+
+.perso {
+  margin-top: 28px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.perso summary {
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.corps {
+  padding-top: 12px;
+}
+
+.apercu {
+  position: relative;
+  max-width: 520px;
+  margin: 12px 0 16px;
+}
+
+.apercu img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.calque {
+  position: absolute;
+  inset: 0;
+  transition: opacity 150ms;
+}
+
+.talon {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.talon img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.broderie {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.broderie small {
+  color: var(--text-secondary);
+}
+
+.detail {
+  color: var(--text-secondary);
+}
+
+.lettres {
+  display: grid;
+  gap: 6px;
+  max-width: 160px;
+  font-weight: 600;
+}
+
+.lettres input {
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-bouton);
+  background: var(--surface);
+  text-transform: uppercase;
+}
+
+.achat {
+  margin-top: 28px;
+}
+
+.achat h2 {
+  margin: 0 0 4px;
+  font-size: 26px;
+}
+
+.achat section p {
+  margin: 0 0 16px;
+  color: var(--text-secondary);
+}
+
+.actions {
+  position: sticky;
+  bottom: 0;
+  padding: 12px 0 8px;
+  background: var(--bg);
+}
+
+.actions span {
+  gap: 8px;
+}
+
+.actions button {
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: var(--radius-bouton);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.actions button[value="location"] {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.actions button[value="location"]:hover {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+
+.actions button[value="achat"] {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.actions button[value="achat"]:hover {
+  border-color: var(--text);
+}
+
+@media (min-width: 769px) {
+  .perso summary {
+    display: none;
+  }
+
+  .perso:not([open]) > .corps {
+    display: block;
+  }
+}
+
+@media (max-width: 768px) {
+  .fiche {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 12px var(--pad-mobile) 32px;
+  }
+
+  .panneau {
+    min-height: 320px;
+  }
+
+  .mot {
+    font-size: 64px;
+  }
+
+  .info h1 {
+    font-size: 40px;
+  }
+
+  .prix {
+    font-size: 40px;
+  }
+
+  .actions {
+    gap: 8px;
+  }
+
+  .actions span {
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .actions button {
+    width: 100%;
+  }
+}

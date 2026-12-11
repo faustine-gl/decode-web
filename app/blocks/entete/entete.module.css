@@ -60,6 +60,17 @@
   background: var(--accent-hover);
 }
 
+.panier {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.panier:hover {
+  text-decoration: underline;
+}
+
 .session {
   display: flex;
   align-items: center;
