@@ -1,3 +1,19 @@
+.entete {
+  max-width: 640px;
+  padding: 64px var(--pad) 28px;
+}
+
+.entete h1 {
+  margin: 0 0 16px;
+  font-size: 64px;
+}
+
+.entete p {
+  margin: 0;
+  font-size: 18px;
+  color: var(--text-secondary);
+}
+
 .corps {
   padding: 8px var(--pad) 80px;
 }
@@ -36,8 +52,6 @@
   color: var(--text-secondary);
   font-family: var(--font-mono);
   font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 .option h2 {
@@ -52,6 +66,14 @@
 }
 
 @media (max-width: 768px) {
+  .entete {
+    padding: 36px var(--pad-mobile) 12px;
+  }
+
+  .entete h1 {
+    font-size: 40px;
+  }
+
   .corps {
     padding: 8px var(--pad-mobile) 56px;
   }

@@ -8,7 +8,7 @@ export type Coloris = {
   fichier: string;
   /** Pastille. Le hex reste ici, jamais dans un composant. */
   teinte: string;
-  /** Fond du panneau fiche, opposé au coloris, assez sombre pour un texte clair. */
+  /** Fond du panneau fiche : teinte foncée du coloris affiché. */
   panneau: string;
   famille: Famille;
 };
@@ -32,14 +32,14 @@ export type Modele = {
  * Les cinq autres achats tiennent entre 109 € et 159 €.
  */
 const rase: readonly Coloris[] = [
-  { id: "menthe", nom: "Menthe", fichier: "rase-menthe.webp", teinte: "#7FE3C4", panneau: "#8A2456", famille: "menthe" },
-  { id: "braise", nom: "Braise", fichier: "rase-braise.webp", teinte: "#E25A2A", panneau: "#1D5A9E", famille: "orange" },
-  { id: "nuit", nom: "Nuit", fichier: "rase-nuit.webp", teinte: "#2A3140", panneau: "#151B86", famille: "nuit" },
-  { id: "fluo", nom: "Fluo", fichier: "rase-fluo.webp", teinte: "#D6FF3F", panneau: "#3A0A22", famille: "jaune" },
-  { id: "rose", nom: "Rose", fichier: "rase-rose.webp", teinte: "#FF4FA3", panneau: "#0A2246", famille: "rose" },
-  { id: "orange", nom: "Orange", fichier: "rase-orange.webp", teinte: "#FF6A10", panneau: "#3A1450", famille: "orange" },
-  { id: "violet", nom: "Violet", fichier: "rase-violet.webp", teinte: "#7A2BFF", panneau: "#5A1E08", famille: "violet" },
-  { id: "cobalt", nom: "Cobalt", fichier: "rase-cobalt.webp", teinte: "#2F5BFF", panneau: "#B8501E", famille: "bleu" },
+  { id: "menthe", nom: "Menthe", fichier: "rase-menthe.webp", teinte: "#7FE3C4", panneau: "#355B53", famille: "menthe" },
+  { id: "braise", nom: "Braise", fichier: "rase-braise.webp", teinte: "#E25A2A", panneau: "#592A1B", famille: "orange" },
+  { id: "nuit", nom: "Nuit", fichier: "rase-nuit.webp", teinte: "#2A3140", panneau: "#171B23", famille: "nuit" },
+  { id: "fluo", nom: "Fluo", fichier: "rase-fluo.webp", teinte: "#D6FF3F", panneau: "#556523", famille: "jaune" },
+  { id: "rose", nom: "Rose", fichier: "rase-rose.webp", teinte: "#FF4FA3", panneau: "#632647", famille: "rose" },
+  { id: "orange", nom: "Orange", fichier: "rase-orange.webp", teinte: "#FF6A10", panneau: "#633012", famille: "orange" },
+  { id: "violet", nom: "Violet", fichier: "rase-violet.webp", teinte: "#7A2BFF", panneau: "#341968", famille: "violet" },
+  { id: "cobalt", nom: "Cobalt", fichier: "rase-cobalt.webp", teinte: "#2F5BFF", panneau: "#192A68", famille: "bleu" },
 ];
 
 export const catalogue = {
@@ -52,7 +52,7 @@ export const catalogue = {
     {
       slug: "rase",
       nom: "Rase",
-      accroche: "Course · légère",
+      accroche: "Course, légère",
       texte: "Légère, pour les séances rapides sur tapis.",
       prixAchat: 129,
       prixLocation: 12,
@@ -63,81 +63,81 @@ export const catalogue = {
     {
       slug: "cadence",
       nom: "Cadence",
-      accroche: "Course · amorti",
+      accroche: "Course, amorti",
       texte: "Amorti maximal, semelle épaisse.",
       prixAchat: 119,
       prixLocation: 9,
       prixInitiales: 0,
       usages: ["course"],
       coloris: [
-        { id: "rose-acide", nom: "Rose acide", fichier: "cadence-rose-acide.webp", teinte: "#FF2E95", panneau: "#0A2246", famille: "rose" },
-        { id: "vert-cyan", nom: "Vert cyan", fichier: "cadence-vert-cyan.webp", teinte: "#1EE0C0", panneau: "#3A0A22", famille: "vert" },
-        { id: "bleu-rose", nom: "Bleu rose", fichier: "cadence-bleu-rose.webp", teinte: "#6B8CFF", panneau: "#5A1E08", famille: "bleu" },
-        { id: "violet-orange", nom: "Violet orange", fichier: "cadence-violet-orange.webp", teinte: "#C44BFF", panneau: "#1D5A9E", famille: "violet" },
+        { id: "rose-acide", nom: "Rose acide", fichier: "cadence-rose-acide.webp", teinte: "#FF2E95", panneau: "#631A42", famille: "rose" },
+        { id: "vert-cyan", nom: "Vert cyan", fichier: "cadence-vert-cyan.webp", teinte: "#1EE0C0", panneau: "#125A51", famille: "vert" },
+        { id: "bleu-rose", nom: "Bleu rose", fichier: "cadence-bleu-rose.webp", teinte: "#6B8CFF", panneau: "#2E3C68", famille: "bleu" },
+        { id: "violet-orange", nom: "Violet orange", fichier: "cadence-violet-orange.webp", teinte: "#C44BFF", panneau: "#4E2568", famille: "violet" },
       ],
     },
     {
       slug: "relance",
       nom: "Relance",
-      accroche: "Course · fractionné",
+      accroche: "Course, fractionné",
       texte: "Basse et fine, pour le fractionné.",
       prixAchat: 149,
       prixLocation: 11,
       prixInitiales: 0,
       usages: ["course"],
       coloris: [
-        { id: "jaune-violet", nom: "Jaune violet", fichier: "relance-jaune-violet.webp", teinte: "#E8FF2A", panneau: "#3A0A22", famille: "jaune" },
-        { id: "vert-magenta", nom: "Vert magenta", fichier: "relance-vert-magenta.webp", teinte: "#3DDC97", panneau: "#5A1E08", famille: "vert" },
-        { id: "cyan-orange", nom: "Cyan orange", fichier: "relance-cyan-orange.webp", teinte: "#22D3EE", panneau: "#5A1E08", famille: "bleu" },
-        { id: "rose-vert", nom: "Rose vert", fichier: "relance-rose-vert.webp", teinte: "#FF4FA3", panneau: "#0A2246", famille: "rose" },
+        { id: "jaune-violet", nom: "Jaune violet", fichier: "relance-jaune-violet.webp", teinte: "#E8FF2A", panneau: "#5B651B", famille: "jaune" },
+        { id: "vert-magenta", nom: "Vert magenta", fichier: "relance-vert-magenta.webp", teinte: "#3DDC97", panneau: "#1E5943", famille: "vert" },
+        { id: "cyan-orange", nom: "Cyan orange", fichier: "relance-cyan-orange.webp", teinte: "#22D3EE", panneau: "#145662", famille: "bleu" },
+        { id: "rose-vert", nom: "Rose vert", fichier: "relance-rose-vert.webp", teinte: "#FF4FA3", panneau: "#632647", famille: "rose" },
       ],
     },
     {
       slug: "appui",
       nom: "Appui",
-      accroche: "Hybride · stable",
+      accroche: "Hybride, stable",
       texte: "Stable, avec une sangle, pour l’hybride.",
       prixAchat: 139,
       prixLocation: 10,
       prixInitiales: 0,
       usages: ["hybride"],
       coloris: [
-        { id: "orange-bleu", nom: "Orange bleu", fichier: "appui-orange-bleu.webp", teinte: "#FF6A10", panneau: "#0A2246", famille: "orange" },
-        { id: "jaune-violet", nom: "Jaune violet", fichier: "appui-jaune-violet.webp", teinte: "#E8FF2A", panneau: "#3A0A22", famille: "jaune" },
-        { id: "vert-rose", nom: "Vert rose", fichier: "appui-vert-rose.webp", teinte: "#3DDC97", panneau: "#8A2456", famille: "vert" },
-        { id: "rose-vert", nom: "Rose vert", fichier: "appui-rose-vert.webp", teinte: "#FF4FA3", panneau: "#0A2246", famille: "rose" },
+        { id: "orange-bleu", nom: "Orange bleu", fichier: "appui-orange-bleu.webp", teinte: "#FF6A10", panneau: "#633012", famille: "orange" },
+        { id: "jaune-violet", nom: "Jaune violet", fichier: "appui-jaune-violet.webp", teinte: "#E8FF2A", panneau: "#5B651B", famille: "jaune" },
+        { id: "vert-rose", nom: "Vert rose", fichier: "appui-vert-rose.webp", teinte: "#3DDC97", panneau: "#1E5943", famille: "vert" },
+        { id: "rose-vert", nom: "Rose vert", fichier: "appui-rose-vert.webp", teinte: "#FF4FA3", panneau: "#632647", famille: "rose" },
       ],
     },
     {
       slug: "virage",
       nom: "Virage",
-      accroche: "Hybride · polyvalente",
+      accroche: "Hybride, polyvalente",
       texte: "Polyvalente, cage contrastée.",
       prixAchat: 159,
       prixLocation: 10,
       prixInitiales: 0,
       usages: ["hybride"],
       coloris: [
-        { id: "vert-rose", nom: "Vert rose", fichier: "virage-vert-rose.webp", teinte: "#3DDC97", panneau: "#8A2456", famille: "vert" },
-        { id: "violet-vert", nom: "Violet vert", fichier: "virage-violet-vert.webp", teinte: "#7A2BFF", panneau: "#0A2246", famille: "violet" },
-        { id: "rose-bleu", nom: "Rose bleu", fichier: "virage-rose-bleu.webp", teinte: "#FF4FA3", panneau: "#0A2246", famille: "rose" },
-        { id: "orange-violet", nom: "Orange violet", fichier: "virage-orange-violet.webp", teinte: "#FF6A10", panneau: "#3A1450", famille: "orange" },
+        { id: "vert-rose", nom: "Vert rose", fichier: "virage-vert-rose.webp", teinte: "#3DDC97", panneau: "#1E5943", famille: "vert" },
+        { id: "violet-vert", nom: "Violet vert", fichier: "virage-violet-vert.webp", teinte: "#7A2BFF", panneau: "#341968", famille: "violet" },
+        { id: "rose-bleu", nom: "Rose bleu", fichier: "virage-rose-bleu.webp", teinte: "#FF4FA3", panneau: "#632647", famille: "rose" },
+        { id: "orange-violet", nom: "Orange violet", fichier: "virage-orange-violet.webp", teinte: "#FF6A10", panneau: "#633012", famille: "orange" },
       ],
     },
     {
       slug: "socle",
       nom: "Socle",
-      accroche: "Renfo · semelle plate",
+      accroche: "Renfo, semelle plate",
       texte: "Semelle plate, pour le renfo.",
       prixAchat: 109,
       prixLocation: 8,
       prixInitiales: 0,
       usages: ["renfo"],
       coloris: [
-        { id: "violet-orange", nom: "Violet orange", fichier: "socle-violet-orange.webp", teinte: "#C44BFF", panneau: "#5A1E08", famille: "violet" },
-        { id: "magenta-jaune", nom: "Magenta jaune", fichier: "socle-magenta-jaune.webp", teinte: "#FF2E95", panneau: "#3A0A22", famille: "rose" },
-        { id: "jaune-turquoise", nom: "Jaune turquoise", fichier: "socle-jaune-turquoise.webp", teinte: "#E8FF2A", panneau: "#0A2246", famille: "jaune" },
-        { id: "bleu-rose", nom: "Bleu rose", fichier: "socle-bleu-rose.webp", teinte: "#6B8CFF", panneau: "#8A2456", famille: "bleu" },
+        { id: "violet-orange", nom: "Violet orange", fichier: "socle-violet-orange.webp", teinte: "#C44BFF", panneau: "#4E2568", famille: "violet" },
+        { id: "magenta-jaune", nom: "Magenta jaune", fichier: "socle-magenta-jaune.webp", teinte: "#FF2E95", panneau: "#631A42", famille: "rose" },
+        { id: "jaune-turquoise", nom: "Jaune turquoise", fichier: "socle-jaune-turquoise.webp", teinte: "#E8FF2A", panneau: "#5B651B", famille: "jaune" },
+        { id: "bleu-rose", nom: "Bleu rose", fichier: "socle-bleu-rose.webp", teinte: "#6B8CFF", panneau: "#2E3C68", famille: "bleu" },
       ],
     },
   ] satisfies readonly Modele[],
@@ -179,7 +179,7 @@ export function stockDe(pointure: number): number {
 export function feuilleTeintes(): string {
   const perso = `${personnaliser.slug}-${personnaliser.coloris}`;
   const regles: string[] = [
-    "[data-nom]{opacity:0}",
+    "[data-nom]{display:none}",
     "[data-vue]{opacity:0}",
     "[data-fond]{opacity:0}",
     '[data-prix="perso"]{display:none}',
@@ -195,9 +195,10 @@ export function feuilleTeintes(): string {
     for (const coloris of modele.coloris) {
       const cle = `${modele.slug}-${coloris.id}`;
       regles.push(`[data-pastille="${cle}"]{--teinte:${coloris.teinte}}`);
+      regles.push(`[data-halo="${cle}"]{--halo:${coloris.teinte}}`);
       regles.push(`[data-fond="${cle}"]{--fond:${coloris.panneau}}`);
       regles.push(`body:has(#coloris-${cle}:checked){--panneau:${coloris.panneau}}`);
-      regles.push(`body:not([data-scene-js]):has(#coloris-${cle}:checked) [data-nom="${cle}"]{opacity:.28}`);
+      regles.push(`body:has(#coloris-${cle}:checked) [data-nom="${cle}"]{display:inline}`);
       regles.push(`body:not([data-scene-js]):has(#coloris-${cle}:checked) [data-vue="${cle}"]{opacity:1}`);
       regles.push(`body:not([data-scene-js]):has(#coloris-${cle}:checked) [data-fond="${cle}"]{opacity:1}`);
     }

@@ -37,10 +37,30 @@ Composants sans contenu Club Ligne. Les textes, liens et données arrivent par l
 - Type : bandeau
 - Dossier : `app/blocks/hero-photo/`
 - Variantes : `accueil` (défaut), `salle` (photo plus basse), `planning` (même composition, sans boutons, dégradé `--scrim-texte`). Départ optionnel. Liens optionnels.
-- Props : `content` (photo, textes, liens, départ optionnel)
+- Props : `content` (photo, textes, liens, départ optionnel, faits optionnels : chiffre, libellé, ligne)
 - Jetons : `--bg`, `--on-photo`, `--on-photo-muted`, `--scrim-hero`, `--scrim-texte`, `--accent`, `--accent-hover`, `--on-accent`, `--bouton-fantome`, `--bouton-fantome-bord`, `--bouton-fantome-hover`, `--font-titre`, `--font-mono`, `--radius-bouton`, `--pad`, `--pad-mobile`
 - États : départ absent (les sections suivantes portent l’état pause ou vide). Liens absents sur le planning. Un seul lien sur la salle.
-- Écrans : accueil, salle, planning
+- Écrans : accueil, salle, planning. Les faits ne sont posés que sur l’accueil. Le départ géant reste sur le planning.
+
+## plan-schematique
+
+- Type : plan
+- Dossier : `app/blocks/plan-schematique/`
+- Variantes : aucune. Douze repères de tapis, zones cliquables, cinq espaces.
+- Props : `content` (légendes, points, espaces)
+- Jetons : `--surface`, `--bg`, `--text`, `--text-secondary`, `--border`, `--accent`, `--accent-soft`, `--font-titre`, `--font-mono`, `--radius`, `--radius-bouton`, `--radius-tapis`, `--radius-tapis-mobile`
+- États : zone au survol, zone choisie (`aria-pressed`), texte de la zone choisi. Pas de réservation.
+- Écrans : accueil
+
+## rail-paires
+
+- Type : liste
+- Dossier : `app/blocks/rail-paires/`
+- Variantes : aucune
+- Props : `paires` (nom, lien, image, alt)
+- Jetons : `--surface`, `--border`, `--text`, `--accent`, `--font-titre`, `--radius`
+- États : survol du nom. Pas d’étiquette sur la photo.
+- Écrans : accueil
 
 ## plan-tapis
 

@@ -62,8 +62,6 @@
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .titre b {
@@ -87,8 +85,6 @@
 .places {
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .places {
@@ -133,9 +129,7 @@
   color: var(--text);
   font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.04em;
   text-decoration: none;
-  text-transform: uppercase;
 }
 
 .bouton:hover {

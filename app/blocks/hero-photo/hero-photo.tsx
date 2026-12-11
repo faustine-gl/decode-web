@@ -11,6 +11,7 @@ export type HeroContent = {
   primaire: { href: string; label: string } | null;
   secondaire: { href: string; label: string } | null;
   variant?: "accueil" | "salle" | "planning";
+  faits?: null | { valeur: string; libelle: string; ligne: string };
   depart: null | {
     href: string;
     libelle: string;
@@ -30,9 +31,9 @@ export function HeroPhoto({ content }: { content: HeroContent }) {
         <Image src={content.src} alt={content.alt} fill priority sizes="100vw" />
         <div className={styles.scrim} />
       </div>
-      <div className={styles.bas}>
+      <div className={content.faits ? `${styles.bas} ${styles.avecFaits}` : styles.bas}>
         <div className={styles.intro}>
-          <div className={styles.kicker}>{content.kicker}</div>
+          {content.kicker ? <div className={styles.kicker}>{content.kicker}</div> : null}
           <h1>{content.titre}</h1>
           {content.sousTitre ? <p>{content.sousTitre}</p> : null}
           {content.primaire || content.secondaire ? (
@@ -50,6 +51,13 @@ export function HeroPhoto({ content }: { content: HeroContent }) {
             </div>
           ) : null}
         </div>
+        {content.faits ? (
+          <div className={styles.faits} data-testid="faits-hero">
+            <b>{content.faits.valeur}</b>
+            <span>{content.faits.libelle}</span>
+            <p>{content.faits.ligne}</p>
+          </div>
+        ) : null}
         {content.depart ? (
           <Link className={styles.depart} href={content.depart.href}>
             <div className={styles.kicker}>

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { Barlow, Barlow_Condensed, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Hanken_Grotesk } from "next/font/google";
 import { headers } from "next/headers";
+import { Cadre } from "@/blocks/cadre/cadre";
 import { CoulissesSlot } from "@/blocks/coulisses/coulisses";
-import { Entete, type SessionAffichee } from "@/blocks/entete/entete";
+import type { SessionAffichee } from "@/blocks/entete/entete";
 import { Pied } from "@/blocks/pied/pied";
 import { Teintes } from "@/blocks/teintes/teintes";
 import { comptePanier, lirePanier } from "@/lib/commerce/panier";
@@ -12,33 +13,34 @@ import { lireSession } from "@/lib/session";
 import { themePour } from "@/lib/theme";
 import "./globals.css";
 
-const texte = Barlow({
+const texte = Hanken_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["300", "400", "500", "600"],
   variable: "--font-texte-fichier",
   display: "swap",
   adjustFontFallback: true,
 });
 
-const titre = Barlow_Condensed({
+const titre = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: ["600", "700", "800"],
   variable: "--font-titre-fichier",
-  display: "swap",
-  adjustFontFallback: true,
-});
-
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-mono-fichier",
   display: "swap",
   adjustFontFallback: true,
 });
 
 export async function generateMetadata(): Promise<Metadata> {
   const { site } = contenu();
-  return { title: site.nom };
+  return {
+    title: site.nom,
+    icons: {
+      icon: [
+        { url: "/allure-clair.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
+        { url: "/allure-sombre.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
+      ],
+      apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+    },
+  };
 }
 
 function profil(email: string, comptes: Record<string, { prenom: string; initiale: string }>): SessionAffichee {
@@ -52,20 +54,20 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const { site, textes } = contenu();
   const chemin = (await headers()).get("x-chemin") || "/";
   const theme = themePour(chemin, site.themesParRoute, site.themeParDefaut);
-  const surPhoto = site.enteteSurPhoto.includes(chemin);
   const session = await lireSession();
   const lignes = await lirePanier();
   const compte = comptePanier(lignes);
 
   return (
-    <html lang="fr" data-theme={theme} className={`${texte.variable} ${titre.variable} ${mono.variable}`}>
+    <html lang="fr" data-theme={theme} className={`${texte.variable} ${titre.variable}`}>
       <body>
         <Teintes />
-        <Entete
-          chemin={chemin}
+        <Cadre
+          themes={site.themesParRoute}
+          defaut={site.themeParDefaut}
+          surPhoto={site.enteteSurPhoto}
           session={session ? profil(session.email, site.comptesDemo) : null}
           deconnexion={sortir}
-          variant={surPhoto ? "sur-photo" : "defaut"}
           panier={compte > 0 ? { href: "/panier", label: `${textes.panier.lien} (${compte})` } : null}
           content={{
             marque: site.marque,
@@ -76,8 +78,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             mesSeances: site.mesSeances,
             deconnexion: site.deconnexion,
           }}
-        />
-        <div className={surPhoto ? undefined : "sous-entete"}>{children}</div>
+        >
+          {children}
+        </Cadre>
         <Pied content={{ marque: site.marque, ligne: site.pied.ligne, signature: site.pied.signature }} />
         <CoulissesSlot actif={process.env.NEXT_PUBLIC_COULISSES === "1"} />
       </body>

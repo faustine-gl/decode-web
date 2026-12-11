@@ -20,7 +20,7 @@ export function ligneDepuis(
     heure: heureParis(seance.debut),
     prefixe: extra?.prefixe,
     titre: seance.titre,
-    detail: `${textes.coach} ${seance.coach} · ${seance.dureeMin} min`,
+    detail: `${textes.coach} ${seance.coach}, ${seance.dureeMin} min`,
     type: textes.types[seance.type],
     niveau: seance.niveau,
     places: extra?.places ?? (seance.avecTapis ? `${reste} tapis` : `${reste} places`),

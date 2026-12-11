@@ -35,14 +35,27 @@
   border-top: 2px solid var(--text);
 }
 
-.types h3 {
+.types h3,
+.types h3 a {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
   margin: 0;
+  color: inherit;
   font-size: 32px;
   line-height: 1.1;
+  text-decoration: none;
+}
+
+.types h3 a {
+  width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.types h3 a:hover {
+  color: var(--accent);
 }
 
 .types h3 span {
@@ -50,8 +63,6 @@
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .types p {
