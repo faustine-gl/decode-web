@@ -20,7 +20,7 @@ test("l’accueil présente le club, pas le planning", async ({ page }) => {
     await expect(page.getByRole("heading", { name: "Vous réservez" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Le coach donne l’allure" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Vous essayez une paire, si vous voulez" })).toBeVisible();
-    await expect(page.getByTestId("plan-salle").getByRole("button", { name: "Fenêtres", exact: true })).toBeVisible();
+    await expect(page.getByTestId("plan-salle").getByText("Fenêtres", { exact: true })).toBeVisible();
     await expect(page.getByTestId("plan-salle").getByRole("button", { name: /^Tapis \d{2}$/ })).toHaveCount(12);
     await expect(page.getByTestId("plan-salle").getByRole("button", { name: "Zone force", exact: true })).toBeVisible();
     const vitres = await page.getByTestId("vitres").evaluate((el) => getComputedStyle(el).borderTopWidth);
@@ -72,6 +72,56 @@ test("l’accueil présente le club, pas le planning", async ({ page }) => {
     });
     expect(coupe).toEqual([]);
     await tient(page);
+  }
+});
+
+test("le plan n’allume qu’une zone à la fois", async ({ page }) => {
+  for (const largeur of [1440, 390]) {
+    await page.setViewportSize({ width: largeur, height: largeur === 390 ? 844 : 1000 });
+    await page.goto("/");
+    const plan = page.getByTestId("plan-salle");
+    const tapis = plan.getByRole("group", { name: "Tapis" });
+
+    async function uneSeule(id: string, legende: string) {
+      await expect(plan.locator("[data-testid^='zone-'][aria-pressed='true']")).toHaveCount(id === "tapis" ? 0 : 1);
+      if (id !== "tapis") await expect(plan.getByTestId(`zone-${id}`)).toHaveAttribute("aria-pressed", "true");
+      await expect(plan.locator("[data-testid^='carte-'][aria-pressed='true']")).toHaveCount(1);
+      await expect(plan.getByTestId(`carte-${id}`)).toHaveAttribute("aria-pressed", "true");
+      await expect(plan.getByTestId("legende-plan")).toContainText(legende);
+    }
+
+    await expect(tapis.getByRole("button", { pressed: true })).toHaveCount(1);
+    await expect(tapis.getByRole("button", { name: "Tapis 01" })).toHaveAttribute("aria-pressed", "true");
+    await uneSeule("tapis", "Tapis 01");
+    const boite = await tapis.getByRole("button", { name: "Tapis 01" }).locator("i").boundingBox();
+    expect(boite).toBeTruthy();
+    expect(boite!.height).toBeGreaterThan(boite!.width * 1.8);
+
+    await plan.getByTestId("zone-plateau").hover();
+    await uneSeule("plateau", "Plateau");
+    await expect(tapis.getByRole("button", { pressed: true })).toHaveCount(0);
+    await expect(plan.getByTestId("zone-force")).toHaveAttribute("aria-pressed", "false");
+
+    await tapis.getByRole("button", { name: "Tapis 04" }).hover();
+    await expect(tapis.getByRole("button", { pressed: true })).toHaveCount(1);
+    await expect(tapis.getByRole("button", { name: "Tapis 04" })).toHaveAttribute("aria-pressed", "true");
+    await uneSeule("tapis", "Tapis 04");
+
+    await plan.getByTestId("zone-vestiaires").click();
+    await uneSeule("vestiaires", "Vestiaires");
+    await expect(tapis.getByRole("button", { pressed: true })).toHaveCount(0);
+
+    await plan.getByTestId("carte-recuperation").click();
+    await uneSeule("recuperation", "Récupération");
+
+    await plan.getByTestId("carte-tapis").click();
+    await expect(tapis.getByRole("button", { name: "Tapis 01" })).toHaveAttribute("aria-pressed", "true");
+    await expect(tapis.getByRole("button", { pressed: true })).toHaveCount(1);
+    await uneSeule("tapis", "Tapis 01");
+
+    await expect(plan.getByRole("button", { name: "Coach", exact: true })).toHaveCount(0);
+    await expect(plan.getByRole("button", { name: "Entrée", exact: true })).toHaveCount(0);
+    await expect(plan.getByRole("button", { name: "Fenêtres", exact: true })).toHaveCount(0);
   }
 });
 
