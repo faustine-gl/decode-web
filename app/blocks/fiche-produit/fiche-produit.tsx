@@ -66,23 +66,28 @@ export function FicheProduit({
         <Link className={styles.retour} href={content.retour.href}>
           {content.retour.label}
         </Link>
-        <div className={styles.kicker}>{content.accroche}</div>
         <h1>{content.nom}</h1>
         <p className={styles.texte}>{content.texte}</p>
         <p className={styles.prix} data-testid="prix-achat">
           <span data-prix="base">{content.prixBase}</span>
           <span data-prix="perso">{content.prixPerso}</span>
         </p>
-        <p className={styles.location}>{content.location}</p>
         {content.erreur ? <p className={styles.erreur}>{content.erreur}</p> : null}
+        <p className={styles.colorisNom}>
+          {content.colorisLegende} :{" "}
+          {content.coloris.map((coloris) => (
+            <span key={coloris.cle} data-nom={coloris.cle}>
+              {coloris.nom}
+            </span>
+          ))}
+        </p>
         <fieldset className={styles.choix}>
-          <legend>{content.colorisLegende}</legend>
+          <legend className="sr">{content.colorisLegende}</legend>
           {content.coloris.map((coloris) => (
             <span key={coloris.id}>
               <input id={`coloris-${coloris.cle}`} type="radio" name="coloris" value={coloris.id} defaultChecked={coloris.choisi} />
-              <label htmlFor={`coloris-${coloris.cle}`}>
+              <label htmlFor={`coloris-${coloris.cle}`} aria-label={coloris.nom}>
                 <i data-pastille={coloris.cle} aria-hidden="true" />
-                {coloris.nom}
               </label>
             </span>
           ))}
@@ -173,36 +178,13 @@ export function FicheProduit({
           </details>
         ) : null}
         <div className={styles.achat}>
-          <section>
-            <h2>{content.essayer}</h2>
-            <p>{content.rendre}</p>
-            <div className={styles.actions}>
-              {content.pointures
-                .filter((pointure) => !pointure.epuisee)
-                .map((pointure) => (
-                  <span key={pointure.valeur} data-pointure={pointure.valeur}>
-                    <button type="submit" name="mode" value="location">
-                      {content.louer} {pointure.valeur}
-                    </button>
-                  </span>
-                ))}
-            </div>
-          </section>
-          <section>
-            <h2>{content.garder}</h2>
-            <p>{content.paiement}</p>
-            <div className={styles.actions}>
-              {content.pointures
-                .filter((pointure) => !pointure.epuisee)
-                .map((pointure) => (
-                  <span key={pointure.valeur} data-pointure={pointure.valeur}>
-                    <button type="submit" name="mode" value="achat">
-                      {content.acheter} {pointure.valeur}
-                    </button>
-                  </span>
-                ))}
-            </div>
-          </section>
+          <button type="submit" name="mode" value="achat">
+            {content.acheter}
+          </button>
+          <button type="submit" name="mode" value="location">
+            {content.louer}
+          </button>
+          <p>{content.paiement}</p>
         </div>
       </div>
     </form>

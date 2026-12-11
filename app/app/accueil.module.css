@@ -14,8 +14,6 @@
   color: var(--text-secondary);
   font-family: var(--font-mono);
   font-size: 12px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
 }
 
 .tete h2 {
@@ -171,9 +169,7 @@
   color: var(--on-accent);
   font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.04em;
   text-decoration: none;
-  text-transform: uppercase;
 }
 
 .bouton:hover {

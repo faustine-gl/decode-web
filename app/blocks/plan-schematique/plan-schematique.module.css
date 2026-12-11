@@ -27,9 +27,7 @@
   color: var(--text-secondary);
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.14em;
   text-align: center;
-  text-transform: uppercase;
 }
 
 .tapis {
@@ -153,8 +151,6 @@
   color: var(--text);
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .zone[aria-pressed="true"] {
@@ -172,8 +168,6 @@
   color: var(--text-secondary);
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   cursor: default;
 }
 

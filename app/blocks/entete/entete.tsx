@@ -55,7 +55,7 @@ export function Entete({ content, chemin, session, deconnexion, variant = "defau
             {content.mesSeances.label}
           </Link>
         ) : (
-          <Link href={content.connexion.href} data-testid="login" aria-current={courant(chemin, content.connexion.href) ? "page" : undefined}>
+          <Link className={styles.connexion} href={content.connexion.href} data-testid="login" aria-current={courant(chemin, content.connexion.href) ? "page" : undefined}>
             {content.connexion.label}
           </Link>
         )}

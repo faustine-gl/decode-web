@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Barlow, Barlow_Condensed, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Hanken_Grotesk } from "next/font/google";
 import { headers } from "next/headers";
 import { Cadre } from "@/blocks/cadre/cadre";
 import { CoulissesSlot } from "@/blocks/coulisses/coulisses";
@@ -13,26 +13,18 @@ import { lireSession } from "@/lib/session";
 import { themePour } from "@/lib/theme";
 import "./globals.css";
 
-const texte = Barlow({
+const texte = Hanken_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["300", "400", "500", "600"],
   variable: "--font-texte-fichier",
   display: "swap",
   adjustFontFallback: true,
 });
 
-const titre = Barlow_Condensed({
+const titre = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: ["600", "700", "800"],
   variable: "--font-titre-fichier",
-  display: "swap",
-  adjustFontFallback: true,
-});
-
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-mono-fichier",
   display: "swap",
   adjustFontFallback: true,
 });
@@ -67,7 +59,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const compte = comptePanier(lignes);
 
   return (
-    <html lang="fr" data-theme={theme} className={`${texte.variable} ${titre.variable} ${mono.variable}`}>
+    <html lang="fr" data-theme={theme} className={`${texte.variable} ${titre.variable}`}>
       <body>
         <Teintes />
         <Cadre

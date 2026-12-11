@@ -20,14 +20,10 @@ test("l’accueil présente le club, pas le planning", async ({ page }) => {
         expect.objectContaining({ href: expect.stringContaining("allure-sombre.svg"), media: "(prefers-color-scheme: dark)" }),
       ]),
     );
-    await expect(page.getByRole("link", { name: "ALLURE" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "allure" })).toBeVisible();
     await expect(page.getByTestId("entete").locator("svg")).toBeVisible();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Courez. Poussez. Tenez.");
     await expect(page.getByRole("link", { name: "Découvrir le concept" })).toBeVisible();
-    const faits = page.getByTestId("faits-hero");
-    await expect(faits).toContainText("12");
-    await expect(faits).toContainText("tapis face aux fenêtres");
-    await expect(faits).toContainText("3 façons de s’entraîner · 3 coachs · 30 à 45 min");
     await expect(page.getByRole("heading", { name: "Une séance, trois temps." })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Vous réservez" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Le coach donne l’allure" })).toBeVisible();
@@ -39,7 +35,7 @@ test("l’accueil présente le club, pas le planning", async ({ page }) => {
     expect(vitres).toBe("0px");
     await page.getByTestId("plan-salle").getByRole("button", { name: "Zone force", exact: true }).click();
     await expect(page.getByTestId("plan-salle")).toContainText("barres, anneaux et banc");
-    await expect(page.getByRole("link", { name: "Visiter la salle →" })).toHaveAttribute("href", "/salle");
+    await expect(page.getByRole("link", { name: "Visiter la salle" })).toHaveAttribute("href", "/salle");
     await expect(page.getByRole("link", { name: "Rase Fluo" })).toHaveAttribute("href", "/boutique/rase?coloris=fluo");
     await expect(page.getByRole("link", { name: "Cadence Rose acide" })).toHaveAttribute("href", "/boutique/cadence?coloris=rose-acide");
     await expect(page.getByRole("link", { name: "Appui Orange bleu" })).toHaveAttribute("href", "/boutique/appui?coloris=orange-bleu");
@@ -51,7 +47,7 @@ test("l’accueil présente le club, pas le planning", async ({ page }) => {
     await expect(page.getByRole("heading", { name: "Séance d’essai" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Carte de séances" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Abonnement" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Voir les formules →" })).toHaveAttribute("href", "/formules");
+    await expect(page.getByRole("link", { name: "Voir les formules" })).toHaveAttribute("href", "/formules");
     await expect(page.getByRole("heading", { name: "Votre premier départ ?" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Le planning." })).toHaveCount(0);
     await expect(page.getByText("Choisissez votre tapis.")).toHaveCount(0);
@@ -159,7 +155,9 @@ test("les fiches restent sous la barre fixe, en thème sombre", async ({ page })
       expect(sceneBoite!.height).toBeGreaterThan(largeur === 390 ? 300 : 500);
       const scene = page.getByTestId("scene-chaussure");
       await expect(scene).toHaveCSS("overflow", "hidden");
-      await expect(scene).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+      const teinte = await scene.evaluate((el) => getComputedStyle(el).backgroundColor);
+      expect(teinte).not.toBe("rgba(0, 0, 0, 0)");
+      expect(teinte).not.toBe("rgb(12, 15, 19)");
       const suivant = slug === "rase" ? "coloris-rase-braise" : "coloris-cadence-vert-cyan";
       await page.locator(`label[for="${suivant}"]`).click();
       await expect(scene).toHaveAttribute("data-coloris", suivant.replace("coloris-", ""));
@@ -170,8 +168,6 @@ test("les fiches restent sous la barre fixe, en thème sombre", async ({ page })
     }
     await page.goto("/boutique");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "labo");
-    const vignette = await page.locator("[data-halo]").first().evaluate((el) => getComputedStyle(el, "::before").backgroundImage);
-    expect(vignette).toContain("radial-gradient");
     const enteteBoutique = page.getByTestId("entete");
     const barreBoutique = await enteteBoutique.boundingBox();
     const titreBoutique = await page.getByRole("heading", { level: 1 }).boundingBox();
@@ -212,18 +208,12 @@ test("depuis l’accueil, la fiche Appui reste sombre et dégagée", async ({ pa
     expect(photo!.y).toBeGreaterThanOrEqual(barre!.y + barre!.height - 1);
     expect(photo!.height).toBeGreaterThan(largeur === 390 ? 300 : 500);
     await expect(scene).toHaveCSS("overflow", "hidden");
-    await expect(scene).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-    const halo = page.getByTestId("halo");
-    const haloAvant = await halo.evaluate((el) => ({
-      image: getComputedStyle(el).backgroundImage,
-      teinte: getComputedStyle(el).getPropertyValue("--halo").trim(),
-    }));
-    expect(haloAvant.image).toContain("radial-gradient");
-    expect(haloAvant.teinte).not.toBe("");
+    const teinteAvant = await scene.evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(teinteAvant).not.toBe("rgba(0, 0, 0, 0)");
     await page.locator("label[for='coloris-appui-jaune-violet']").click();
     await expect(scene).toHaveAttribute("data-coloris", "appui-jaune-violet");
-    const haloApres = await page.getByTestId("halo").evaluate((el) => getComputedStyle(el).getPropertyValue("--halo").trim());
-    expect(haloApres).not.toBe(haloAvant.teinte);
+    const teinteApres = await scene.evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(teinteApres).not.toBe(teinteAvant);
     await expect(scene).toHaveAttribute("data-mouvement", "change");
     const actif = scene.locator("[data-etat='actif'][data-vue]");
     const transition = await actif.evaluate((el) => getComputedStyle(el).transitionProperty);
@@ -287,8 +277,8 @@ test("formules, boutique, rase menthe et panier", async ({ page }) => {
     await expect(page.locator("input[name='coloris']")).toHaveCount(8);
     await expect(page.locator("[data-prix=base]")).toContainText("129");
     await expect(page.locator("[data-prix=perso]")).toBeHidden();
-    await expect(page.getByRole("button", { name: "Acheter en 40" })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Louer en 40" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Ajouter au panier" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "L’essayer au prochain cours, 12 €" })).toBeVisible();
     await expect(page.getByText("Image générée – fictive")).toHaveCount(0);
     await tient(page);
 
@@ -298,7 +288,7 @@ test("formules, boutique, rase menthe et panier", async ({ page }) => {
       await page.locator("#lacets-rose-neon").check();
       await page.locator("#semelle-violet-electrique").check();
       await page.locator("input[name='initiales']").fill("fg");
-      await page.getByRole("button", { name: "Acheter en 40" }).click();
+      await page.getByRole("button", { name: "Ajouter au panier" }).click();
       await expect(page).toHaveURL(/\/panier$/);
       await expect(page.getByTestId("total")).toContainText("144");
       await expect(page.getByText("FG")).toBeVisible();
@@ -309,7 +299,7 @@ test("formules, boutique, rase menthe et panier", async ({ page }) => {
     }
 
     await page.goto("/boutique/rase");
-    await page.getByRole("button", { name: "Louer en 40" }).click();
+    await page.getByRole("button", { name: "L’essayer au prochain cours, 12 €" }).click();
     await expect(page).toHaveURL(/\/panier$/);
     await expect(page.locator("html")).toHaveAttribute("data-theme", "clair");
     await expect(page.getByTestId("total")).toContainText("12");

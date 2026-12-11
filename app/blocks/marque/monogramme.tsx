@@ -1,11 +1,15 @@
 export function Monogramme({ className }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <svg className={className} viewBox="0 0 28 28" aria-hidden="true" focusable="false">
       <path
-        fill="currentColor"
-        fillRule="evenodd"
-        d="M16 2.5 28.5 29.5h-5.1L16 12.8 8.6 29.5H3.5L16 2.5Zm-4.85 17.7h9.7l-1.5 3.4h-6.7l-1.5-3.4Z"
+        d="M6.125 23.625L14 4.375L21.875 23.625"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
+      <path d="M1.3125 17.0625H26.6875" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
     </svg>
   );
 }

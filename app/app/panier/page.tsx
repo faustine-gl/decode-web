@@ -48,7 +48,7 @@ export default async function Panier({ searchParams }: { searchParams: Promise<{
                   id: ligne.id,
                   nom: modele?.nom ?? ligne.slug,
                   detail,
-                  perso: bouts.length ? bouts.join(" · ") : null,
+                  perso: bouts.length ? bouts.join(", ") : null,
                   prix: euros(montantLigne(ligne) ?? 0),
                   quantite: ligne.quantite,
                   image: {

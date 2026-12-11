@@ -3,7 +3,7 @@ export type ThemeId = "labo" | "clair";
 export const site = {
   id: "club-ligne",
   nom: "Club Allure",
-  marque: "ALLURE",
+  marque: "allure",
   themeParDefaut: "labo" as ThemeId,
   enteteSurPhoto: ["/", "/salle", "/planning"] as readonly string[],
   themesParRoute: {
@@ -28,7 +28,7 @@ export const site = {
   mesSeances: { href: "/mes-seances", label: "Mes séances" },
   deconnexion: "Se déconnecter",
   pied: {
-    ligne: "Club de sport en salle · fictif",
+    ligne: "Club de sport en salle, fictif",
     signature: "Démo par Decode",
   },
   comptesDemo: {

@@ -2,8 +2,8 @@
   display: flex;
   align-items: center;
   gap: 30px;
-  min-height: 85px;
-  padding: 18px var(--pad);
+  min-height: 88px;
+  padding: 0 var(--pad);
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   font-weight: 500;
@@ -12,12 +12,13 @@
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   margin-right: auto;
   color: inherit;
-  font-family: var(--font-titre);
-  font-size: 36px;
-  font-weight: 700;
+  font-family: var(--font-texte);
+  font-size: 24px;
+  font-weight: 300;
+  letter-spacing: 0.02em;
   line-height: 1;
   text-decoration: none;
 }
@@ -37,10 +38,17 @@
   gap: 30px;
 }
 
+.connexion {
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-decoration: none;
+}
+
 .nav a {
   padding: 4px 0;
   border-bottom: 2px solid transparent;
   color: inherit;
+  font-weight: 500;
   text-decoration: none;
 }
 
@@ -60,11 +68,9 @@
   background: var(--accent);
   color: var(--on-accent);
   font-family: var(--font-texte);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
-  letter-spacing: 0.04em;
   text-decoration: none;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -135,7 +141,7 @@
 
 @media (max-width: 768px) {
   .logo {
-    font-size: 30px;
+    font-size: 22px;
   }
 
   .top {

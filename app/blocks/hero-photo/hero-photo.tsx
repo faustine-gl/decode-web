@@ -33,7 +33,7 @@ export function HeroPhoto({ content }: { content: HeroContent }) {
       </div>
       <div className={content.faits ? `${styles.bas} ${styles.avecFaits}` : styles.bas}>
         <div className={styles.intro}>
-          <div className={styles.kicker}>{content.kicker}</div>
+          {content.kicker ? <div className={styles.kicker}>{content.kicker}</div> : null}
           <h1>{content.titre}</h1>
           {content.sousTitre ? <p>{content.sousTitre}</p> : null}
           {content.primaire || content.secondaire ? (

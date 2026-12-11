@@ -34,16 +34,12 @@ export default async function Accueil() {
         content={{
           src: "/photos/hero-accueil.jpg",
           alt: textes.accueil.photoAlt,
-          kicker: textes.accueil.kicker,
+          kicker: "",
           titre: textes.accueil.titre,
           sousTitre: textes.accueil.sousTitre,
           primaire: { href: "/planning", label: textes.accueil.reserver },
           secondaire: { href: "#concept", label: textes.accueil.conceptLien },
-          faits: {
-            valeur: textes.accueil.faitsValeur,
-            libelle: textes.accueil.faitsLibelle,
-            ligne: textes.accueil.faitsLigne,
-          },
+          faits: null,
           depart: null,
         }}
       />

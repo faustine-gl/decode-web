@@ -33,8 +33,6 @@
   color: var(--text-secondary);
   font-family: var(--font-mono);
   font-size: 12px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 @media (max-width: 768px) {

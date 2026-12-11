@@ -1,112 +1,75 @@
-.trois {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.trois article {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 32px 28px;
-  border: 1px solid var(--border);
+.liste {
+  overflow: hidden;
   border-radius: var(--radius);
   background: var(--surface);
 }
 
-.kicker {
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+.liste article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px 230px;
+  gap: 40px;
+  align-items: center;
+  padding: 32px 40px;
 }
 
-.trois h2 {
-  margin: 8px 0 0;
-  font-size: 36px;
+.liste h2 {
+  margin: 0 0 6px;
+  font-size: 30px;
+  letter-spacing: -0.02em;
+}
+
+.liste p {
+  margin: 0;
+  color: var(--text-secondary);
 }
 
 .prix {
-  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.prix b {
+  color: var(--text);
   font-family: var(--font-titre);
-  font-size: 28px;
-  font-weight: 700;
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
 }
 
 .prix span {
-  color: var(--text-secondary);
-  font-family: var(--font-texte);
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 15px;
 }
 
-.trois p {
-  margin: 0;
-  color: var(--text-secondary);
-}
-
-.trois ul {
-  margin: 16px 0 24px;
-  padding: 0;
-  list-style: none;
-}
-
-.trois li {
-  padding: 12px 0;
-  border-top: 1px solid var(--border);
-  color: var(--text);
-}
-
-.primaire,
-.secondaire {
+.liste a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 48px;
-  margin-top: auto;
-  padding: 0 18px;
+  height: 52px;
   border-radius: var(--radius-bouton);
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-align: center;
-  text-decoration: none;
-  text-transform: uppercase;
-}
-
-.primaire {
-  border: 1px solid var(--accent);
   background: var(--accent);
   color: var(--on-accent);
+  font-weight: 600;
+  text-decoration: none;
 }
 
-.primaire:hover {
-  border-color: var(--accent-hover);
+.liste a:hover {
   background: var(--accent-hover);
 }
 
-.secondaire {
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-}
-
-.secondaire:hover {
-  border-color: var(--text);
-}
-
 @media (max-width: 768px) {
-  .trois {
+  .liste article {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
-  }
-
-  .trois article {
     padding: 24px 20px;
   }
 
-  .trois h2 {
-    font-size: 32px;
+  .liste h2 {
+    font-size: 26px;
+  }
+
+  .prix b {
+    font-size: 36px;
   }
 }
