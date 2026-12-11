@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Monogramme } from "@/blocks/marque/monogramme";
 import { cn } from "@/lib/utils";
 import styles from "./entete.module.css";
 
@@ -40,6 +41,7 @@ export function Entete({ content, chemin, session, deconnexion, variant = "defau
       data-testid="entete"
     >
       <Link href={content.accueil} className={styles.logo}>
+        <Monogramme className={styles.marque} />
         {content.marque}
       </Link>
       <nav aria-label="Principale" className={styles.nav}>

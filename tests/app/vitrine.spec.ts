@@ -10,6 +10,9 @@ test("l’accueil présente le club, pas le planning", async ({ page }) => {
     await page.setViewportSize({ width: largeur, height: largeur === 390 ? 844 : 900 });
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "labo");
+    await expect(page).toHaveTitle("Club Allure");
+    await expect(page.getByRole("link", { name: "ALLURE" })).toBeVisible();
+    await expect(page.getByTestId("entete").locator("svg")).toBeVisible();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Courez. Poussez. Tenez.");
     await expect(page.getByRole("link", { name: "Découvrir le concept" })).toBeVisible();
     const faits = page.getByTestId("faits-hero");

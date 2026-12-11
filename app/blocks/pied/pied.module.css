@@ -10,10 +10,19 @@
 }
 
 .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--font-titre);
   font-size: 36px;
   font-weight: 700;
   line-height: 1;
+}
+
+.marque {
+  width: 28px;
+  height: 28px;
+  flex: none;
 }
 
 .meta {

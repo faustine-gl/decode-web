@@ -2,8 +2,8 @@ export type ThemeId = "labo" | "clair";
 
 export const site = {
   id: "club-ligne",
-  nom: "Club Ligne",
-  marque: "LIGNE",
+  nom: "Club Allure",
+  marque: "ALLURE",
   themeParDefaut: "labo" as ThemeId,
   enteteSurPhoto: ["/", "/salle", "/planning"] as readonly string[],
   themesParRoute: {

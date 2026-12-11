@@ -10,6 +10,9 @@
 }
 
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   margin-right: auto;
   color: inherit;
   font-family: var(--font-titre);
@@ -17,6 +20,16 @@
   font-weight: 700;
   line-height: 1;
   text-decoration: none;
+}
+
+.logo:hover {
+  color: var(--accent);
+}
+
+.marque {
+  width: 28px;
+  height: 28px;
+  flex: none;
 }
 
 .nav {
