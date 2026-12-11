@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Barlow, Barlow_Condensed, JetBrains_Mono } from "next/font/google";
 import { headers } from "next/headers";
+import { Cadre } from "@/blocks/cadre/cadre";
 import { CoulissesSlot } from "@/blocks/coulisses/coulisses";
-import { Entete, type SessionAffichee } from "@/blocks/entete/entete";
+import type { SessionAffichee } from "@/blocks/entete/entete";
 import { Pied } from "@/blocks/pied/pied";
 import { Teintes } from "@/blocks/teintes/teintes";
 import { comptePanier, lirePanier } from "@/lib/commerce/panier";
@@ -52,7 +53,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const { site, textes } = contenu();
   const chemin = (await headers()).get("x-chemin") || "/";
   const theme = themePour(chemin, site.themesParRoute, site.themeParDefaut);
-  const surPhoto = site.enteteSurPhoto.includes(chemin);
   const session = await lireSession();
   const lignes = await lirePanier();
   const compte = comptePanier(lignes);
@@ -61,11 +61,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="fr" data-theme={theme} className={`${texte.variable} ${titre.variable} ${mono.variable}`}>
       <body>
         <Teintes />
-        <Entete
-          chemin={chemin}
+        <Cadre
+          themes={site.themesParRoute}
+          defaut={site.themeParDefaut}
+          surPhoto={site.enteteSurPhoto}
           session={session ? profil(session.email, site.comptesDemo) : null}
           deconnexion={sortir}
-          variant={surPhoto ? "sur-photo" : "defaut"}
           panier={compte > 0 ? { href: "/panier", label: `${textes.panier.lien} (${compte})` } : null}
           content={{
             marque: site.marque,
@@ -76,8 +77,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             mesSeances: site.mesSeances,
             deconnexion: site.deconnexion,
           }}
-        />
-        <div className={surPhoto ? undefined : "sous-entete"}>{children}</div>
+        >
+          {children}
+        </Cadre>
         <Pied content={{ marque: site.marque, ligne: site.pied.ligne, signature: site.pied.signature }} />
         <CoulissesSlot actif={process.env.NEXT_PUBLIC_COULISSES === "1"} />
       </body>

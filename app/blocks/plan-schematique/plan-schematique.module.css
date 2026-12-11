@@ -1,23 +1,36 @@
 .room {
   display: grid;
   gap: 12px;
-  padding: 18px 18px 16px;
+  padding: 16px 16px 14px;
   border: 3px solid var(--text);
   border-radius: var(--radius);
-  background: var(--surface);
+  background-color: var(--surface);
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 18px 18px;
 }
 
-.fenetres {
-  display: block;
-  height: 11px;
-  border-block: 2px solid var(--text);
-  background: repeating-linear-gradient(90deg, var(--surface) 0 72px, var(--text) 72px 78px);
+.vitres {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 8px;
+  height: 16px;
+}
+
+.vitres span {
+  border: 1px solid var(--text);
+  border-radius: var(--radius-ecran);
+  background: var(--bg);
+}
+
+.legende {
+  display: flex;
+  justify-content: center;
 }
 
 .tapis {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 10px 8px;
+  gap: 14px 8px;
 }
 
 .marche {
@@ -34,17 +47,50 @@
 }
 
 .corps {
+  position: relative;
   display: block;
   width: 100%;
-  height: 72px;
+  height: 120px;
   border: 1.5px solid var(--text);
   border-radius: var(--radius-tapis);
-  background: var(--bg);
+  background: var(--surface);
 }
 
+.corps::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 22%;
+  left: 22%;
+  height: 8px;
+  border-radius: var(--radius-ecran);
+  background: var(--text);
+}
+
+.corps::after {
+  content: "";
+  position: absolute;
+  top: 24px;
+  right: 14%;
+  bottom: 8px;
+  left: 14%;
+  border: 1px solid var(--text);
+  border-radius: var(--radius-bande);
+  background: repeating-linear-gradient(180deg, transparent 0 10px, var(--border) 10px 12px);
+}
+
+.marche:hover .corps,
 .marche[aria-pressed="true"] .corps {
   border-color: var(--accent);
   background: var(--accent-soft);
+}
+
+.marche[aria-pressed="true"] .corps::before {
+  background: var(--accent);
+}
+
+.marche[aria-pressed="true"] .corps::after {
+  border-color: var(--accent);
 }
 
 .marche b {
@@ -54,18 +100,47 @@
   font-weight: 400;
 }
 
-.bande {
+.zones {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 0.75fr 1.7fr 1.1fr;
+  grid-template-areas:
+    "coach plateau force"
+    "recuperation entree vestiaires";
   gap: 8px;
 }
 
+.coach {
+  grid-area: coach;
+}
+
+.plateau {
+  grid-area: plateau;
+}
+
+.force {
+  grid-area: force;
+}
+
+.recuperation {
+  grid-area: recuperation;
+}
+
+.entree {
+  grid-area: entree;
+}
+
+.vestiaires {
+  grid-area: vestiaires;
+}
+
 .zone {
-  min-height: 44px;
-  padding: 10px 8px;
-  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  min-height: 52px;
+  padding: 8px;
+  border: 1.5px solid var(--text);
   border-radius: var(--radius-bouton);
-  background: var(--bg);
+  background: var(--surface);
   color: var(--text);
   font-family: var(--font-mono);
   font-size: 11px;
@@ -77,6 +152,14 @@
 .zone[aria-pressed="true"] {
   border-color: var(--accent);
   background: var(--accent-soft);
+}
+
+.etiquette {
+  width: auto;
+  min-height: 32px;
+  padding: 4px 12px;
+  border-color: transparent;
+  background: var(--surface);
 }
 
 .detail {
@@ -141,17 +224,41 @@
     padding: 12px;
   }
 
+  .vitres {
+    gap: 4px;
+    height: 12px;
+  }
+
   .tapis {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 12px 6px;
   }
 
   .corps {
-    height: 56px;
+    height: 88px;
     border-radius: var(--radius-tapis-mobile);
   }
 
-  .bande {
-    grid-template-columns: minmax(0, 1fr);
+  .corps::before {
+    top: 6px;
+    height: 6px;
+  }
+
+  .corps::after {
+    top: 18px;
+    bottom: 6px;
+  }
+
+  .zones {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "coach plateau"
+      "force force"
+      "recuperation entree"
+      "vestiaires vestiaires";
+  }
+
+  .zone {
+    min-height: 44px;
   }
 }

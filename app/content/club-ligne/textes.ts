@@ -60,7 +60,7 @@ export const textes = {
     planFenetres: "Fenêtres",
     planCoach: "Coach",
     planEntree: "Entrée",
-    planStudio: "Studio",
+    planStudio: "Zone force",
     espaces: [
       { id: "tapis", nom: "Tapis", texte: "Douze tapis, face aux fenêtres. Vous en choisissez un pour la course." },
       { id: "plateau", nom: "Plateau", texte: "Le sol libre, pour l’hybride et les enchaînements." },

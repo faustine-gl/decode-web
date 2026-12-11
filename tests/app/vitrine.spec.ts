@@ -21,9 +21,11 @@ test("l’accueil présente le club, pas le planning", async ({ page }) => {
     await expect(page.getByRole("heading", { name: "Le coach donne l’allure" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Vous essayez une paire, si vous voulez" })).toBeVisible();
     await expect(page.getByTestId("plan-salle").getByRole("button", { name: "Fenêtres", exact: true })).toBeVisible();
-    await expect(page.getByTestId("plan-salle").getByRole("button", { name: "Studio", exact: true })).toBeVisible();
-    await expect(page.getByRole("button", { name: /^Zone force/ })).toBeVisible();
-    await page.getByRole("button", { name: /^Zone force/ }).click();
+    await expect(page.getByTestId("plan-salle").getByRole("button", { name: /^Tapis \d{2}$/ })).toHaveCount(12);
+    await expect(page.getByTestId("plan-salle").getByRole("button", { name: "Zone force", exact: true })).toBeVisible();
+    const vitres = await page.getByTestId("vitres").evaluate((el) => getComputedStyle(el).borderTopWidth);
+    expect(vitres).toBe("0px");
+    await page.getByTestId("plan-salle").getByRole("button", { name: "Zone force", exact: true }).click();
     await expect(page.getByTestId("plan-salle")).toContainText("barres, anneaux et banc");
     await expect(page.getByRole("link", { name: "Visiter la salle →" })).toHaveAttribute("href", "/salle");
     await expect(page.getByRole("link", { name: "Rase Fluo" })).toHaveAttribute("href", "/boutique/rase?coloris=fluo");
@@ -87,19 +89,19 @@ test("les fiches restent sous la barre fixe, en thème clair", async ({ page }) 
       await expect(entete).toHaveCSS("background-color", "rgb(255, 255, 255)");
       const barre = await entete.boundingBox();
       const retour = await page.getByRole("link", { name: "Retour à la boutique" }).boundingBox();
-      const scene = await page.getByTestId("scene-chaussure").boundingBox();
-      expect(barre && retour && scene).toBeTruthy();
+      const sceneBoite = await page.getByTestId("scene-chaussure").boundingBox();
+      expect(barre && retour && sceneBoite).toBeTruthy();
       expect(retour!.y).toBeGreaterThanOrEqual(barre!.y + barre!.height - 1);
-      expect(scene!.y).toBeGreaterThanOrEqual(barre!.y + barre!.height - 1);
+      expect(sceneBoite!.y).toBeGreaterThanOrEqual(barre!.y + barre!.height - 1);
+      const scene = page.getByTestId("scene-chaussure");
+      await expect(scene).toHaveCSS("overflow", "hidden");
+      await expect(scene).toHaveCSS("background-color", "rgb(255, 255, 255)");
       const suivant = slug === "rase" ? "coloris-rase-braise" : "coloris-cadence-vert-cyan";
       await page.locator(`label[for="${suivant}"]`).click();
-      await expect(page.getByTestId("scene-chaussure")).toHaveAttribute("data-coloris", suivant.replace("coloris-", ""));
-      await expect(page.getByTestId("scene-chaussure")).toHaveAttribute("data-mouvement", "change");
-      await expect(page.getByTestId("sheen")).toBeVisible();
-      const transition = await page
-        .getByTestId("scene-chaussure")
-        .locator("[data-etat='actif'][data-vue]")
-        .evaluate((el) => getComputedStyle(el).transitionProperty);
+      await expect(scene).toHaveAttribute("data-coloris", suivant.replace("coloris-", ""));
+      await expect(scene).toHaveAttribute("data-mouvement", "change");
+      await expect(page.getByTestId("sheen")).toHaveCount(0);
+      const transition = await scene.locator("[data-etat='actif'][data-vue]").evaluate((el) => getComputedStyle(el).transitionProperty);
       expect(transition).toContain("transform");
     }
     for (const chemin of ["/boutique", "/formules", "/panier"]) {
@@ -112,6 +114,37 @@ test("les fiches restent sous la barre fixe, en thème clair", async ({ page }) 
       expect(titre!.y).toBeGreaterThanOrEqual(barre!.y + barre!.height - 1);
       await expect(entete).toHaveCSS("background-color", "rgb(255, 255, 255)");
     }
+  }
+});
+
+test("depuis l’accueil, la fiche Appui reste claire et dégagée", async ({ page }) => {
+  for (const largeur of [1440, 390]) {
+    await page.setViewportSize({ width: largeur, height: largeur === 390 ? 844 : 900 });
+    await page.goto("/");
+    await page.getByRole("link", { name: "Appui Orange bleu" }).click();
+    await expect(page).toHaveURL(/\/boutique\/appui\?coloris=orange-bleu/);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "clair");
+    const fond = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    expect(fond).toBe("rgb(245, 245, 245)");
+    const entete = page.getByTestId("entete");
+    await expect(entete).toHaveCSS("position", "fixed");
+    await expect(entete).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    const barre = await entete.boundingBox();
+    const retour = await page.getByRole("link", { name: "Retour à la boutique" }).boundingBox();
+    const scene = page.getByTestId("scene-chaussure");
+    const photo = await scene.boundingBox();
+    expect(barre && retour && photo).toBeTruthy();
+    expect(retour!.y).toBeGreaterThanOrEqual(barre!.y + barre!.height - 1);
+    expect(photo!.y).toBeGreaterThanOrEqual(barre!.y + barre!.height - 1);
+    await expect(scene).toHaveCSS("overflow", "hidden");
+    await expect(scene).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await page.locator("label[for='coloris-appui-jaune-violet']").click();
+    await expect(scene).toHaveAttribute("data-coloris", "appui-jaune-violet");
+    await expect(scene).toHaveAttribute("data-mouvement", "change");
+    const actif = scene.locator("[data-etat='actif'][data-vue]");
+    const transition = await actif.evaluate((el) => getComputedStyle(el).transitionProperty);
+    expect(transition).toContain("transform");
+    await tient(page);
   }
 });
 
