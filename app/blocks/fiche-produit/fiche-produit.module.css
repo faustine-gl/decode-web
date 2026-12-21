@@ -1,29 +1,27 @@
 .fiche {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: 40px;
-  align-items: start;
-  padding: 28px var(--pad) 80px;
+  grid-template-columns: minmax(0, 1.32fr) minmax(320px, 0.78fr);
+  align-items: stretch;
+  padding: 0 var(--pad) 80px 0;
+}
+
+.info {
+  padding: 48px 0 0 56px;
 }
 
 .info h1 {
   margin: 8px 0 12px;
-  font-size: 56px;
+  font-size: 64px;
 }
 
-.kicker,
 .retour {
   color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 15px;
 }
 
 .retour {
   display: inline-block;
   margin-bottom: 18px;
-  letter-spacing: 0.04em;
   text-decoration: none;
   text-transform: none;
 }
@@ -88,11 +86,28 @@
   cursor: pointer;
 }
 
+.colorisNom {
+  margin: 22px 0 10px;
+  color: var(--text-secondary);
+}
+
+.colorisNom span {
+  color: var(--text);
+}
+
 .choix i {
-  width: 14px;
-  height: 14px;
+  display: block;
+  width: 28px;
+  height: 28px;
   border-radius: var(--radius-pastille);
   background: var(--teinte);
+}
+
+.choix label {
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+  padding: 0;
 }
 
 .choix input:checked + label,
@@ -222,65 +237,52 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-bouton);
   background: var(--surface);
-  text-transform: uppercase;
 }
 
 .achat {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   margin-top: 28px;
 }
 
-.achat h2 {
-  margin: 0 0 4px;
-  font-size: 26px;
-}
-
-.achat section p {
-  margin: 0 0 16px;
-  color: var(--text-secondary);
-}
-
-.actions {
-  position: sticky;
-  bottom: 0;
-  padding: 12px 0 8px;
-  background: var(--bg);
-}
-
-.actions span {
-  gap: 8px;
-}
-
-.actions button {
+.achat button {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 0 16px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 28px;
   border-radius: var(--radius-bouton);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
-.actions button[value="location"] {
+.achat button[value="achat"] {
   border: 1px solid var(--accent);
   background: var(--accent);
   color: var(--on-accent);
 }
 
-.actions button[value="location"]:hover {
+.achat button[value="achat"]:hover {
   border-color: var(--accent-hover);
   background: var(--accent-hover);
 }
 
-.actions button[value="achat"] {
+.achat button[value="location"] {
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
 }
 
-.actions button[value="achat"]:hover {
+.achat button[value="location"]:hover {
   border-color: var(--text);
+}
+
+.achat p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
 }
 
 @media (min-width: 769px) {
@@ -296,8 +298,11 @@
 @media (max-width: 768px) {
   .fiche {
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-    padding: 12px var(--pad-mobile) 32px;
+    padding: 0 0 32px;
+  }
+
+  .info {
+    padding: 28px var(--pad-mobile) 0;
   }
 
   .info h1 {
@@ -308,17 +313,4 @@
     font-size: 40px;
   }
 
-  .actions {
-    gap: 8px;
-  }
-
-  .actions span {
-    flex-direction: column;
-    gap: 8px;
-    width: 100%;
-  }
-
-  .actions button {
-    width: 100%;
-  }
 }

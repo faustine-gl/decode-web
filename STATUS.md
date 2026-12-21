@@ -1,13 +1,13 @@
 # Statut
 
-Mis à jour le 11 décembre 2026 (accueil, formules, boutique, panier).
+Mis à jour le 21 décembre 2026 (passe ALLURE, corrections avant relecture).
 
 | | |
 | --- | --- |
 | Dépôt | `faustine-gl/decode-web` |
 | Étape BMAD | Construction des écrans validés. |
 | Lot en cours | Accueil distinct du planning, formules, boutique, fiche et panier. Le voile reste hors lot. |
-| Dernière action | Correctif boutique : barre fixe lisible au-dessus des pages Clair, animation de coloris sur les fiches. L’accueil de la PR 36 est inchangé. |
+| Dernière action | Passe ALLURE : marque, typographie, accueil, plan schématique, boutique sombre validée, fiche teintée, formules en une liste. L’en-tête du planning reste celui de la maquette sombre. |
 | Maquettes | `docs/maquettes/`, validées le 8 décembre 2026. Le voile est hors lot. |
 | V1 | 22 janvier 2027 |
 | Site | https://decode-vitrine.vercel.app |
@@ -48,5 +48,5 @@ Archives :
 
 ## Prochaines étapes
 
-- Faustine : poser `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` dans Vercel quand la clé publique du projet existe. Relire les montants de démo si un chiffre doit bouger.
-- Agent : aucune, une fois ce correctif boutique relu. La fusion attend Faustine.
+- Faustine : relire la PR #38 (accueil, boutique, fiche, formules, planning) avant toute fusion. Confirmer le thème sombre de la boutique, déjà validé le 11 décembre.
+- Agent : aucune fusion tant que Faustine n’a pas validé.

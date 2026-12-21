@@ -1,7 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import styles from "./cartes-types.module.css";
 
-export type CarteType = { titre: string; meta: string; texte: string };
+export type CarteType = { titre: string; meta: string; texte: string; href?: string };
 
 export function CartesTypes({
   content,
@@ -20,7 +21,15 @@ export function CartesTypes({
         {content.cartes.map((carte) => (
           <li key={carte.titre}>
             <h3>
-              {carte.titre} <span>{carte.meta}</span>
+              {carte.href ? (
+                <Link href={carte.href}>
+                  {carte.titre} <span>{carte.meta}</span>
+                </Link>
+              ) : (
+                <>
+                  {carte.titre} <span>{carte.meta}</span>
+                </>
+              )}
             </h3>
             <p>{carte.texte}</p>
           </li>

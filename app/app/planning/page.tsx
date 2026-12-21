@@ -99,7 +99,7 @@ export default async function Planning({
                 heure: heureParis(prochaine.debut),
                 dateTime: prochaine.debut,
                 seance: prochaine.titre,
-                detail: `${textes.accueil.coach} ${prochaine.coach} · ${libres} ${libres === 1 ? textes.planning.tapisLibre : textes.planning.tapisLibres}`,
+                detail: `${textes.accueil.coach} ${prochaine.coach}, ${libres} ${libres === 1 ? textes.planning.tapisLibre : textes.planning.tapisLibres}`,
               }
             : null,
         }}

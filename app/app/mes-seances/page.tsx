@@ -111,12 +111,12 @@ export default async function MesSeances({
           annuler={annuler}
           reservationId={prochaine.id}
           content={{
-            kicker: `${textes.membre.prochaine} · ${cleJour(prochaine.seance.debut) === aujourdhui ? textes.membre.aujourdHui : jourLong(prochaine.seance.debut)}`,
+            kicker: `${textes.membre.prochaine}, ${cleJour(prochaine.seance.debut) === aujourdhui ? textes.membre.aujourdHui : jourLong(prochaine.seance.debut)}`,
             date: jourLong(prochaine.seance.debut),
             heure: heureParis(prochaine.seance.debut),
             dateTime: prochaine.seance.debut,
             titre: prochaine.seance.titre,
-            detail: `${textes.accueil.coach} ${prochaine.seance.coach} · ${prochaine.seance.dureeMin} min · niveau\u00a0${prochaine.seance.niveau}`,
+            detail: `${textes.accueil.coach} ${prochaine.seance.coach}, ${prochaine.seance.dureeMin} min, niveau\u00a0${prochaine.seance.niveau}`,
             place: prochaine.tapis ? `${textes.membre.tapis} ${deux(prochaine.tapis)}` : textes.membre.unePlace,
             paire: prochaine.paireEssai ? textes.membre.paireOui : textes.membre.paireNon,
             annuler: textes.membre.annuler,

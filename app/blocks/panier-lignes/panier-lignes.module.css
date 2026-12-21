@@ -92,9 +92,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-bouton);
   font-weight: 600;
-  letter-spacing: 0.04em;
   text-decoration: none;
-  text-transform: uppercase;
 }
 
 .vide a:hover {

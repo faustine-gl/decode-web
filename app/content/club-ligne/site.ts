@@ -2,8 +2,8 @@ export type ThemeId = "labo" | "clair";
 
 export const site = {
   id: "club-ligne",
-  nom: "Club Ligne",
-  marque: "LIGNE",
+  nom: "Club Allure",
+  marque: "allure",
   themeParDefaut: "labo" as ThemeId,
   enteteSurPhoto: ["/", "/salle", "/planning"] as readonly string[],
   themesParRoute: {
@@ -14,7 +14,7 @@ export const site = {
     "/salle": "labo",
     "/mes-seances": "labo",
     "/formules": "clair",
-    "/boutique": "clair",
+    "/boutique": "labo",
     "/panier": "clair",
   } satisfies Record<string, ThemeId>,
   nav: [
@@ -28,7 +28,7 @@ export const site = {
   mesSeances: { href: "/mes-seances", label: "Mes séances" },
   deconnexion: "Se déconnecter",
   pied: {
-    ligne: "Club de sport en salle · fictif",
+    ligne: "Club de sport en salle, fictif",
     signature: "Démo par Decode",
   },
   comptesDemo: {

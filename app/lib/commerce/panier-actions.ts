@@ -24,7 +24,11 @@ export async function ajouterAuPanier(formData: FormData) {
   const coloris = z.string().safeParse(formData.get("coloris"));
   const pointure = pointureSchema.safeParse(formData.get("pointure"));
   const mode = z.enum(["achat", "location"]).safeParse(formData.get("mode"));
-  if (!slug.success || !coloris.success || !pointure.success || !mode.success) redirect("/boutique");
+  if (!slug.success || !coloris.success || !mode.success) redirect("/boutique");
+  if (!pointure.success) {
+    const modeleSansPointure = modeleParSlug(slug.data);
+    redirect(modeleSansPointure ? `/boutique/${modeleSansPointure.slug}?erreur=pointure` : "/boutique");
+  }
 
   const modele = modeleParSlug(slug.data);
   const connu = colorisSchema.safeParse(`${slug.data}:${coloris.data}`);

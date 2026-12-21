@@ -77,7 +77,7 @@ export default async function Reserver({
         <Link className={styles.retour} href="/planning">
           {textes.reservation.retour}
         </Link>
-        <div className={styles.kicker}>{`${textes.types.course} · ${jourLong(seance.debut)}`}</div>
+        <div className={styles.kicker}>{`${textes.types.course}, ${jourLong(seance.debut)}`}</div>
         <h1>{textes.reservation.titre}</h1>
       </div>
       <div className={styles.photo}>
@@ -91,7 +91,7 @@ export default async function Reserver({
             <div className={styles.rappel}>
               <div>
                 <h2>{seance.titre}</h2>
-                <p>{`${jourLong(seance.debut)} · Coach ${seance.coach} · ${seance.dureeMin} min · niveau\u00a0${seance.niveau}`}</p>
+                <p>{`${jourLong(seance.debut)}, Coach ${seance.coach}, ${seance.dureeMin} min, niveau\u00a0${seance.niveau}`}</p>
               </div>
               <time className={styles.heure} dateTime={seance.debut}>
                 {heureParis(seance.debut)}

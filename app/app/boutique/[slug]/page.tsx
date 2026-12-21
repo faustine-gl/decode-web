@@ -74,9 +74,16 @@ export default async function Fiche({
           rendre: textes.fiche.rendre,
           garder: textes.fiche.garder,
           paiement: textes.fiche.paiement,
-          louer: textes.fiche.louer,
+          louer: `${textes.fiche.louer}, ${euros(modele.prixLocation)}`,
           acheter: textes.fiche.acheter,
-          erreur: query.erreur === "stock" ? textes.fiche.erreurStock : query.erreur === "saisie" ? textes.fiche.erreurSaisie : null,
+          erreur:
+            query.erreur === "stock"
+              ? textes.fiche.erreurStock
+              : query.erreur === "saisie"
+                ? textes.fiche.erreurSaisie
+                : query.erreur === "pointure"
+                  ? textes.fiche.erreurPointure
+                  : null,
         }}
       />
     </main>

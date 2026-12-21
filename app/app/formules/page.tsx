@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { CartesFormules } from "@/blocks/cartes-formules/cartes-formules";
 import { Faq } from "@/blocks/faq/faq";
-import { TetePage } from "@/blocks/tete-page/tete-page";
 import { contenu } from "@/lib/content";
 import { euros } from "@/lib/commerce/prix";
 import styles from "./formules.module.css";
@@ -14,25 +13,20 @@ export default function Formules() {
 
   return (
     <main>
-      <TetePage
-        kicker={textes.formules.kicker}
-        titre={textes.formules.titre}
-        texte={textes.formules.intro}
-        photo={{ src: "/photos/hero-formules.jpg", alt: textes.formules.photoAlt }}
-      />
+      <header className={styles.entete}>
+        <h1>{textes.formules.titre}</h1>
+        <p>{textes.formules.intro}</p>
+      </header>
       <div className={styles.corps}>
         <CartesFormules
-          formules={formules.map((formule, index) => ({
+          formules={formules.map((formule) => ({
             id: formule.id,
-            kicker: formule.kicker,
             nom: formule.nom,
             prix: euros(formule.prix),
             unite: formule.unite,
             texte: formule.texte,
-            points: formule.points,
             href: formule.href,
             action: formule.action,
-            principal: index === 0,
           }))}
         />
         <section className={styles.option}>

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { catalogue, personnaliser } from "../../content/club-ligne/catalogue";
+import { catalogue, libelleColoris, personnaliser } from "../../content/club-ligne/catalogue";
 import { formules } from "../../content/club-ligne/formules";
 import { site } from "../../content/club-ligne/site";
 import { themePour } from "../theme";
@@ -43,9 +43,16 @@ test("les initiales n’ajoutent 15 € qu’à l’achat menthe", () => {
   assert.equal(personnaliser.coloris, "menthe");
 });
 
-test("formules, boutique et panier sont en Clair", () => {
+test("le nombre de coloris se dit en toutes lettres", () => {
+  assert.equal(libelleColoris(1), "Un coloris.");
+  assert.equal(libelleColoris(4), "Quatre coloris.");
+  assert.equal(libelleColoris(8), "Huit coloris.");
+});
+
+test("la boutique est en Labo, formules et panier en Clair", () => {
   assert.equal(themePour("/formules", site.themesParRoute, site.themeParDefaut), "clair");
-  assert.equal(themePour("/boutique/rase", site.themesParRoute, site.themeParDefaut), "clair");
+  assert.equal(themePour("/boutique", site.themesParRoute, site.themeParDefaut), "labo");
+  assert.equal(themePour("/boutique/rase", site.themesParRoute, site.themeParDefaut), "labo");
   assert.equal(themePour("/panier", site.themesParRoute, site.themeParDefaut), "clair");
   assert.equal(themePour("/", site.themesParRoute, site.themeParDefaut), "labo");
   assert.equal(themePour("/planning", site.themesParRoute, site.themeParDefaut), "labo");

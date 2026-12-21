@@ -17,7 +17,6 @@
   font-family: var(--font-mono);
   font-size: 12px;
   text-decoration: none;
-  text-transform: uppercase;
 }
 
 .jours a:first-child {

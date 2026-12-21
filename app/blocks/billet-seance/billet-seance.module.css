@@ -7,8 +7,6 @@
   color: var(--text-secondary);
   font-family: var(--font-mono);
   font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 .billet {
@@ -36,8 +34,6 @@
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 400;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 .billet h2 {
@@ -78,8 +74,6 @@
   color: var(--on-accent);
   font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .bouton:hover {

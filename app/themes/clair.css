@@ -14,8 +14,9 @@
   --success: #0e7a32;
   --danger: #b42318;
   --focus: var(--accent);
-  --radius: 10px;
-  --radius-bouton: 5px;
+  --radius: 20px;
+  --radius-vignette: 12px;
+  --radius-bouton: 999px;
   --radius-tapis: 9px;
   --radius-tapis-mobile: 7px;
   --radius-pastille: 40px;
@@ -23,9 +24,9 @@
   --radius-bande: 4px;
   --radius-ecran: 2px;
   --shadow: 0 6px 24px rgb(0 0 0 / 0.12);
-  --font-titre: var(--font-titre-fichier), "Arial Narrow", sans-serif;
+  --font-titre: var(--font-titre-fichier), system-ui, sans-serif;
   --font-texte: var(--font-texte-fichier), system-ui, sans-serif;
-  --font-mono: var(--font-mono-fichier), ui-monospace, monospace;
+  --font-mono: var(--font-texte);
   --paper: var(--bg);
   --ink: var(--text);
   --muted: var(--text-secondary);
@@ -56,6 +57,6 @@
   --bouton-fantome-hover: color-mix(in srgb, var(--on-photo) 18%, transparent);
   --pad: 56px;
   --pad-mobile: 16px;
-  --entete-haut: 96px;
+  --entete-haut: 88px;
   --entete-haut-mobile: 132px;
 }

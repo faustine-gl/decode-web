@@ -45,11 +45,17 @@ html {
 }
 
 h1,
-h2 {
+h2,
+h3 {
   font-family: var(--font-titre);
   font-weight: 700;
   line-height: 1.05;
   margin: 0 0 0.75rem;
+}
+
+h1 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
 
 a {
