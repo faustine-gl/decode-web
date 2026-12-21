@@ -7,12 +7,12 @@ import { PlanSchematique } from "@/blocks/plan-schematique/plan-schematique";
 import { RailPaires } from "@/blocks/rail-paires/rail-paires";
 import { euros } from "@/lib/commerce/prix";
 import { contenu } from "@/lib/content";
-import { lireAgenda } from "@/lib/agenda";
+import { creerClient } from "@/lib/supabase";
 import styles from "./accueil.module.css";
 
 export default async function Accueil() {
   const { textes, coachs, catalogue, formules } = contenu();
-  const agenda = await lireAgenda();
+  const baseEnPause = (await creerClient()) === null;
   const paires = textes.accueil.paires.flatMap((paire) => {
     const modele = catalogue.modeles.find((item) => item.slug === paire.slug);
     const coloris = modele?.coloris.find((item) => item.id === paire.coloris);
@@ -23,7 +23,7 @@ export default async function Accueil() {
         nom: paire.nom,
         href: `/boutique/${paire.slug}?coloris=${paire.coloris}`,
         src: `/photos/${coloris.fichier}`,
-        alt: paire.nom,
+        alt: "",
       },
     ];
   });
@@ -34,12 +34,15 @@ export default async function Accueil() {
         content={{
           src: "/photos/hero-accueil.jpg",
           alt: textes.accueil.photoAlt,
-          kicker: "",
           titre: textes.accueil.titre,
           sousTitre: textes.accueil.sousTitre,
           primaire: { href: "/planning", label: textes.accueil.reserver },
           secondaire: { href: "#concept", label: textes.accueil.conceptLien },
-          faits: null,
+          faits: {
+            valeur: textes.accueil.faitsValeur,
+            libelle: textes.accueil.faitsLibelle,
+            ligne: textes.accueil.faitsLigne,
+          },
           depart: null,
         }}
       />
@@ -50,7 +53,7 @@ export default async function Accueil() {
             <h2>{textes.accueil.conceptTitre}</h2>
           </div>
         </div>
-        <ol className={styles.temps}>
+        <ol className={styles.temps} role="list">
           {textes.accueil.temps.map((temps) => (
             <li key={temps.numero}>
               <span>{temps.numero}</span>
@@ -74,8 +77,8 @@ export default async function Accueil() {
             coach: textes.accueil.planCoach,
             entree: textes.accueil.planEntree,
             studio: textes.accueil.planStudio,
-            points: textes.accueil.planPoints,
             espaces: textes.accueil.espaces,
+            tapis: textes.accueil.planTapis,
           }}
         />
         <Link className={styles.plus} href="/salle">
@@ -100,9 +103,7 @@ export default async function Accueil() {
           </div>
           <p>{textes.accueil.seancesTexte}</p>
         </div>
-        {agenda.etat === "ok" ? null : (
-          <Etat message={agenda.etat === "erreur" ? textes.commun.erreur : textes.commun.pause} />
-        )}
+        {baseEnPause ? <Etat message={textes.commun.pause} /> : null}
         <CartesTypes
           content={{
             photo: { src: "/photos/photo-seance-hybride.jpg", alt: textes.salle.photoPlateauAlt },
@@ -129,7 +130,7 @@ export default async function Accueil() {
             <h2>{textes.accueil.formulesTitre}</h2>
           </div>
         </div>
-        <ul className={styles.formules}>
+        <ul className={styles.formules} role="list">
           {formules.map((formule) => (
             <li key={formule.id}>
               <Link href="/formules">

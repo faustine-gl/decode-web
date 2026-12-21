@@ -1,6 +1,6 @@
 # Blocs
 
-Composants sans contenu Club Ligne. Les textes, liens et données arrivent par les props. Les couleurs viennent des jetons.
+Composants sans contenu Club Allure. Les textes, liens et données arrivent par les props. Les couleurs viennent des jetons.
 
 ## entete
 

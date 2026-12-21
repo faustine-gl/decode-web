@@ -184,6 +184,8 @@ export function FicheProduit({
           <button type="submit" name="mode" value="location">
             {content.louer}
           </button>
+          <p>{content.rendre}</p>
+          <p>{content.garder}</p>
           <p>{content.paiement}</p>
         </div>
       </div>

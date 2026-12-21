@@ -6,7 +6,7 @@
 
 .liste article {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 200px 230px;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   gap: 40px;
   align-items: center;
   padding: 32px 40px;
@@ -58,13 +58,15 @@
   background: var(--accent-hover);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 960px) {
   .liste article {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
     padding: 24px 20px;
   }
+}
 
+@media (max-width: 768px) {
   .liste h2 {
     font-size: 26px;
   }

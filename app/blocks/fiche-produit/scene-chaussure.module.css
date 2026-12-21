@@ -2,6 +2,7 @@
   position: relative;
   width: 100%;
   min-height: calc(100vh - var(--entete-haut));
+  min-height: calc(100svh - var(--entete-haut));
   overflow: hidden;
   background: var(--panneau, var(--bg));
 }

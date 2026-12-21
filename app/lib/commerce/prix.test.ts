@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { catalogue, personnaliser } from "../../content/club-ligne/catalogue";
+import { catalogue, libelleColoris, personnaliser } from "../../content/club-ligne/catalogue";
 import { formules } from "../../content/club-ligne/formules";
 import { site } from "../../content/club-ligne/site";
 import { themePour } from "../theme";
@@ -41,6 +41,12 @@ test("les initiales n’ajoutent 15 € qu’à l’achat menthe", () => {
   assert.equal(montantLigne({ slug: "rase", mode: "achat", quantite: 1, initiales: "FG", coloris: "cobalt" }), 129);
   assert.equal(montantLigne({ slug: "socle", mode: "achat", quantite: 1, initiales: "", coloris: "violet-orange" }), 109);
   assert.equal(personnaliser.coloris, "menthe");
+});
+
+test("le nombre de coloris se dit en toutes lettres", () => {
+  assert.equal(libelleColoris(1), "Un coloris.");
+  assert.equal(libelleColoris(4), "Quatre coloris.");
+  assert.equal(libelleColoris(8), "Huit coloris.");
 });
 
 test("la boutique est en Labo, formules et panier en Clair", () => {

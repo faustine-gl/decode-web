@@ -175,13 +175,18 @@ export function stockDe(pointure: number): number {
   return catalogue.stocks[pointure] ?? 0;
 }
 
+const NOMBRES = ["", "Un", "Deux", "Trois", "Quatre", "Cinq", "Six", "Sept", "Huit"];
+
+export function libelleColoris(n: number) {
+  return n === 1 ? "Un coloris." : `${NOMBRES[n] ?? n} coloris.`;
+}
+
 /** Teintes et états visuels liés au catalogue, pour que les composants n’écrivent aucun hex. */
 export function feuilleTeintes(): string {
   const perso = `${personnaliser.slug}-${personnaliser.coloris}`;
   const regles: string[] = [
     "[data-nom]{display:none}",
     "[data-vue]{opacity:0}",
-    "[data-fond]{opacity:0}",
     '[data-prix="perso"]{display:none}',
     "[data-perso]{display:none}",
     '[data-talon="avec"]{display:none}',
@@ -195,12 +200,9 @@ export function feuilleTeintes(): string {
     for (const coloris of modele.coloris) {
       const cle = `${modele.slug}-${coloris.id}`;
       regles.push(`[data-pastille="${cle}"]{--teinte:${coloris.teinte}}`);
-      regles.push(`[data-halo="${cle}"]{--halo:${coloris.teinte}}`);
-      regles.push(`[data-fond="${cle}"]{--fond:${coloris.panneau}}`);
       regles.push(`body:has(#coloris-${cle}:checked){--panneau:${coloris.panneau}}`);
       regles.push(`body:has(#coloris-${cle}:checked) [data-nom="${cle}"]{display:inline}`);
       regles.push(`body:not([data-scene-js]):has(#coloris-${cle}:checked) [data-vue="${cle}"]{opacity:1}`);
-      regles.push(`body:not([data-scene-js]):has(#coloris-${cle}:checked) [data-fond="${cle}"]{opacity:1}`);
     }
   }
   for (const pointure of catalogue.pointures) {

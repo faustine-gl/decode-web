@@ -3,7 +3,6 @@
 import { useState } from "react";
 import styles from "./plan-schematique.module.css";
 
-export type PointPlan = { id: string; nom: string; texte: string };
 export type EspacePlan = { id: string; nom: string; texte: string };
 
 export type PlanSchematiqueContent = {
@@ -11,7 +10,7 @@ export type PlanSchematiqueContent = {
   coach: string;
   entree: string;
   studio: string;
-  points: readonly PointPlan[];
+  tapis: string;
   espaces: readonly EspacePlan[];
 };
 
@@ -22,17 +21,20 @@ function deux(numero: number) {
 export function PlanSchematique({ content }: { content: PlanSchematiqueContent }) {
   const [actif, setActif] = useState(content.espaces[0]?.id ?? "tapis");
   const [numero, setNumero] = useState(1);
+  const [annonce, setAnnonce] = useState("");
   const espace = content.espaces.find((item) => item.id === actif) ?? content.espaces[0];
   const nom = (id: string, repli: string) => content.espaces.find((item) => item.id === id)?.nom ?? repli;
 
-  function choisirZone(id: string) {
+  function choisirZone(id: string, annoncer = false) {
     setActif(id);
     setNumero(id === "tapis" ? 1 : 0);
+    if (annoncer) setAnnonce(id === "tapis" ? `${content.tapis} 01` : nom(id, id));
   }
 
-  function choisirTapis(valeur: number) {
+  function choisirTapis(valeur: number, annoncer = false) {
     setActif("tapis");
     setNumero(valeur);
+    if (annoncer) setAnnonce(`${content.tapis} ${deux(valeur)}`);
   }
 
   function zone(id: string, label: string, classe: string) {
@@ -43,14 +45,15 @@ export function PlanSchematique({ content }: { content: PlanSchematiqueContent }
         data-testid={`zone-${id}`}
         aria-pressed={actif === id}
         onMouseEnter={() => choisirZone(id)}
-        onClick={() => choisirZone(id)}
+        onFocus={() => choisirZone(id, true)}
+        onClick={() => choisirZone(id, true)}
       >
         {label}
       </button>
     );
   }
 
-  const titre = actif === "tapis" && numero > 0 ? `Tapis ${deux(numero)}` : espace?.nom;
+  const titre = actif === "tapis" && numero > 0 ? `${content.tapis} ${deux(numero)}` : espace?.nom;
 
   return (
     <div data-testid="plan-salle">
@@ -61,7 +64,7 @@ export function PlanSchematique({ content }: { content: PlanSchematiqueContent }
           ))}
         </div>
         <p className={styles.legende}>{content.fenetres}</p>
-        <div className={styles.tapis} role="group" aria-label={content.espaces[0]?.nom}>
+        <div className={styles.tapis} role="group" aria-label={content.tapis}>
           {Array.from({ length: 12 }, (_, index) => {
             const valeur = index + 1;
             const allume = actif === "tapis" && numero === valeur;
@@ -71,9 +74,10 @@ export function PlanSchematique({ content }: { content: PlanSchematiqueContent }
                 type="button"
                 className={styles.marche}
                 aria-pressed={allume}
-                aria-label={`Tapis ${deux(valeur)}`}
+                aria-label={`${content.tapis} ${deux(valeur)}`}
                 onMouseEnter={() => choisirTapis(valeur)}
-                onClick={() => choisirTapis(valeur)}
+                onFocus={() => choisirTapis(valeur, true)}
+                onClick={() => choisirTapis(valeur, true)}
               >
                 <i className={styles.corps} />
                 <b>{deux(valeur)}</b>
@@ -90,14 +94,17 @@ export function PlanSchematique({ content }: { content: PlanSchematiqueContent }
           {zone("vestiaires", nom("vestiaires", "Vestiaires"), styles.vestiaires)}
         </div>
       </div>
-      <p className={styles.detail} data-testid="legende-plan" aria-live="polite">
+      <p className={styles.detail} data-testid="legende-plan">
         {espace ? (
           <>
             <b>{titre}.</b> {espace.texte}
           </>
         ) : null}
       </p>
-      <ul className={styles.espaces}>
+      <p className="sr" aria-live="polite">
+        {annonce}
+      </p>
+      <ul className={styles.espaces} role="list">
         {content.espaces.map((item) => (
           <li key={item.id}>
             <button
@@ -105,7 +112,8 @@ export function PlanSchematique({ content }: { content: PlanSchematiqueContent }
               data-testid={`carte-${item.id}`}
               aria-pressed={actif === item.id}
               onMouseEnter={() => choisirZone(item.id)}
-              onClick={() => choisirZone(item.id)}
+              onFocus={() => choisirZone(item.id, true)}
+              onClick={() => choisirZone(item.id, true)}
             >
               <b>{item.nom}</b>
               <span>{item.texte}</span>

@@ -1,8 +1,30 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
-async function tient(page: import("@playwright/test").Page) {
+async function tient(page: Page) {
   const deborde = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
   expect(deborde).toBe(false);
+}
+
+async function fondJeton(page: Page, jeton: string) {
+  return page.evaluate((nom) => {
+    const sonde = document.createElement("span");
+    sonde.style.backgroundColor = `var(${nom})`;
+    document.body.appendChild(sonde);
+    const valeur = getComputedStyle(sonde).backgroundColor;
+    sonde.remove();
+    return valeur;
+  }, jeton);
+}
+
+async function texteJeton(page: Page, jeton: string) {
+  return page.evaluate((nom) => {
+    const sonde = document.createElement("span");
+    sonde.style.color = `var(${nom})`;
+    document.body.appendChild(sonde);
+    const valeur = getComputedStyle(sonde).color;
+    sonde.remove();
+    return valeur;
+  }, jeton);
 }
 
 test("l’accueil présente le club, pas le planning", async ({ page }) => {
@@ -23,6 +45,9 @@ test("l’accueil présente le club, pas le planning", async ({ page }) => {
     await expect(page.getByRole("link", { name: "allure" })).toBeVisible();
     await expect(page.getByTestId("entete").locator("svg")).toBeVisible();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Courez. Poussez. Tenez.");
+    await expect(page.getByTestId("faits-hero")).toContainText("12");
+    await expect(page.getByTestId("faits-hero")).toContainText("tapis face aux fenêtres");
+    await expect(page.getByTestId("faits-hero")).toContainText("3 façons de s’entraîner, 3 coachs, 30 à 45 min");
     await expect(page.getByRole("link", { name: "Découvrir le concept" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Une séance, trois temps." })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Vous réservez" })).toBeVisible();
@@ -55,6 +80,7 @@ test("l’accueil présente le club, pas le planning", async ({ page }) => {
     await expect(page.getByText("18:30")).toHaveCount(0);
     await expect(page.getByText("Image générée")).toHaveCount(0);
     await expect(page.getByText("Voir ce qui vient de se passer")).toHaveCount(0);
+    await expect(page.getByText("Supabase est en pause. Les données ne sont pas disponibles.")).toBeVisible();
     const entete = await page.getByTestId("entete").boundingBox();
     const titre = await page.getByRole("heading", { level: 1 }).boundingBox();
     expect(entete && titre).toBeTruthy();
@@ -141,11 +167,11 @@ test("les fiches restent sous la barre fixe, en thème sombre", async ({ page })
       await page.goto(`/boutique/${slug}`);
       await expect(page.locator("html")).toHaveAttribute("data-theme", "labo");
       const fond = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-      expect(fond).toBe("rgb(12, 15, 19)");
+      expect(fond).toBe(await fondJeton(page, "--bg"));
       const entete = page.getByTestId("entete");
       await expect(entete).toHaveCSS("position", "fixed");
-      await expect(entete).toHaveCSS("background-color", "rgb(21, 26, 33)");
-      await expect(entete).toHaveCSS("color", "rgb(232, 237, 242)");
+      await expect(entete).toHaveCSS("background-color", await fondJeton(page, "--surface"));
+      await expect(entete).toHaveCSS("color", await texteJeton(page, "--text"));
       const barre = await entete.boundingBox();
       const retour = await page.getByRole("link", { name: "Retour à la boutique" }).boundingBox();
       const sceneBoite = await page.getByTestId("scene-chaussure").boundingBox();
@@ -157,7 +183,7 @@ test("les fiches restent sous la barre fixe, en thème sombre", async ({ page })
       await expect(scene).toHaveCSS("overflow", "hidden");
       const teinte = await scene.evaluate((el) => getComputedStyle(el).backgroundColor);
       expect(teinte).not.toBe("rgba(0, 0, 0, 0)");
-      expect(teinte).not.toBe("rgb(12, 15, 19)");
+      expect(teinte).not.toBe(await fondJeton(page, "--bg"));
       const suivant = slug === "rase" ? "coloris-rase-braise" : "coloris-cadence-vert-cyan";
       await page.locator(`label[for="${suivant}"]`).click();
       await expect(scene).toHaveAttribute("data-coloris", suivant.replace("coloris-", ""));
@@ -173,7 +199,7 @@ test("les fiches restent sous la barre fixe, en thème sombre", async ({ page })
     const titreBoutique = await page.getByRole("heading", { level: 1 }).boundingBox();
     expect(barreBoutique && titreBoutique).toBeTruthy();
     expect(titreBoutique!.y).toBeGreaterThanOrEqual(barreBoutique!.y + barreBoutique!.height - 1);
-    await expect(enteteBoutique).toHaveCSS("background-color", "rgb(21, 26, 33)");
+    await expect(enteteBoutique).toHaveCSS("background-color", await fondJeton(page, "--surface"));
     for (const chemin of ["/formules", "/panier"]) {
       await page.goto(chemin);
       await expect(page.locator("html")).toHaveAttribute("data-theme", "clair");
@@ -182,7 +208,7 @@ test("les fiches restent sous la barre fixe, en thème sombre", async ({ page })
       const titre = await page.getByRole("heading", { level: 1 }).boundingBox();
       expect(barre && titre).toBeTruthy();
       expect(titre!.y).toBeGreaterThanOrEqual(barre!.y + barre!.height - 1);
-      await expect(entete).toHaveCSS("background-color", "rgb(255, 255, 255)");
+      await expect(entete).toHaveCSS("background-color", await fondJeton(page, "--surface"));
     }
   }
 });
@@ -195,10 +221,10 @@ test("depuis l’accueil, la fiche Appui reste sombre et dégagée", async ({ pa
     await expect(page).toHaveURL(/\/boutique\/appui\?coloris=orange-bleu/);
     await expect(page.locator("html")).toHaveAttribute("data-theme", "labo");
     const fond = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    expect(fond).toBe("rgb(12, 15, 19)");
+    expect(fond).toBe(await fondJeton(page, "--bg"));
     const entete = page.getByTestId("entete");
     await expect(entete).toHaveCSS("position", "fixed");
-    await expect(entete).toHaveCSS("background-color", "rgb(21, 26, 33)");
+    await expect(entete).toHaveCSS("background-color", await fondJeton(page, "--surface"));
     const barre = await entete.boundingBox();
     const retour = await page.getByRole("link", { name: "Retour à la boutique" }).boundingBox();
     const scene = page.getByTestId("scene-chaussure");
@@ -229,7 +255,7 @@ test("l’en-tête du planning reste sombre, sur la photo", async ({ page }) => 
   const hero = page.getByTestId("hero-planning");
   await expect(hero.getByRole("heading", { level: 1 })).toHaveText("Le planning.");
   const couleur = await hero.getByRole("heading", { level: 1 }).evaluate((el) => getComputedStyle(el).color);
-  expect(couleur).toBe("rgb(255, 255, 255)");
+  expect(couleur).toBe(await texteJeton(page, "--on-photo"));
   const photo = await hero.locator("img").boundingBox();
   expect(photo).not.toBeNull();
   expect(photo!.x).toBeLessThan(2);
@@ -279,6 +305,10 @@ test("formules, boutique, rase menthe et panier", async ({ page }) => {
     await expect(page.locator("[data-prix=perso]")).toBeHidden();
     await expect(page.getByRole("button", { name: "Ajouter au panier" })).toBeVisible();
     await expect(page.getByRole("button", { name: "L’essayer au prochain cours, 12 €" })).toBeVisible();
+    await expect(page.locator("#pointure-40")).toBeChecked();
+    await expect(page.locator("#pointure-41")).toBeDisabled();
+    await expect(page.getByText("La paire louée est rendue à la fin du cours.")).toBeVisible();
+    await expect(page.getByText("Paiement fictif : c’est une démo.")).toBeVisible();
     await expect(page.getByText("Image générée – fictive")).toHaveCount(0);
     await tient(page);
 
@@ -311,4 +341,94 @@ test("formules, boutique, rase menthe et panier", async ({ page }) => {
     await expect(page.getByText("Voir la boutique")).toBeVisible();
     await tient(page);
   }
+});
+
+test("le lien concept laisse le titre sous la barre", async ({ page }) => {
+  for (const largeur of [1440, 390]) {
+    await page.setViewportSize({ width: largeur, height: largeur === 390 ? 844 : 900 });
+    await page.goto("/");
+    await page.getByRole("link", { name: "Découvrir le concept" }).click();
+    await expect(page).toHaveURL(/#concept/);
+    const entete = await page.getByTestId("entete").boundingBox();
+    const titre = await page.getByRole("heading", { name: "Une séance, trois temps." }).boundingBox();
+    expect(entete && titre).toBeTruthy();
+    expect(titre!.y).toBeGreaterThanOrEqual(entete!.y + entete!.height - 1);
+  }
+});
+
+test("les formules tiennent à 820 px", async ({ page }) => {
+  await page.setViewportSize({ width: 820, height: 900 });
+  await page.goto("/formules");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Trois façons de venir.");
+  for (const nom of ["Séance d’essai", "Carte de séances", "Abonnement"]) {
+    const titre = page.getByRole("heading", { name: nom });
+    const cadre = await titre.evaluate((el) => {
+      const article = el.closest("article");
+      const texte = el.parentElement;
+      if (!article || !texte) return null;
+      const titreBoite = el.getBoundingClientRect();
+      const articleBoite = article.getBoundingClientRect();
+      return {
+        largeurTexte: texte.getBoundingClientRect().width,
+        titreDansCadre: titreBoite.left >= articleBoite.left - 1 && titreBoite.right <= articleBoite.right + 1,
+      };
+    });
+    expect(cadre).toBeTruthy();
+    expect(cadre!.largeurTexte).toBeGreaterThan(240);
+    expect(cadre!.titreDansCadre).toBe(true);
+  }
+  await tient(page);
+});
+
+test("le planning garde la position de défilement au clic sur un filtre", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 700 });
+  await page.goto("/planning");
+  const barre = page.getByRole("link", { name: "Hybride" }).first();
+  await barre.scrollIntoViewIfNeeded();
+
+  const avant = await page.evaluate(() => window.scrollY);
+  await barre.click();
+  await expect(page).toHaveURL(/type=hybride/);
+  await expect(page.getByRole("link", { name: "Hybride" }).first()).toHaveAttribute("aria-current", "true");
+  const apres = await page.evaluate(() => window.scrollY);
+  expect(Math.abs(apres - avant)).toBeLessThan(40);
+
+  await page.getByText("Niveau", { exact: true }).locator("..").getByRole("link", { name: "3", exact: true }).click();
+  await expect(page).toHaveURL(/niveau=3/);
+  const finale = await page.evaluate(() => window.scrollY);
+  expect(Math.abs(finale - avant)).toBeLessThan(40);
+});
+
+test("sans pointure, la fiche reste ouverte avec un message", async ({ page }) => {
+  await page.goto("/boutique/rase");
+  await expect(page.locator("#pointure-40")).toBeChecked();
+  await expect(page.locator("#pointure-41")).toBeDisabled();
+  await page.locator("input[name='pointure']").evaluateAll((champs) => {
+    for (const champ of champs) (champ as HTMLInputElement).checked = false;
+  });
+  await page.getByRole("button", { name: "Ajouter au panier" }).click();
+  await expect(page).toHaveURL(/\/boutique\/rase\?erreur=pointure/);
+  await expect(page.getByText("Choisissez une pointure.")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Rase");
+});
+
+test("une séance hybride n’ouvre ni le plan ni le surtitre Course", async ({ page }) => {
+  await page.goto("/reserver/22222222-2222-4222-8222-222222222222");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Réserver.");
+  await expect(page.getByText("Supabase est en pause. Les données ne sont pas disponibles.")).toBeVisible();
+  await expect(page.getByText("Course", { exact: true })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Choisissez votre tapis." })).toHaveCount(0);
+  await expect(page.getByLabel("Plan de salle")).toHaveCount(0);
+});
+
+test("la navigation douce suit le thème de chaque page", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "labo");
+  await page.getByTestId("entete").getByRole("link", { name: "Formules" }).click();
+  await expect(page).toHaveURL(/\/formules$/);
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "clair");
+  await page.getByTestId("entete").getByRole("link", { name: "Boutique" }).click();
+  await expect(page).toHaveURL(/\/boutique$/);
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "labo");
 });

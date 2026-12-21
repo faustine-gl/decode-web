@@ -5,7 +5,7 @@ import styles from "./hero-photo.module.css";
 export type HeroContent = {
   src: string;
   alt: string;
-  kicker: string;
+  kicker?: string;
   titre: string;
   sousTitre: string;
   primaire: { href: string; label: string } | null;

@@ -1,6 +1,7 @@
 import { FiltresLiens } from "@/blocks/filtres-liens/filtres-liens";
 import { GrilleProduits } from "@/blocks/grille-produits/grille-produits";
 import type { Famille, Usage } from "@/content/club-ligne/catalogue";
+import { libelleColoris } from "@/content/club-ligne/catalogue";
 import { contenu } from "@/lib/content";
 import { euros } from "@/lib/commerce/prix";
 import { lireTypeFiltre } from "@/lib/validation";
@@ -37,7 +38,7 @@ export default async function Boutique({ searchParams }: { searchParams: Promise
       {
         slug: modele.slug,
         nom: modele.nom,
-        usage: `${modele.accroche}. ${modele.coloris.length === 1 ? "Un coloris." : `${["", "Un", "Deux", "Trois", "Quatre", "Cinq", "Six", "Sept", "Huit"][modele.coloris.length] ?? String(modele.coloris.length)} coloris.`}`,
+        usage: `${modele.accroche}. ${libelleColoris(modele.coloris.length)}`,
         prix: euros(modele.prixAchat),
         image: { src: `/photos/${coloris.fichier}`, alt: `${modele.nom}, coloris ${coloris.nom}` },
         href: `/boutique/${modele.slug}?coloris=${coloris.id}`,

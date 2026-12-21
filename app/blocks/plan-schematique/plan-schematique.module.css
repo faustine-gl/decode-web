@@ -47,6 +47,7 @@
   border: 0;
   background: transparent;
   color: inherit;
+  cursor: pointer;
 }
 
 .corps {
@@ -151,6 +152,14 @@
   color: var(--text);
   font-family: var(--font-mono);
   font-size: 11px;
+  cursor: pointer;
+}
+
+.zone:focus-visible,
+.espaces button:focus-visible,
+.marche:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .zone[aria-pressed="true"] {
@@ -204,6 +213,7 @@
   background: var(--surface);
   color: inherit;
   text-align: left;
+  cursor: pointer;
 }
 
 .espaces button[aria-pressed="true"] {

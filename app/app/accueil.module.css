@@ -2,6 +2,10 @@
   padding: 88px var(--pad);
 }
 
+#concept {
+  scroll-margin-top: var(--entete-haut);
+}
+
 .tete {
   display: flex;
   align-items: flex-end;
@@ -178,6 +182,10 @@
 }
 
 @media (max-width: 768px) {
+  #concept {
+    scroll-margin-top: var(--entete-haut-mobile);
+  }
+
   .section {
     padding: 56px var(--pad-mobile);
   }
