@@ -10,6 +10,12 @@ Faustine ne touche pas à git. L'agent commit, pousse, ouvre la pull request et 
 
 Deux pull requests ouvertes au maximum. Pas de force-push sur la branche par défaut. Pas de secret dans le dépôt : variable d'environnement uniquement.
 
+## Préprod
+
+- Les nouvelles pull requests ciblent `preprod`, jamais `main` directement. L'agent les fusionne dans `preprod` quand la vérification est verte.
+- Les tests se font sur la préprod : https://decode-vitrine-preprod.vercel.app (déployée automatiquement depuis `preprod`, avec ses propres variables d'environnement Preview).
+- La promotion `preprod` -> `main` (pull request `preprod` vers `main`) ne se fait qu'après validation explicite de Faustine.
+
 ## Compte rendu
 
 Ne remonter que les blocages et les décisions. Le reste est écrit dans la pull request.
