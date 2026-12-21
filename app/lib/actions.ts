@@ -5,10 +5,17 @@ import { classerErreur } from "./auth-erreur";
 import { creerClient } from "./supabase";
 import { lireSeance } from "./agenda";
 import { lireSession } from "./session";
-import { emailSchema, lireSuite, motDePasseConnexionSchema, motDePasseInscriptionSchema, paireSchema, seanceIdSchema, tapisSchema } from "./validation";
+import { emailSchema, lireSuite, motDePasseConnexionSchema, motDePasseInscriptionSchema, paireSchema, seanceIdSchema, tapisSchema, urlConfirmation } from "./validation";
 
 function destination(suite: string) {
   return suite || "/";
+}
+
+function adresseSite() {
+  const site = process.env.NEXT_PUBLIC_SITE_URL || "";
+  if (site) return site;
+  const vercel = process.env.VERCEL_URL || "";
+  return vercel ? `https://${vercel}` : "";
 }
 
 function lireSaisie(formData: FormData) {
@@ -41,7 +48,12 @@ export async function inscrire(formData: FormData) {
   const supabase = await creerClient();
   if (!supabase) redirect("/connexion?erreur=pause");
 
-  const { data, error } = await supabase.auth.signUp({ email: email.data, password: mot.data });
+  const emailRedirectTo = urlConfirmation(adresseSite(), suite);
+  const { data, error } = await supabase.auth.signUp({
+    email: email.data,
+    password: mot.data,
+    ...(emailRedirectTo ? { options: { emailRedirectTo } } : {}),
+  });
   if (error) redirect(`/connexion?erreur=${classerErreur(error)}`);
   if (data.user && data.user.identities && data.user.identities.length === 0) {
     redirect("/connexion?erreur=existant");
@@ -128,6 +140,6 @@ export async function annuler(formData: FormData) {
 
 export async function sortir() {
   const supabase = await creerClient();
-  if (supabase) await supabase.auth.signOut();
+  if (supabase) await supabase.auth.signOut({ scope: "local" });
   redirect("/");
 }

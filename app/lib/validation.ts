@@ -47,3 +47,9 @@ export function lireSuite(brut: unknown): string {
   const lu = suiteSchema.safeParse(typeof brut === "string" ? brut : "");
   return lu.success ? lu.data : "";
 }
+
+export function urlConfirmation(site: string, suite: string): string | undefined {
+  if (!site) return undefined;
+  const chemin = lireSuite(suite) || "/mes-seances";
+  return `${site}/auth/confirm?next=${encodeURIComponent(chemin)}`;
+}
