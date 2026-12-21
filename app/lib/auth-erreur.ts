@@ -1,4 +1,4 @@
-export type CodeErreur = "motdepasse" | "existant" | "adresse" | "confirme" | "pause" | "court" | "essais" | "echec";
+export type CodeErreur = "motdepasse" | "existant" | "adresse" | "confirme" | "lien" | "pause" | "court" | "essais" | "echec";
 
 type ErreurAuth = { code?: string; message?: string; status?: number; name?: string };
 

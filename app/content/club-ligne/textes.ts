@@ -134,6 +134,7 @@ export const textes = {
       pause: "Supabase est en pause. Rien n’a été créé.",
       essais: "Trop d’essais pour le moment. Rien n’a été créé.",
       confirme: "Compte créé. Confirmez l’e-mail, puis connectez-vous.",
+      lien: "Ce lien a expiré ou a déjà servi. Demandez un nouvel e-mail de confirmation.",
       court: "Le mot de passe est trop court.",
       echec: "La connexion n’a pas abouti.",
     },

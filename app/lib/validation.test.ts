@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { colorisSchema, emailSchema, initialesSchema, lireNiveauFiltre, lireTypeFiltre, pointureSchema, suiteSchema, tapisSchema } from "./validation";
+import { colorisSchema, emailSchema, initialesSchema, lireNiveauFiltre, lireTypeFiltre, pointureSchema, suiteSchema, tapisSchema, urlConfirmation } from "./validation";
 
 test("e-mail, tapis, pointure, initiales", () => {
   assert.equal(emailSchema.parse("  Lea@Ligne.club "), "lea@ligne.club");
@@ -30,6 +30,22 @@ test("filtres du planning", () => {
   assert.equal(lireTypeFiltre("yoga"), "tout");
   assert.equal(lireNiveauFiltre("2"), "2");
   assert.equal(lireNiveauFiltre("9"), "tous");
+});
+
+test("urlConfirmation : site, suite et chemin interne", () => {
+  assert.equal(urlConfirmation("", "/planning"), undefined);
+  assert.equal(
+    urlConfirmation("https://decode-vitrine.vercel.app", ""),
+    "https://decode-vitrine.vercel.app/auth/confirm?next=%2Fmes-seances",
+  );
+  assert.equal(
+    urlConfirmation("https://exemple.fr", "/reserver/abc?tapis=07&paire=oui"),
+    `https://exemple.fr/auth/confirm?next=${encodeURIComponent("/reserver/abc?tapis=07&paire=oui")}`,
+  );
+  assert.equal(
+    urlConfirmation("https://exemple.fr", "//evil.test"),
+    "https://exemple.fr/auth/confirm?next=%2Fmes-seances",
+  );
 });
 
 test("coloris du catalogue", () => {
